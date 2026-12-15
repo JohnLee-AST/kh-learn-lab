@@ -86,7 +86,8 @@ kh-learn-lab/
 ├── index.html                        首页：两门课入口、公益声明、进度码面板
 ├── about.html                        项目说明：本地存储、匿名进度码、隐私边界、免责声明
 ├── README.md                         本文件（中文 + English）
-├── LICENSE                           MIT 英文原文 + 中文参考译文
+├── LICENSE                           MIT 官方英文原文（以此为准）
+├── LICENSE.zh-CN.md                  中文参考译文（仅供参考，以 LICENSE 为准）
 ├── .gitignore                        忽略依赖、Wrangler 状态、密钥、日志、zip 与验证产物
 ├── assets/
 │   └── style.css                     全站样式：设计变量、组件、720px 响应式、动效降级
@@ -521,7 +522,7 @@ courses/
 
 ### 19. License
 
-[MIT](./LICENSE)。英文原文为准，LICENSE 中附中文参考译文。
+[MIT](./LICENSE)。以 LICENSE 英文原文为准；中文参考译文见 [LICENSE.zh-CN.md](./LICENSE.zh-CN.md)，仅供参考。
 
 ---
 
@@ -605,7 +606,8 @@ kh-learn-lab/
 ├── index.html                        Home: course entry points, nonprofit notice, progress panel
 ├── about.html                        Project notes: local storage, anonymous codes, privacy, disclaimers
 ├── README.md                         This file (Chinese + English)
-├── LICENSE                           MIT text + Chinese reference translation
+├── LICENSE                           Official MIT text in English (authoritative)
+├── LICENSE.zh-CN.md                  Chinese reference translation (for reference only)
 ├── .gitignore                        Ignores dependencies, Wrangler state, secrets, logs, zips, test artifacts
 ├── assets/
 │   └── style.css                     Shared styles: tokens, components, 720px responsive, motion fallback
@@ -1034,4 +1036,4 @@ courses/
 
 ### 19. License
 
-[MIT](./LICENSE). The English text controls; a Chinese reference translation is included in LICENSE.
+[MIT](./LICENSE). The English text in LICENSE controls; a Chinese reference translation is available in [LICENSE.zh-CN.md](./LICENSE.zh-CN.md) for reference only.
