@@ -465,7 +465,7 @@ KH-Work 仅作风格参考：本项目**没有复制其任何代码、图片、�
 cd /path/to/kh-learn-lab
 
 # 如已推送，其他机器可克隆：
-# git clone https://github.com/<your-name>/kh-learn-lab.git
+# git clone https://github.com/JohnLee-AST/kh-learn-lab.git
 
 # 2. 首次初始化（Git 2.28+ 支持 -b；旧版本可用 git init && git branch -M main）
 git init -b main
@@ -488,8 +488,8 @@ git grep -nIE 'sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}' -- . |
 git commit -m "chore: initial KH Learn-Lab release"
 
 # 7. 在 GitHub 网页创建空仓库：Public，不要勾选 README/License/.gitignore
-git remote add origin git@github.com:<your-name>/kh-learn-lab.git
-# 或 HTTPS：git remote add origin https://github.com/<your-name>/kh-learn-lab.git
+git remote add origin git@github.com:JohnLee-AST/kh-learn-lab.git
+# 或 HTTPS：git remote add origin https://github.com/JohnLee-AST/kh-learn-lab.git
 
 # 8. 推送
 git branch -M main
@@ -982,7 +982,7 @@ Run these yourself; this project does not push for you.
 cd /path/to/kh-learn-lab
 
 # If it is already pushed, clone it elsewhere:
-# git clone https://github.com/<your-name>/kh-learn-lab.git
+# git clone https://github.com/JohnLee-AST/kh-learn-lab.git
 
 # 2. Initialize (Git 2.28+ supports -b; older versions: git init && git branch -M main)
 git init -b main
@@ -1005,8 +1005,8 @@ git grep -nIE 'sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}' -- . |
 git commit -m "chore: initial KH Learn-Lab release"
 
 # 7. Create an empty Public repository on GitHub (do not add README/License/.gitignore)
-git remote add origin git@github.com:<your-name>/kh-learn-lab.git
-# or HTTPS: git remote add origin https://github.com/<your-name>/kh-learn-lab.git
+git remote add origin git@github.com:JohnLee-AST/kh-learn-lab.git
+# or HTTPS: git remote add origin https://github.com/JohnLee-AST/kh-learn-lab.git
 
 # 8. Push
 git branch -M main
