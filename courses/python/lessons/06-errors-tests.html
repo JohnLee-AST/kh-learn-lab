@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 6 课：错误处理与测试 · Python 编程入门 · KH Learn-Lab" data-title-en="Lesson 6: Errors and tests · Python · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 6 课：错误处理与测试 · Python 编程入门 · KH Learn-Lab</title>
+  <meta name="description" content="用 try/except 处理失败，用 assert 写出期望，让改动可以验证。Handle failures with try/except and state expectations with assert.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b09'/%3E%3Crect x='11' y='11' width='10' height='10' rx='3' fill='%23d8f265'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+      </nav>
+      <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 6 课</span><span class="i18n-en">Lesson 6</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">工程 · 第 6 课</span><span class="i18n-en">Engineer · Lesson 6</span></span>
+      <h1><span class="i18n-zh">错误处理与测试</span><span class="i18n-en">Errors and tests</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">预料失败，并用测试确认改动没弄坏别的。让错误可预期，是代码从“能跑”走向“可信”的第一步。</span>
+        <span class="i18n-en">Expect failure and use tests to confirm changes break nothing else. Predictable failures are the first step from "it runs" to "it is trustworthy."</span>
+      </p>
+      <p class="status" id="engine-status"></p>
+    </section>
+
+    <section class="panel">
+      <h2><span class="i18n-zh">最小示例</span><span class="i18n-en">Minimal example</span></h2>
+      <p>
+        <span class="i18n-zh">可能失败的一行放进 <code>try</code>，失败时走 <code>except</code>。<code>assert</code> 则把期望写成代码：不满足就立刻报错。</span>
+        <span class="i18n-en">Put the risky line in <code>try</code> and handle failure in <code>except</code>. An <code>assert</code> turns an expectation into code: if it is false, the program stops with an error.</span>
+      </p>
+      <pre class="output">try:
+    number = int("42")
+except ValueError:
+    number = None</pre>
+      <p class="muted">
+        <span class="i18n-zh">转换失败时 <code>number</code> 是 <code>None</code>。这样调用方不用面对一个突然中断的程序。</span>
+        <span class="i18n-en">If conversion fails, <code>number</code> becomes <code>None</code>, so the caller does not face a sudden crash.</span>
+      </p>
+    </section>
+
+    <article class="panel unit" data-exercise="py-06-ex1"
+      data-expected="42&#10;None"
+      data-pass-hint-zh="安全转换函数正确，这一题已记入本地进度"
+      data-pass-hint-en="The safe conversion works. This exercise is saved"
+      data-fail-hint-zh="在 except 分支里 return None，转换失败就不会中断程序"
+      data-fail-hint-en="Return None from the except branch so a bad value no longer crashes the program">
+      <h2><span class="i18n-zh">练习 1：转换失败怎么办</span><span class="i18n-en">Exercise 1: When conversion fails</span></h2>
+      <p>
+        <span class="i18n-zh">补全 <code>safe_int(text)</code>：能转换就返回整数，不能转换就返回 <code>None</code>。程序应输出 <code>42</code> 和 <code>None</code>。</span>
+        <span class="i18n-en">Finish <code>safe_int(text)</code>: return an integer when conversion works, otherwise return <code>None</code>. The program should print <code>42</code> and <code>None</code>.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">提示：现在的 except 返回了 0，把它换成表示“没有结果”的值。</span>
+        <span class="i18n-en">Hint: the except branch currently returns 0; replace it with the value that means "no result."</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-06-ex1"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-06-ex1" rows="10" cols="60" spellcheck="false" data-role="code">def safe_int(text):
+    try:
+        return int(text)
+    except ValueError:
+        return 0
+
+print(safe_int("42"))
+print(safe_int("四十二"))</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <article class="panel unit" data-exercise="py-06-ex2"
+      data-expected="通过：3 项"
+      data-pass-hint-zh="修好了函数并通过全部测试，这一题已记入本地进度"
+      data-pass-hint-en="The function is fixed and all tests pass. This exercise is saved"
+      data-fail-hint-zh="把空格替换成 -：用 title.replace(&quot; &quot;, &quot;-&quot;) 补上缺失的一步"
+      data-fail-hint-en="Replace spaces with -: add title.replace(&quot; &quot;, &quot;-&quot;) for the missing step">
+      <h2><span class="i18n-zh">练习 2：用测试定位问题</span><span class="i18n-en">Exercise 2: Let tests locate the bug</span></h2>
+      <p>
+        <span class="i18n-zh">下面的 <code>slugify</code> 还差一步，3 条测试过不了。修好它，让程序输出 <code>通过：3 项</code>。</span>
+        <span class="i18n-en">The <code>slugify</code> below is missing one step, so three tests fail. Fix it until the program prints <code>通过：3 项</code>.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">提示：先点“运行”，看第一条 assert 的报错，再只改一处。</span>
+        <span class="i18n-en">Hint: press Run first, read the first failing assert, then change just one thing.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-06-ex2"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-06-ex2" rows="18" cols="60" spellcheck="false" data-role="code">def slugify(title):
+    # 规则：去首尾空格、转小写、空格换成 - / trim, lowercase, spaces to -
+    return title.strip().lower()
+
+
+def run_tests():
+    cases = [
+        (" Hello World ", "hello-world"),
+        ("Python Basics", "python-basics"),
+        ("  already-slug  ", "already-slug"),
+    ]
+    for index, (raw, expected) in enumerate(cases, start=1):
+        assert slugify(raw) == expected, f"第 {index} 项没过"
+    print(f"通过：{len(cases)} 项")
+
+
+run_tests()</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <aside class="panel">
+      <h2><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering note</span></h2>
+      <p>
+        <span class="i18n-zh">先写一个会失败的测试，再修到通过；报错是线索，不是失败。</span>
+        <span class="i18n-en">Write a failing test first, then fix until it passes. An error is a clue, not a verdict.</span>
+      </p>
+    </aside>
+
+    <section class="panel" aria-labelledby="lesson-progress-title">
+      <h2 id="lesson-progress-title"><span class="i18n-zh">本课完成情况</span><span class="i18n-en">Lesson progress</span></h2>
+      <p class="status" id="lesson-progress"></p>
+      <div class="progress" aria-hidden="true">
+        <div class="progress-bar" id="lesson-progress-bar" style="width: 0%"></div>
+      </div>
+      <div class="control-row">
+        <a class="btn btn-secondary" href="05-lists-dicts.html"><span class="i18n-zh">上一课</span><span class="i18n-en">Previous</span></a>
+        <a class="btn btn-secondary" href="../index.html"><span class="i18n-zh">课程地图</span><span class="i18n-en">Course map</span></a>
+        <a class="btn btn-primary" href="07-modules-project.html"><span class="i18n-zh">下一课：综合小项目</span><span class="i18n-en">Next: Small project</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p class="muted">
+      <span class="i18n-zh">KH Learn-Lab 是个人公益学习工具，免费、无需账号；进度默认只保存在本机，不收集个人信息。不提供培训服务。</span>
+      <span class="i18n-en">KH Learn-Lab is a free public learning tool with no account system. Progress stays in your browser and no personal data is collected. No tutoring services are offered.</span>
+    </p>
+  </footer>
+
+  <script type="module" src="../../../engine/i18n.js"></script>
+  <script type="module" src="../lesson-runtime.js"></script>
+</body>
+</html>

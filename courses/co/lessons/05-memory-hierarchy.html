@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 5 课 · 存储器层次 · KH Learn-Lab" data-title-en="Lesson 5 · The Memory Hierarchy · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 5 课 · 存储器层次 · KH Learn-Lab</title>
+  <meta name="description" content="理解寄存器、缓存、主存与硬盘的分层取舍，并估算平均访问时间。">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <style>
+    html[lang="zh"] .i18n-en { display: none !important; }
+    html[lang="en"] .i18n-zh { display: none !important; }
+    .q-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .q-choices .chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      min-height: 44px; padding: 0.4rem 0.9rem; cursor: pointer;
+    }
+    .q-choices .chip:has(input:checked) { outline: 2px solid currentColor; outline-offset: 2px; }
+    .hit-slider { width: 100%; min-height: 44px; accent-color: var(--accent, #2563eb); }
+    .hit-value { font-family: var(--font-mono); font-size: 1.2rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+        <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 5 课</span><span class="i18n-en">Lesson 5</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">第 5 课 · 进阶</span><span class="i18n-en">Lesson 5 · Builder</span></span>
+      <h1><span class="i18n-zh">存储器层次</span><span class="i18n-en">The Memory Hierarchy</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">本课目标：解释计算机为什么要把存储分层，并用命中率估算一次访问的平均代价。</span>
+        <span class="i18n-en">Goal: explain why computers layer memory, and estimate average access cost from a hit rate.</span>
+      </p>
+      <p class="status">
+        <span class="chip" id="unit-chip"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+        <span class="muted" id="unit-count"></span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="concept-title">
+      <h2 id="concept-title"><span class="i18n-zh">最小概念：越小越快，也越贵</span><span class="i18n-en">Minimal concept: smaller is faster and pricier</span></h2>
+      <table class="truth-table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="i18n-zh">层次</span><span class="i18n-en">Level</span></th>
+            <th scope="col"><span class="i18n-zh">相对延迟（周期）</span><span class="i18n-en">Relative delay (cycles)</span></th>
+            <th scope="col"><span class="i18n-zh">典型容量</span><span class="i18n-en">Typical size</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="i18n-zh">寄存器</span><span class="i18n-en">Registers</span></td><td>1</td><td><span class="i18n-zh">几十个</span><span class="i18n-en">Dozens</span></td></tr>
+          <tr><td><span class="i18n-zh">缓存</span><span class="i18n-en">Cache</span></td><td>~4</td><td><span class="i18n-zh">几 MB</span><span class="i18n-en">A few MB</span></td></tr>
+          <tr><td><span class="i18n-zh">主存</span><span class="i18n-en">Main memory</span></td><td>~100</td><td><span class="i18n-zh">几 GB</span><span class="i18n-en">A few GB</span></td></tr>
+          <tr><td><span class="i18n-zh">固态硬盘</span><span class="i18n-en">SSD</span></td><td>~100000</td><td><span class="i18n-zh">几百 GB 起</span><span class="i18n-en">Hundreds of GB+</span></td></tr>
+        </tbody>
+      </table>
+      <p class="hint">
+        <span class="i18n-zh">这些数字是示意量级，不是具体型号。程序常访问的数据放在上层，靠的是时间局部性与空间局部性。</span>
+        <span class="i18n-en">These are order-of-magnitude figures, not a product spec. Frequently used data stays on top thanks to temporal and spatial locality.</span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="hit-title">
+      <h2 id="hit-title"><span class="i18n-zh">操作区：命中率与平均代价</span><span class="i18n-en">Playground: hit rate and average cost</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">假设缓存命中用 4 个周期，未命中时要在这 4 个周期之外再加 100 个周期。拖动命中率，看平均访问时间怎么变。</span>
+        <span class="i18n-en">Assume a cache hit costs 4 cycles, and a miss adds another 100 cycles on top. Drag the hit rate to see average access time change.</span>
+      </p>
+      <div class="field">
+        <label for="hit-rate"><span class="i18n-zh">缓存命中率</span><span class="i18n-en">Cache hit rate</span></label>
+        <input class="hit-slider" id="hit-rate" type="range" min="0" max="100" step="1" value="80">
+        <p class="hit-value" id="hit-value" aria-live="polite">80%</p>
+      </div>
+      <div class="output" id="hit-output" role="status" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="task-title">
+      <h2 id="task-title"><span class="i18n-zh">动手任务</span><span class="i18n-en">Hands-on tasks</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">答对后自动记录完成状态；反馈只说明对错和一句方向提示。</span>
+        <span class="i18n-en">Correct answers are recorded automatically. Feedback is right or wrong plus one short hint.</span>
+      </p>
+
+      <article class="panel" data-question="co-mem-1">
+        <h3><span class="i18n-zh">任务 1 · 为什么顺序访问更快</span><span class="i18n-en">Task 1 · Why sequential access is faster</span></h3>
+        <p>
+          <span class="i18n-zh">按顺序遍历数组通常比随机跳着访问快，主要原因是？</span>
+          <span class="i18n-en">Scanning an array in order is usually faster than jumping around. What is the main reason?</span>
+        </p>
+        <div class="q-choices" role="radiogroup" aria-label="Task 1 choices" data-aria-zh="任务 1 选项" data-aria-en="Task 1 choices">
+          <label class="chip"><input type="radio" name="mem-choice" value="spatial"> <span class="i18n-zh">空间局部性</span><span class="i18n-en">Spatial locality</span></label>
+          <label class="chip"><input type="radio" name="mem-choice" value="random"> <span class="i18n-zh">随机访问更快</span><span class="i18n-en">Random access is faster</span></label>
+          <label class="chip"><input type="radio" name="mem-choice" value="disk"> <span class="i18n-zh">硬盘比主存快</span><span class="i18n-en">Disk beats main memory</span></label>
+          <label class="chip"><input type="radio" name="mem-choice" value="clock"> <span class="i18n-zh">主频变高</span><span class="i18n-en">The clock goes up</span></label>
+        </div>
+        <div class="control-row">
+          <button class="btn btn-primary" type="button" data-check="co-mem-1">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="mem-chip-1"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="mem-fb-1" role="status" aria-live="polite" hidden></p>
+      </article>
+
+      <article class="panel" data-question="co-mem-2">
+        <h3><span class="i18n-zh">任务 2 · 算平均访问时间</span><span class="i18n-en">Task 2 · Compute average access time</span></h3>
+        <p>
+          <span class="i18n-zh">命中率 80%，命中用 4 个周期，未命中额外 100 个周期。平均访问时间约为多少周期？</span>
+          <span class="i18n-en">Hit rate is 80%, a hit costs 4 cycles, and a miss adds 100 cycles. What is the average access time in cycles?</span>
+        </p>
+        <div class="control-row">
+          <div class="field">
+            <label for="mem-q2"><span class="i18n-zh">你的答案</span><span class="i18n-en">Your answer</span></label>
+            <input class="input" id="mem-q2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="20">
+          </div>
+          <button class="btn btn-primary" type="button" data-check="co-mem-2">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="mem-chip-2"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="mem-fb-2" role="status" aria-live="polite" hidden></p>
+      </article>
+    </section>
+
+    <aside class="panel" aria-labelledby="eng-title">
+      <h2 id="eng-title"><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering view</span></h2>
+      <p>
+        <span class="i18n-zh">层次结构是用局部性换时间：容量、速度、成本三者不可能同时最优，分层就是在它们之间做取舍。</span>
+        <span class="i18n-en">The hierarchy trades locality for time. Capacity, speed, and cost cannot all be optimal at once; layers are the compromise.</span>
+      </p>
+      <p class="muted">
+        <span class="i18n-zh">命中率要靠测量，不要凭直觉判断热点；优化错位置，往往只增加复杂度。</span>
+        <span class="i18n-en">Measure hit rates instead of guessing where the hot data is; optimizing the wrong layer usually just adds complexity.</span>
+      </p>
+    </aside>
+
+    <nav class="panel" aria-label="课程导航">
+      <p>
+        <span class="i18n-zh">上一课：</span><span class="i18n-en">Previous: </span>
+        <a href="04-cpu-cycle.html"><span class="i18n-zh">CPU 指令周期</span><span class="i18n-en">The CPU instruction cycle</span></a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html"><span class="i18n-zh">返回课程首页</span><span class="i18n-en">Back to course home</span></a>
+        <span aria-hidden="true"> · </span>
+        <span class="i18n-zh">下一课：</span><span class="i18n-en">Next: </span>
+        <a href="06-program-performance.html"><span class="i18n-zh">从指令到程序与性能</span><span class="i18n-en">From instructions to programs and performance</span></a>
+      </p>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="muted">
+        <span class="i18n-zh">KH Learn-Lab · 个人公益学习工具 · 内容仅供自学参考，不构成任何培训服务。</span>
+        <span class="i18n-en">KH Learn-Lab · a free personal learning project · for self-study only, not a training service.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { t } from '../../../engine/i18n.js';
+    import { isDone, setDone, onProgressChange } from '../../../engine/storage.js';
+    import { judgeText, judgeChoice, feedback } from '../../../engine/judge.js';
+
+    const COURSE_ID = 'co';
+    const UNIT_QUESTIONS = ['co-mem-1', 'co-mem-2'];
+    const lastFeedback = {};
+
+    const QUESTIONS = {
+      'co-mem-1': {
+        kind: 'choice', choiceName: 'mem-choice', feedback: 'mem-fb-1', chip: 'mem-chip-1',
+        expected: 'spatial',
+        emptyZh: '先选一个原因，再点判定。', emptyEn: 'Pick a reason first, then check.',
+        hintZh: '连续访问的地址往往落在同一条缓存行里，这是空间局部性。',
+        hintEn: 'Consecutive addresses tend to share a cache line; that is spatial locality.'
+      },
+      'co-mem-2': {
+        kind: 'text', input: 'mem-q2', feedback: 'mem-fb-2', chip: 'mem-chip-2',
+        expected: '24',
+        emptyZh: '先写下数字，再点判定。', emptyEn: 'Write a number first, then check.',
+        hintZh: '先算未命中比例，再乘未命中的额外开销，最后加上命中的固定开销。',
+        hintEn: 'Multiply the miss rate by the extra miss cost, then add the fixed hit cost.'
+      }
+    };
+
+    function showFeedback(el, result, ok) {
+      if (!el) return;
+      el.textContent = result.message;
+      el.classList.remove('is-ok', 'is-error');
+      el.classList.add(ok ? 'is-ok' : 'is-error');
+      el.hidden = false;
+    }
+
+    function setChip(chipId, done) {
+      const chip = document.getElementById(chipId);
+      if (!chip) return;
+      chip.textContent = done ? t('已完成', 'Done') : t('未完成', 'Not started');
+    }
+
+    function isQuestionDone(questionId) {
+      try {
+        return isDone(COURSE_ID, questionId) === true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function syncChips() {
+      Object.entries(QUESTIONS).forEach(([questionId, config]) => {
+        setChip(config.chip, isQuestionDone(questionId));
+      });
+    }
+
+    function renderUnitStatus() {
+      const done = UNIT_QUESTIONS.filter(isQuestionDone).length;
+      const count = document.getElementById('unit-count');
+      const chip = document.getElementById('unit-chip');
+      if (count) {
+        count.textContent = t(`本课 ${done} / ${UNIT_QUESTIONS.length} 题已完成`, `${done} / ${UNIT_QUESTIONS.length} tasks done`);
+      }
+      if (chip) {
+        chip.textContent = done === 0 ? t('未开始', 'Not started')
+          : done === UNIT_QUESTIONS.length ? t('已完成', 'Done') : t('进行中', 'In progress');
+      }
+    }
+
+    function renderFeedback() {
+      Object.entries(lastFeedback).forEach(([questionId, item]) => {
+        const config = QUESTIONS[questionId];
+        if (!config) return;
+        showFeedback(document.getElementById(config.feedback), feedback(item.ok, item.zh, item.en), item.ok);
+      });
+    }
+
+    function renderHitRate() {
+      const slider = document.getElementById('hit-rate');
+      const valueEl = document.getElementById('hit-value');
+      const outEl = document.getElementById('hit-output');
+      if (!slider || !valueEl || !outEl) return;
+
+      const hit = Number(slider.value);
+      const miss = 100 - hit;
+      const average = 4 + (miss / 100) * 100;
+
+      valueEl.textContent = `${hit}%`;
+      outEl.innerHTML = [
+        `<p>${t('命中', 'Hit')}：4 ${t('周期', 'cycles')}</p>`,
+        `<p>${t('未命中比例', 'Miss rate')}：${miss}% × 100 ${t('周期', 'cycles')} = ${miss} ${t('周期', 'cycles')}</p>`,
+        `<p>${t('平均访问时间', 'Average access time')}：<strong>${average.toFixed(1)} ${t('周期', 'cycles')}</strong></p>`
+      ].join('');
+    }
+
+    function renderAll() {
+      document.title = t('第 5 课 · 存储器层次 · KH Learn-Lab', 'Lesson 5 · The Memory Hierarchy · KH Learn-Lab');
+      renderHitRate();
+      syncChips();
+      renderUnitStatus();
+      renderFeedback();
+    }
+
+    function checkQuestion(questionId) {
+      const config = QUESTIONS[questionId];
+      if (!config) return;
+      let ok = false;
+
+      if (config.kind === 'choice') {
+        const picked = document.querySelector(`input[name="${config.choiceName}"]:checked`);
+        if (!picked) {
+          lastFeedback[questionId] = { ok: false, zh: config.emptyZh, en: config.emptyEn };
+          renderFeedback();
+          return;
+        }
+        ok = judgeChoice(picked.value, config.expected) === true;
+      } else {
+        const inputEl = document.getElementById(config.input);
+        const raw = inputEl ? inputEl.value.trim() : '';
+        if (!raw) {
+          lastFeedback[questionId] = { ok: false, zh: config.emptyZh, en: config.emptyEn };
+          renderFeedback();
+          return;
+        }
+        ok = judgeText(raw, config.expected) === true;
+      }
+
+      lastFeedback[questionId] = { ok, zh: config.hintZh, en: config.hintEn };
+      renderFeedback();
+
+      if (ok) {
+        try {
+          setDone(COURSE_ID, questionId, true);
+        } catch (error) {
+          /* keep feedback */
+        }
+        setChip(config.chip, true);
+      }
+    }
+
+    document.querySelectorAll('[data-check]').forEach((button) => {
+      button.addEventListener('click', () => checkQuestion(button.dataset.check));
+    });
+
+    document.querySelectorAll('[data-question] input').forEach((input) => {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          const article = input.closest('[data-question]');
+          const button = article ? article.querySelector('[data-check]') : null;
+          if (button) button.click();
+        }
+      });
+    });
+
+    const slider = document.getElementById('hit-rate');
+    if (slider) slider.addEventListener('input', renderHitRate);
+
+    document.addEventListener('kh-learn-lab:langchange', renderAll);
+    renderAll();
+    onProgressChange(() => {
+      syncChips();
+      renderUnitStatus();
+    });
+    function applyAriaLabels() {
+      const siteNav = document.querySelector('.site-nav');
+      const breadcrumb = document.querySelector('.breadcrumb');
+      const courseNav = document.querySelector('nav.panel');
+      if (siteNav) siteNav.setAttribute('aria-label', t('站点导航', 'Site navigation'));
+      if (breadcrumb) breadcrumb.setAttribute('aria-label', t('面包屑', 'Breadcrumb'));
+      if (courseNav) courseNav.setAttribute('aria-label', t('课程导航', 'Course navigation'));
+      document.querySelectorAll('[data-aria-zh]').forEach((el) => {
+        el.setAttribute('aria-label', t(el.dataset.ariaZh, el.dataset.ariaEn));
+      });
+    }
+    document.addEventListener('kh-learn-lab:langchange', applyAriaLabels);
+    applyAriaLabels();
+  </script>
+</body>
+</html>

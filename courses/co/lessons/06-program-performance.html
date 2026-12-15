@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 6 课 · 从指令到程序与性能 · KH Learn-Lab" data-title-en="Lesson 6 · From Instructions to Programs and Performance · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 6 课 · 从指令到程序与性能 · KH Learn-Lab</title>
+  <meta name="description" content="看指令如何组成程序，并用指令数、CPI 和主频估算执行时间。">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <style>
+    html[lang="zh"] .i18n-en { display: none !important; }
+    html[lang="en"] .i18n-zh { display: none !important; }
+    .q-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .q-choices .chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      min-height: 44px; padding: 0.4rem 0.9rem; cursor: pointer;
+    }
+    .q-choices .chip:has(input:checked) { outline: 2px solid currentColor; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+        <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 6 课</span><span class="i18n-en">Lesson 6</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">第 6 课 · 工程</span><span class="i18n-en">Lesson 6 · Engineer</span></span>
+      <h1><span class="i18n-zh">从指令到程序与性能</span><span class="i18n-en">From Instructions to Programs and Performance</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">本课目标：看懂多条指令如何组成程序，并用指令数、CPI 和主频估算执行时间。</span>
+        <span class="i18n-en">Goal: see how instructions form a program, and estimate run time from instruction count, CPI, and clock rate.</span>
+      </p>
+      <p class="status">
+        <span class="chip" id="unit-chip"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+        <span class="muted" id="unit-count"></span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="concept-title">
+      <h2 id="concept-title"><span class="i18n-zh">最小概念：程序就是指令序列</span><span class="i18n-en">Minimal concept: a program is an instruction sequence</span></h2>
+      <p>
+        <span class="i18n-zh">程序由一条条指令按顺序排列而成，CPU 按 PC 逐条执行；数据放在寄存器和内存里。</span>
+        <span class="i18n-en">A program is a sequence of instructions. The CPU follows the PC one instruction at a time, with data in registers and memory.</span>
+      </p>
+      <table class="truth-table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="i18n-zh">地址</span><span class="i18n-en">Address</span></th>
+            <th scope="col"><span class="i18n-zh">指令</span><span class="i18n-en">Instruction</span></th>
+            <th scope="col"><span class="i18n-zh">作用</span><span class="i18n-en">Effect</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>LOADI 0</td><td><span class="i18n-zh">累加器清零</span><span class="i18n-en">Clear the accumulator</span></td></tr>
+          <tr><td>1</td><td>ADD 1</td><td><span class="i18n-zh">加 1</span><span class="i18n-en">Add 1</span></td></tr>
+          <tr><td>2</td><td>ADD 2</td><td><span class="i18n-zh">再加 2</span><span class="i18n-en">Add 2</span></td></tr>
+          <tr><td>3</td><td>HALT</td><td><span class="i18n-zh">停机</span><span class="i18n-en">Stop</span></td></tr>
+        </tbody>
+      </table>
+      <p class="hint">
+        <span class="i18n-zh">性能的粗略估算：执行时间 = 指令数 × CPI × 时钟周期，其中 CPI 是平均每条指令用掉的周期数。</span>
+        <span class="i18n-en">A rough performance model: time = instruction count × CPI × clock period, where CPI is the average cycles per instruction.</span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="perf-title">
+      <h2 id="perf-title"><span class="i18n-zh">操作区：估算执行时间</span><span class="i18n-en">Playground: estimate execution time</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">改一改三个参数，看执行时间怎么变。单位会按大小自动显示为微秒或毫秒。</span>
+        <span class="i18n-en">Adjust the three inputs and watch run time change. Units switch between microseconds and milliseconds.</span>
+      </p>
+      <div class="control-row">
+        <div class="field">
+          <label for="perf-count"><span class="i18n-zh">指令数</span><span class="i18n-en">Instruction count</span></label>
+          <input class="input" id="perf-count" type="number" min="1" step="1" value="1000">
+        </div>
+        <div class="field">
+          <label for="perf-cpi">CPI</label>
+          <input class="input" id="perf-cpi" type="number" min="0.1" step="0.1" value="2">
+        </div>
+        <div class="field">
+          <label for="perf-clock"><span class="i18n-zh">主频（GHz）</span><span class="i18n-en">Clock (GHz)</span></label>
+          <input class="input" id="perf-clock" type="number" min="0.1" step="0.1" value="1">
+        </div>
+      </div>
+      <div class="output" id="perf-output" role="status" aria-live="polite"></div>
+      <p class="hint">
+        <span class="i18n-zh">这只考虑了指令数和 CPI，真实程序还要看缓存命中、分支预测和并行度。</span>
+        <span class="i18n-en">This model ignores cache hits, branch prediction, and parallelism, so real programs can differ.</span>
+      </p>
+    </section>
+
+    <section aria-labelledby="task-title">
+      <h2 id="task-title"><span class="i18n-zh">动手任务</span><span class="i18n-en">Hands-on tasks</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">答对后自动记录完成状态；反馈只说明对错和一句方向提示。</span>
+        <span class="i18n-en">Correct answers are recorded automatically. Feedback is right or wrong plus one short hint.</span>
+      </p>
+
+      <article class="panel" data-question="co-perf-1">
+        <h3><span class="i18n-zh">任务 1 · 算一次执行时间</span><span class="i18n-en">Task 1 · Compute one run time</span></h3>
+        <p>
+          <span class="i18n-zh">1000 条指令，CPI = 2，主频 1 GHz。执行时间是多少微秒？</span>
+          <span class="i18n-en">1000 instructions, CPI = 2, clock 1 GHz. What is the run time in microseconds?</span>
+        </p>
+        <div class="control-row">
+          <div class="field">
+            <label for="perf-q1"><span class="i18n-zh">你的答案</span><span class="i18n-en">Your answer</span></label>
+            <input class="input" id="perf-q1" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="5">
+          </div>
+          <button class="btn btn-primary" type="button" data-check="co-perf-1">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="perf-chip-1"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="perf-fb-1" role="status" aria-live="polite" hidden></p>
+      </article>
+
+      <article class="panel" data-question="co-perf-2">
+        <h3><span class="i18n-zh">任务 2 · 哪种优化更有效</span><span class="i18n-en">Task 2 · Which optimization wins</span></h3>
+        <p>
+          <span class="i18n-zh">两种改法：把 CPI 从 2 降到 1.5，或把指令数减少 20%。哪个执行时间更短？</span>
+          <span class="i18n-en">Two options: cut CPI from 2 to 1.5, or cut instruction count by 20%. Which gives the shorter run time?</span>
+        </p>
+        <div class="q-choices" role="radiogroup" aria-label="Task 2 choices" data-aria-zh="任务 2 选项" data-aria-en="Task 2 choices">
+          <label class="chip"><input type="radio" name="perf-choice" value="cpi"> <span class="i18n-zh">降低 CPI</span><span class="i18n-en">Lower CPI</span></label>
+          <label class="chip"><input type="radio" name="perf-choice" value="count"> <span class="i18n-zh">减少指令数</span><span class="i18n-en">Fewer instructions</span></label>
+          <label class="chip"><input type="radio" name="perf-choice" value="same"> <span class="i18n-zh">一样快</span><span class="i18n-en">Same</span></label>
+          <label class="chip"><input type="radio" name="perf-choice" value="unknown"> <span class="i18n-zh">无法比较</span><span class="i18n-en">Cannot compare</span></label>
+        </div>
+        <div class="control-row">
+          <button class="btn btn-primary" type="button" data-check="co-perf-2">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="perf-chip-2"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="perf-fb-2" role="status" aria-live="polite" hidden></p>
+      </article>
+    </section>
+
+    <aside class="panel" aria-labelledby="eng-title">
+      <h2 id="eng-title"><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering view</span></h2>
+      <p>
+        <span class="i18n-zh">性能 = 指令数 × CPI × 时钟周期；先测出瓶颈在哪一项，再决定优化哪一项。</span>
+        <span class="i18n-en">Performance is instruction count × CPI × clock period. Measure which factor dominates before optimizing it.</span>
+      </p>
+      <p class="muted">
+        <span class="i18n-zh">三项常常互相拉扯：减少指令可能抬高 CPI，提高主频可能增加功耗，改动要用数据验证。</span>
+        <span class="i18n-en">The three factors fight each other: fewer instructions can raise CPI, a faster clock can cost power. Validate every change with data.</span>
+      </p>
+    </aside>
+
+    <nav class="panel" aria-label="课程导航">
+      <p>
+        <span class="i18n-zh">上一课：</span><span class="i18n-en">Previous: </span>
+        <a href="05-memory-hierarchy.html"><span class="i18n-zh">存储器层次</span><span class="i18n-en">The memory hierarchy</span></a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html"><span class="i18n-zh">返回课程首页</span><span class="i18n-en">Back to course home</span></a>
+        <span aria-hidden="true"> · </span>
+        <span class="i18n-zh">下一课：</span><span class="i18n-en">Next: </span>
+        <a href="07-mini-cpu.html"><span class="i18n-zh">综合练习：迷你 CPU</span><span class="i18n-en">Capstone: a mini CPU</span></a>
+      </p>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="muted">
+        <span class="i18n-zh">KH Learn-Lab · 个人公益学习工具 · 内容仅供自学参考，不构成任何培训服务。</span>
+        <span class="i18n-en">KH Learn-Lab · a free personal learning project · for self-study only, not a training service.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { t } from '../../../engine/i18n.js';
+    import { isDone, setDone, onProgressChange } from '../../../engine/storage.js';
+    import { judgeText, judgeChoice, feedback } from '../../../engine/judge.js';
+
+    const COURSE_ID = 'co';
+    const UNIT_QUESTIONS = ['co-perf-1', 'co-perf-2'];
+    const lastFeedback = {};
+
+    const QUESTIONS = {
+      'co-perf-1': {
+        kind: 'text', input: 'perf-q1', feedback: 'perf-fb-1', chip: 'perf-chip-1',
+        expected: '2',
+        emptyZh: '先写下数字，再点判定。', emptyEn: 'Write a number first, then check.',
+        hintZh: '先算总周期数（指令数 × CPI），再除以主频。',
+        hintEn: 'Multiply instruction count by CPI, then divide by the clock rate.'
+      },
+      'co-perf-2': {
+        kind: 'choice', choiceName: 'perf-choice', feedback: 'perf-fb-2', chip: 'perf-chip-2',
+        expected: 'cpi',
+        emptyZh: '先选一种改法，再点判定。', emptyEn: 'Pick one option first, then check.',
+        hintZh: '分别算两种改动的倍数：CPI 方案是 0.75，指令数方案是 0.8。',
+        hintEn: 'Compare the factors: the CPI option gives 0.75, the instruction option gives 0.8.'
+      }
+    };
+
+    function showFeedback(el, result, ok) {
+      if (!el) return;
+      el.textContent = result.message;
+      el.classList.remove('is-ok', 'is-error');
+      el.classList.add(ok ? 'is-ok' : 'is-error');
+      el.hidden = false;
+    }
+
+    function setChip(chipId, done) {
+      const chip = document.getElementById(chipId);
+      if (!chip) return;
+      chip.textContent = done ? t('已完成', 'Done') : t('未完成', 'Not started');
+    }
+
+    function isQuestionDone(questionId) {
+      try {
+        return isDone(COURSE_ID, questionId) === true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function syncChips() {
+      Object.entries(QUESTIONS).forEach(([questionId, config]) => {
+        setChip(config.chip, isQuestionDone(questionId));
+      });
+    }
+
+    function renderUnitStatus() {
+      const done = UNIT_QUESTIONS.filter(isQuestionDone).length;
+      const count = document.getElementById('unit-count');
+      const chip = document.getElementById('unit-chip');
+      if (count) {
+        count.textContent = t(`本课 ${done} / ${UNIT_QUESTIONS.length} 题已完成`, `${done} / ${UNIT_QUESTIONS.length} tasks done`);
+      }
+      if (chip) {
+        chip.textContent = done === 0 ? t('未开始', 'Not started')
+          : done === UNIT_QUESTIONS.length ? t('已完成', 'Done') : t('进行中', 'In progress');
+      }
+    }
+
+    function renderFeedback() {
+      Object.entries(lastFeedback).forEach(([questionId, item]) => {
+        const config = QUESTIONS[questionId];
+        if (!config) return;
+        showFeedback(document.getElementById(config.feedback), feedback(item.ok, item.zh, item.en), item.ok);
+      });
+    }
+
+    function renderPerformance() {
+      const countEl = document.getElementById('perf-count');
+      const cpiEl = document.getElementById('perf-cpi');
+      const clockEl = document.getElementById('perf-clock');
+      const outEl = document.getElementById('perf-output');
+      if (!countEl || !cpiEl || !clockEl || !outEl) return;
+
+      const count = Math.max(1, Number(countEl.value) || 1);
+      const cpi = Math.max(0.1, Number(cpiEl.value) || 0.1);
+      const ghz = Math.max(0.1, Number(clockEl.value) || 0.1);
+
+      const seconds = (count * cpi) / (ghz * 1e9);
+      const micros = seconds * 1e6;
+      const display = micros >= 1000
+        ? `${Number((micros / 1000).toFixed(2))} ms`
+        : `${Number(micros.toFixed(2))} µs`;
+
+      outEl.innerHTML = [
+        `<p>${t('总周期数', 'Total cycles')} = ${count} × ${cpi} = ${Number((count * cpi).toFixed(2))}</p>`,
+        `<p>${t('执行时间', 'Execution time')} = ${count} × ${cpi} ÷ ${ghz} GHz = <strong>${display}</strong></p>`
+      ].join('');
+    }
+
+    function renderAll() {
+      document.title = t('第 6 课 · 从指令到程序与性能 · KH Learn-Lab', 'Lesson 6 · From Instructions to Programs and Performance · KH Learn-Lab');
+      renderPerformance();
+      syncChips();
+      renderUnitStatus();
+      renderFeedback();
+    }
+
+    function checkQuestion(questionId) {
+      const config = QUESTIONS[questionId];
+      if (!config) return;
+      let ok = false;
+
+      if (config.kind === 'choice') {
+        const picked = document.querySelector(`input[name="${config.choiceName}"]:checked`);
+        if (!picked) {
+          lastFeedback[questionId] = { ok: false, zh: config.emptyZh, en: config.emptyEn };
+          renderFeedback();
+          return;
+        }
+        ok = judgeChoice(picked.value, config.expected) === true;
+      } else {
+        const inputEl = document.getElementById(config.input);
+        const raw = inputEl ? inputEl.value.trim() : '';
+        if (!raw) {
+          lastFeedback[questionId] = { ok: false, zh: config.emptyZh, en: config.emptyEn };
+          renderFeedback();
+          return;
+        }
+        ok = judgeText(raw, config.expected) === true;
+      }
+
+      lastFeedback[questionId] = { ok, zh: config.hintZh, en: config.hintEn };
+      renderFeedback();
+
+      if (ok) {
+        try {
+          setDone(COURSE_ID, questionId, true);
+        } catch (error) {
+          /* keep feedback */
+        }
+        setChip(config.chip, true);
+      }
+    }
+
+    document.querySelectorAll('[data-check]').forEach((button) => {
+      button.addEventListener('click', () => checkQuestion(button.dataset.check));
+    });
+
+    document.querySelectorAll('[data-question] input').forEach((input) => {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          const article = input.closest('[data-question]');
+          const button = article ? article.querySelector('[data-check]') : null;
+          if (button) button.click();
+        }
+      });
+    });
+
+    ['perf-count', 'perf-cpi', 'perf-clock'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', renderPerformance);
+    });
+
+    document.addEventListener('kh-learn-lab:langchange', renderAll);
+    renderAll();
+    onProgressChange(() => {
+      syncChips();
+      renderUnitStatus();
+    });
+    function applyAriaLabels() {
+      const siteNav = document.querySelector('.site-nav');
+      const breadcrumb = document.querySelector('.breadcrumb');
+      const courseNav = document.querySelector('nav.panel');
+      if (siteNav) siteNav.setAttribute('aria-label', t('站点导航', 'Site navigation'));
+      if (breadcrumb) breadcrumb.setAttribute('aria-label', t('面包屑', 'Breadcrumb'));
+      if (courseNav) courseNav.setAttribute('aria-label', t('课程导航', 'Course navigation'));
+      document.querySelectorAll('[data-aria-zh]').forEach((el) => {
+        el.setAttribute('aria-label', t(el.dataset.ariaZh, el.dataset.ariaEn));
+      });
+    }
+    document.addEventListener('kh-learn-lab:langchange', applyAriaLabels);
+    applyAriaLabels();
+  </script>
+</body>
+</html>

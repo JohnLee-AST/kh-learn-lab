@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 5 课：列表与字典 · Python 编程入门 · KH Learn-Lab" data-title-en="Lesson 5: Lists and dictionaries · Python · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 5 课：列表与字典 · Python 编程入门 · KH Learn-Lab</title>
+  <meta name="description" content="用列表保存一串数据，用字典统计对应关系。Store sequences in lists and key-value counts in dictionaries.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b09'/%3E%3Crect x='11' y='11' width='10' height='10' rx='3' fill='%23d8f265'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+      </nav>
+      <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 5 课</span><span class="i18n-en">Lesson 5</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">进阶 · 第 5 课</span><span class="i18n-en">Build · Lesson 5</span></span>
+      <h1><span class="i18n-zh">列表与字典</span><span class="i18n-en">Lists and dictionaries</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">用列表保存一串数据，用字典保存对应关系。选对结构，后面的汇总和统计会短很多。</span>
+        <span class="i18n-en">Keep a sequence in a list and key-value pairs in a dictionary. The right structure makes summaries and counting much shorter.</span>
+      </p>
+      <p class="status" id="engine-status"></p>
+    </section>
+
+    <section class="panel">
+      <h2><span class="i18n-zh">最小示例</span><span class="i18n-en">Minimal example</span></h2>
+      <p>
+        <span class="i18n-zh">列表用方括号，下标从 0 开始；字典用花括号，按键取值。遍历字典时，<code>items()</code> 同时给出键和值。</span>
+        <span class="i18n-en">Lists use brackets and indexes start at 0. Dictionaries use braces and look up values by key. When looping over a dictionary, <code>items()</code> gives key and value together.</span>
+      </p>
+      <pre class="output">prices = [8, 15, 22, 5, 30]
+print(prices[0])
+print(sum(prices))</pre>
+      <p class="muted">
+        <span class="i18n-zh">第一行输出 <code>8</code>，第二行输出 <code>80</code>。<code>max(prices)</code> 会给出最大值。</span>
+        <span class="i18n-en">The first line prints <code>8</code>, the second prints <code>80</code>, and <code>max(prices)</code> gives the largest value.</span>
+      </p>
+    </section>
+
+    <article class="panel unit" data-exercise="py-05-ex1"
+      data-expected="合计：80&#10;最贵：30"
+      data-pass-hint-zh="合计与最大值都正确，这一题已记入本地进度"
+      data-pass-hint-en="Both the total and the maximum are correct. This exercise is saved"
+      data-fail-hint-zh="用 sum(prices) 求合计，用 max(prices) 找最大值"
+      data-fail-hint-en="Use sum(prices) for the total and max(prices) for the largest value">
+      <h2><span class="i18n-zh">练习 1：汇总一组价格</span><span class="i18n-en">Exercise 1: Summarize prices</span></h2>
+      <p>
+        <span class="i18n-zh">对 <code>prices</code> 求合计与最大值，输出两行：<code>合计：80</code> 和 <code>最贵：30</code>。</span>
+        <span class="i18n-en">For <code>prices</code>, compute the total and the maximum and print two lines: <code>合计：80</code> and <code>最贵：30</code>.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">提示：Python 内置的 <code>sum()</code> 与 <code>max()</code> 可以直接处理列表。</span>
+        <span class="i18n-en">Hint: the built-in <code>sum()</code> and <code>max()</code> work directly on lists.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-05-ex1"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-05-ex1" rows="8" cols="60" spellcheck="false" data-role="code">prices = [8, 15, 22, 5, 30]
+
+print(f"合计：{0}")
+print(f"最贵：{0}")</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <article class="panel unit" data-exercise="py-05-ex2"
+      data-expected="code：2&#10;test：1"
+      data-pass-hint-zh="词频统计正确，这一题已记入本地进度"
+      data-pass-hint-en="The word count is correct. This exercise is saved"
+      data-fail-hint-zh="遍历 words，用 counts.get(word, 0) + 1 累加每个词的次数"
+      data-fail-hint-en="Loop over words and accumulate with counts.get(word, 0) + 1">
+      <h2><span class="i18n-zh">练习 2：统计每个词出现几次</span><span class="i18n-en">Exercise 2: Count each word</span></h2>
+      <p>
+        <span class="i18n-zh">统计 <code>words</code> 中每个词出现的次数，按首次出现顺序输出 <code>code：2</code> 和 <code>test：1</code>。</span>
+        <span class="i18n-en">Count how often each word appears in <code>words</code> and print <code>code：2</code> then <code>test：1</code>, in first-seen order.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">提示：字典的 <code>get</code> 可以给缺失的键一个默认次数 0。</span>
+        <span class="i18n-en">Hint: the dictionary's <code>get</code> method can supply a default count of 0 for a missing key.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-05-ex2"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-05-ex2" rows="11" cols="60" spellcheck="false" data-role="code">words = ["code", "test", "code"]
+counts = {}
+
+# 把每个词的出现次数记到 counts / count each word
+for word in words:
+    counts[word] = 0
+
+for word, count in counts.items():
+    print(f"{word}：{count}")</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <aside class="panel">
+      <h2><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering note</span></h2>
+      <p>
+        <span class="i18n-zh">选对数据结构，代码会短很多；遍历时想清楚哪个是键、哪个是值。</span>
+        <span class="i18n-en">Choosing the right structure shortens the code. When iterating, know which part is the key and which is the value.</span>
+      </p>
+    </aside>
+
+    <section class="panel" aria-labelledby="lesson-progress-title">
+      <h2 id="lesson-progress-title"><span class="i18n-zh">本课完成情况</span><span class="i18n-en">Lesson progress</span></h2>
+      <p class="status" id="lesson-progress"></p>
+      <div class="progress" aria-hidden="true">
+        <div class="progress-bar" id="lesson-progress-bar" style="width: 0%"></div>
+      </div>
+      <div class="control-row">
+        <a class="btn btn-secondary" href="04-functions.html"><span class="i18n-zh">上一课</span><span class="i18n-en">Previous</span></a>
+        <a class="btn btn-secondary" href="../index.html"><span class="i18n-zh">课程地图</span><span class="i18n-en">Course map</span></a>
+        <a class="btn btn-primary" href="06-errors-tests.html"><span class="i18n-zh">下一课：错误处理与测试</span><span class="i18n-en">Next: Errors and tests</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p class="muted">
+      <span class="i18n-zh">KH Learn-Lab 是个人公益学习工具，免费、无需账号；进度默认只保存在本机，不收集个人信息。不提供培训服务。</span>
+      <span class="i18n-en">KH Learn-Lab is a free public learning tool with no account system. Progress stays in your browser and no personal data is collected. No tutoring services are offered.</span>
+    </p>
+  </footer>
+
+  <script type="module" src="../../../engine/i18n.js"></script>
+  <script type="module" src="../lesson-runtime.js"></script>
+</body>
+</html>

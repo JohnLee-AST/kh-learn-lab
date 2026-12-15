@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 2 课 · 逻辑门与组合电路 · KH Learn-Lab" data-title-en="Lesson 2 · Logic Gates and Combinational Circuits · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 2 课 · 逻辑门与组合电路 · KH Learn-Lab</title>
+  <meta name="description" content="切换输入、选择逻辑门，观察输出与真值表。">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <style>
+    html[lang="zh"] .i18n-en { display: none !important; }
+    html[lang="en"] .i18n-zh { display: none !important; }
+    .gate-figure { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+    .gate-figure svg { width: min(100%, 270px); height: auto; }
+    .gate-figure .gate-output { font-size: 1.25rem; font-weight: 700; }
+    .gate-inputs .btn { min-height: 44px; min-width: 92px; }
+    .truth-table tr[data-current="true"] td { font-weight: 700; }
+    .truth-table .input { width: 4.75rem; text-align: center; }
+    .q-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .q-choices .chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      min-height: 44px; padding: 0.4rem 0.9rem; cursor: pointer;
+    }
+    .q-choices .chip:has(input:checked) { outline: 2px solid currentColor; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+        <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 2 课</span><span class="i18n-en">Lesson 2</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">第 2 课 · 入门</span><span class="i18n-en">Lesson 2 · Starter</span></span>
+      <h1><span class="i18n-zh">逻辑门与组合电路</span><span class="i18n-en">Logic Gates and Combinational Circuits</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">本课目标：用与、或、非、异或把输入组合成输出，并能用真值表验证一个小电路。</span>
+        <span class="i18n-en">Goal: combine inputs with AND, OR, NOT, and XOR, then verify a small circuit with a truth table.</span>
+      </p>
+      <p class="status">
+        <span class="chip" id="unit-chip"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+        <span class="muted" id="unit-count"></span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="concept-title">
+      <h2 id="concept-title"><span class="i18n-zh">最小概念：门就是规则</span><span class="i18n-en">Minimal concept: a gate is a rule</span></h2>
+      <ul class="muted">
+        <li><span class="i18n-zh"><strong>AND</strong>：两个输入都是 1，输出才是 1。</span><span class="i18n-en"><strong>AND</strong>: output is 1 only when both inputs are 1.</span></li>
+        <li><span class="i18n-zh"><strong>OR</strong>：只要有一个输入是 1，输出就是 1。</span><span class="i18n-en"><strong>OR</strong>: output is 1 when at least one input is 1.</span></li>
+        <li><span class="i18n-zh"><strong>XOR</strong>：两个输入不同，输出才是 1。</span><span class="i18n-en"><strong>XOR</strong>: output is 1 only when the inputs differ.</span></li>
+        <li><span class="i18n-zh"><strong>NOT</strong>：把 0 变 1、1 变 0，只用一个输入。</span><span class="i18n-en"><strong>NOT</strong>: flips one input, 0 to 1 and 1 to 0.</span></li>
+      </ul>
+      <p class="hint">
+        <span class="i18n-zh">把门的输出接到下一个门的输入，就得到组合电路；验证它的办法是把所有输入组合列成真值表。</span>
+        <span class="i18n-en">Wire a gate's output into another gate's input and you have a combinational circuit. List every input combination in a truth table to verify it.</span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="sim-title">
+      <h2 id="sim-title"><span class="i18n-zh">操作区：门电路</span><span class="i18n-en">Playground: gate circuit</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">先选一种门，再点 A、B 两个按钮切换 0 和 1，输出和下方真值表会跟着变化。</span>
+        <span class="i18n-en">Pick a gate, then toggle A and B. The output and the truth table update as you go.</span>
+      </p>
+
+      <div class="control-row">
+        <div class="field">
+          <label for="gate-select"><span class="i18n-zh">门的类型</span><span class="i18n-en">Gate type</span></label>
+          <select class="select" id="gate-select">
+            <option value="AND" data-zh="AND（与门）" data-en="AND" selected></option>
+            <option value="OR" data-zh="OR（或门）" data-en="OR"></option>
+            <option value="XOR" data-zh="XOR（异或门）" data-en="XOR"></option>
+            <option value="NOT" data-zh="NOT（非门）" data-en="NOT"></option>
+          </select>
+        </div>
+        <div class="field gate-inputs">
+          <label for="input-a"><span class="i18n-zh">输入 A</span><span class="i18n-en">Input A</span></label>
+          <button class="btn btn-secondary" id="input-a" type="button" aria-pressed="false">A = 0</button>
+        </div>
+        <div class="field gate-inputs">
+          <label for="input-b"><span class="i18n-zh">输入 B</span><span class="i18n-en">Input B</span></label>
+          <button class="btn btn-secondary" id="input-b" type="button" aria-pressed="false">B = 0</button>
+        </div>
+      </div>
+
+      <div class="output">
+        <div class="gate-figure">
+          <div id="gate-figure"></div>
+          <p class="gate-output">Y = <strong id="gate-y">0</strong></p>
+        </div>
+        <p class="muted" id="gate-expr">Y = A · B</p>
+      </div>
+      <p class="hint" id="gate-note"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="truth-title">
+      <h2 id="truth-title"><span class="i18n-zh">当前门的真值表</span><span class="i18n-en">Truth table for the selected gate</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">加粗的一行对应你现在的输入组合。</span>
+        <span class="i18n-en">The bold row matches your current inputs.</span>
+      </p>
+      <table class="truth-table">
+        <caption class="sr-only">
+          <span class="i18n-zh">当前所选逻辑门的输入与输出对照</span>
+          <span class="i18n-en">Inputs and output of the selected logic gate</span>
+        </caption>
+        <thead>
+          <tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Y</th></tr>
+        </thead>
+        <tbody id="gate-truth-body"></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="task-title">
+      <h2 id="task-title"><span class="i18n-zh">动手任务</span><span class="i18n-en">Hands-on tasks</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">答对后自动记录完成状态；反馈只说明对错和一句方向提示。</span>
+        <span class="i18n-en">Correct answers are recorded automatically. Feedback is right or wrong plus one short hint.</span>
+      </p>
+
+      <article class="panel" data-question="co-gates-1">
+        <h3><span class="i18n-zh">任务 1 · 找出输出为 0 的门</span><span class="i18n-en">Task 1 · Find the gate that outputs 0</span></h3>
+        <p>
+          <span class="i18n-zh">当 A = 1、B = 1 时，下面哪个门的输出是 0？</span>
+          <span class="i18n-en">With A = 1 and B = 1, which gate outputs 0?</span>
+        </p>
+        <div class="q-choices" role="radiogroup" aria-label="Task 1 choices" data-aria-zh="任务 1 选项" data-aria-en="Task 1 choices">
+          <label class="chip"><input type="radio" name="gate-choice" value="AND"> AND</label>
+          <label class="chip"><input type="radio" name="gate-choice" value="OR"> OR</label>
+          <label class="chip"><input type="radio" name="gate-choice" value="XOR"> XOR</label>
+        </div>
+        <div class="control-row">
+          <button class="btn btn-primary" type="button" data-check="co-gates-1">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="gate1-chip"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="gate1-feedback" role="status" aria-live="polite" hidden></p>
+      </article>
+
+      <article class="panel" data-question="co-gates-2">
+        <h3><span class="i18n-zh">任务 2 · 补全与门真值表</span><span class="i18n-en">Task 2 · Complete the AND truth table</span></h3>
+        <p>
+          <span class="i18n-zh">下面是与门的四种输入组合，把 Y 列的结果填成 0 或 1。</span>
+          <span class="i18n-en">These are the four input rows of an AND gate. Fill the Y column with 0 or 1.</span>
+        </p>
+        <table class="truth-table">
+          <caption class="sr-only">
+            <span class="i18n-zh">需要补全的与门真值表</span>
+            <span class="i18n-en">AND gate truth table to complete</span>
+          </caption>
+          <thead>
+            <tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Y</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td><input class="input" type="text" inputmode="numeric" maxlength="1" data-tt-answer data-answer="0" aria-label="Y for A=0, B=0" data-aria-zh="A 为 0、B 为 0 时 Y 的值" data-aria-en="Y for A=0, B=0"></td></tr>
+            <tr><td>0</td><td>1</td><td><input class="input" type="text" inputmode="numeric" maxlength="1" data-tt-answer data-answer="0" aria-label="Y for A=0, B=1" data-aria-zh="A 为 0、B 为 1 时 Y 的值" data-aria-en="Y for A=0, B=1"></td></tr>
+            <tr><td>1</td><td>0</td><td><input class="input" type="text" inputmode="numeric" maxlength="1" data-tt-answer data-answer="0" aria-label="Y for A=1, B=0" data-aria-zh="A 为 1、B 为 0 时 Y 的值" data-aria-en="Y for A=1, B=0"></td></tr>
+            <tr><td>1</td><td>1</td><td><input class="input" type="text" inputmode="numeric" maxlength="1" data-tt-answer data-answer="1" aria-label="Y for A=1, B=1" data-aria-zh="A 为 1、B 为 1 时 Y 的值" data-aria-en="Y for A=1, B=1"></td></tr>
+          </tbody>
+        </table>
+        <div class="control-row">
+          <button class="btn btn-primary" type="button" data-check="co-gates-2">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="gate2-chip"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="gate2-feedback" role="status" aria-live="polite" hidden></p>
+      </article>
+    </section>
+
+    <aside class="panel" aria-labelledby="eng-title">
+      <h2 id="eng-title"><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering view</span></h2>
+      <p>
+        <span class="i18n-zh">门电路的价值在组合：把简单门按规则连起来，就能得到行为可预测的模块；验证一个模块，先穷举它的输入。</span>
+        <span class="i18n-en">The value of gates is composition: simple rules wired together become modules with predictable behavior. To verify one, enumerate its inputs first.</span>
+      </p>
+      <p class="muted">
+        <span class="i18n-zh">输入组合一多，穷举成本会上升，这时才需要抽象和分层，不要一上来就画大图。</span>
+        <span class="i18n-en">As input combinations grow, exhaustive checks get expensive; that is when abstraction and layers earn their place.</span>
+      </p>
+    </aside>
+
+    <nav class="panel" aria-label="课程导航">
+      <p>
+        <span class="i18n-zh">上一课：</span><span class="i18n-en">Previous: </span>
+        <a href="01-binary-hex.html"><span class="i18n-zh">位、进制与位宽</span><span class="i18n-en">Bits, bases, and width</span></a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html"><span class="i18n-zh">返回课程首页</span><span class="i18n-en">Back to course home</span></a>
+        <span aria-hidden="true"> · </span>
+        <span class="i18n-zh">下一课：</span><span class="i18n-en">Next: </span>
+        <a href="03-adder-alu.html"><span class="i18n-zh">加法器与 ALU</span><span class="i18n-en">Adders and the ALU</span></a>
+      </p>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="muted">
+        <span class="i18n-zh">KH Learn-Lab · 个人公益学习工具 · 内容仅供自学参考，不构成任何培训服务。</span>
+        <span class="i18n-en">KH Learn-Lab · a free personal learning project · for self-study only, not a training service.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { t } from '../../../engine/i18n.js';
+    import { isDone, setDone, onProgressChange } from '../../../engine/storage.js';
+    import { judgeText, judgeChoice, feedback } from '../../../engine/judge.js';
+
+    const COURSE_ID = 'co';
+    const UNIT_QUESTIONS = ['co-gates-1', 'co-gates-2'];
+    const lastFeedback = {};
+
+    const GATES = {
+      AND: { expr: 'Y = A · B', zh: '与门', noteZh: '两个输入都为 1，输出才是 1。', noteEn: 'The output is 1 only when both inputs are 1.' },
+      OR: { expr: 'Y = A + B', zh: '或门', noteZh: '有一个输入为 1，输出就是 1。', noteEn: 'The output is 1 when at least one input is 1.' },
+      XOR: { expr: 'Y = A ⊕ B', zh: '异或门', noteZh: '两个输入不同，输出才是 1。', noteEn: 'The output is 1 only when the inputs differ.' },
+      NOT: { expr: 'Y = ¬A', zh: '非门', noteZh: '非门只读取 A，B 不参与计算。', noteEn: 'NOT reads only A; B is ignored.' }
+    };
+
+    const state = { gate: 'AND', a: 0, b: 0 };
+
+    function calc(gate, a, b) {
+      switch (gate) {
+        case 'AND': return a & b;
+        case 'OR': return a | b;
+        case 'XOR': return a ^ b;
+        case 'NOT': return a ? 0 : 1;
+        default: return 0;
+      }
+    }
+
+    function gateSvg(gate, a, b) {
+      const parts = [];
+      const line = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+      const label = (x, y, text) => `<text x="${x}" y="${y}" fill="currentColor" stroke="none" font-size="12">${text}</text>`;
+
+      if (gate === 'NOT') {
+        parts.push(line(0, 42, 55, 42));
+        parts.push(label(4, 36, `A = ${a}`));
+        parts.push('<path d="M55 14 L55 70 L105 42 Z"/>');
+        parts.push('<circle cx="112" cy="42" r="6"/>');
+        parts.push(line(118, 42, 150, 42));
+        parts.push(label(154, 46, 'Y'));
+      } else {
+        const inputEnd = gate === 'AND' ? 50 : 58;
+        parts.push(line(0, 26, inputEnd, 26));
+        parts.push(line(0, 58, inputEnd, 58));
+        parts.push(label(4, 20, `A = ${a}`));
+        parts.push(label(4, 76, `B = ${b}`));
+
+        if (gate === 'AND') {
+          parts.push('<path d="M50 14 H84 A28 28 0 0 1 84 70 H50 Z"/>');
+        } else if (gate === 'OR') {
+          parts.push('<path d="M50 14 Q94 14 112 42 Q94 70 50 70 Q66 42 50 14 Z"/>');
+        } else {
+          parts.push('<path d="M50 14 Q94 14 112 42 Q94 70 50 70 Q66 42 50 14 Z"/>');
+          parts.push('<path d="M41 14 Q57 42 41 70"/>');
+        }
+
+        parts.push(line(112, 42, 150, 42));
+        parts.push(label(154, 46, 'Y'));
+      }
+
+      const aria = t(`${GATES[gate].zh}示意图，A 为 ${a}，B 为 ${b}`, `${gate} gate diagram with A = ${a} and B = ${b}`);
+      return `<svg viewBox="0 0 180 86" role="img" aria-label="${aria}"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${parts.join('')}</g></svg>`;
+    }
+
+    function renderTruthTable() {
+      const body = document.getElementById('gate-truth-body');
+      if (!body) return;
+
+      const rows = state.gate === 'NOT' ? [[0, null], [1, null]] : [[0, 0], [0, 1], [1, 0], [1, 1]];
+      body.innerHTML = rows.map(([rowA, rowB]) => {
+        const rowY = calc(state.gate, rowA, rowB === null ? 0 : rowB);
+        const isCurrent = state.gate === 'NOT' ? rowA === state.a : rowA === state.a && rowB === state.b;
+        return `<tr${isCurrent ? ' data-current="true"' : ''}><td>${rowA}</td><td>${rowB === null ? '—' : rowB}</td><td>${rowY}</td></tr>`;
+      }).join('');
+    }
+
+    function updateGateOptions() {
+      document.querySelectorAll('#gate-select option').forEach((option) => {
+        option.textContent = t(option.dataset.zh, option.dataset.en);
+      });
+    }
+
+    function renderSimulator() {
+      const gate = state.gate;
+      const figure = document.getElementById('gate-figure');
+      const yEl = document.getElementById('gate-y');
+      const exprEl = document.getElementById('gate-expr');
+      const noteEl = document.getElementById('gate-note');
+      const aButton = document.getElementById('input-a');
+      const bButton = document.getElementById('input-b');
+
+      if (figure) figure.innerHTML = gateSvg(gate, state.a, state.b);
+      if (yEl) yEl.textContent = String(calc(gate, state.a, state.b));
+      if (exprEl) exprEl.textContent = GATES[gate].expr;
+      if (noteEl) noteEl.textContent = t(GATES[gate].noteZh, GATES[gate].noteEn);
+      if (aButton) {
+        aButton.textContent = `A = ${state.a}`;
+        aButton.setAttribute('aria-pressed', state.a === 1 ? 'true' : 'false');
+      }
+      if (bButton) {
+        bButton.textContent = `B = ${state.b}`;
+        bButton.setAttribute('aria-pressed', state.b === 1 ? 'true' : 'false');
+        bButton.disabled = gate === 'NOT';
+      }
+
+      renderTruthTable();
+    }
+
+    function showFeedback(el, result, ok) {
+      if (!el) return;
+      el.textContent = result.message;
+      el.classList.remove('is-ok', 'is-error');
+      el.classList.add(ok ? 'is-ok' : 'is-error');
+      el.hidden = false;
+    }
+
+    function setChip(chipId, done) {
+      const chip = document.getElementById(chipId);
+      if (!chip) return;
+      chip.textContent = done ? t('已完成', 'Done') : t('未完成', 'Not started');
+    }
+
+    function isQuestionDone(questionId) {
+      try {
+        return isDone(COURSE_ID, questionId) === true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function syncChips() {
+      [['co-gates-1', 'gate1-chip'], ['co-gates-2', 'gate2-chip']].forEach(([questionId, chipId]) => {
+        setChip(chipId, isQuestionDone(questionId));
+      });
+    }
+
+    function renderUnitStatus() {
+      const done = UNIT_QUESTIONS.filter(isQuestionDone).length;
+      const count = document.getElementById('unit-count');
+      const chip = document.getElementById('unit-chip');
+      if (count) {
+        count.textContent = t(
+          `本课 ${done} / ${UNIT_QUESTIONS.length} 题已完成`,
+          `${done} / ${UNIT_QUESTIONS.length} tasks done`
+        );
+      }
+      if (chip) {
+        chip.textContent = done === 0 ? t('未开始', 'Not started')
+          : done === UNIT_QUESTIONS.length ? t('已完成', 'Done') : t('进行中', 'In progress');
+      }
+    }
+
+    function renderFeedback() {
+      Object.entries(lastFeedback).forEach(([questionId, stateItem]) => {
+        const feedbackId = questionId === 'co-gates-1' ? 'gate1-feedback' : 'gate2-feedback';
+        showFeedback(document.getElementById(feedbackId), feedback(stateItem.ok, stateItem.zh, stateItem.en), stateItem.ok);
+      });
+    }
+
+    function renderAll() {
+      document.title = t('第 2 课 · 逻辑门与组合电路 · KH Learn-Lab', 'Lesson 2 · Logic Gates and Combinational Circuits · KH Learn-Lab');
+      updateGateOptions();
+      renderSimulator();
+      syncChips();
+      renderUnitStatus();
+      renderFeedback();
+    }
+
+    function markLastFeedback(questionId, ok, zh, en) {
+      lastFeedback[questionId] = { ok, zh, en };
+      renderFeedback();
+    }
+
+    function checkGateChoice() {
+      const picked = document.querySelector('input[name="gate-choice"]:checked');
+      if (!picked) {
+        markLastFeedback('co-gates-1', false, '先选一个门，再点判定。', 'Pick a gate first, then check.');
+        return;
+      }
+      const ok = judgeChoice(picked.value, 'XOR') === true;
+      markLastFeedback(
+        'co-gates-1', ok,
+        'A 和 B 同时为 1 时，异或门输出 0，与门和或门输出 1。',
+        'With both inputs at 1, XOR outputs 0 while AND and OR output 1.'
+      );
+      if (ok) {
+        try {
+          setDone(COURSE_ID, 'co-gates-1', true);
+        } catch (error) {
+          /* keep feedback */
+        }
+        setChip('gate1-chip', true);
+      }
+    }
+
+    function checkTruthTable() {
+      const inputs = Array.from(document.querySelectorAll('[data-tt-answer]'));
+      if (inputs.some((input) => input.value.trim() === '')) {
+        markLastFeedback('co-gates-2', false, '先把四个格子都填上，再点判定。', 'Fill all four cells before checking.');
+        return;
+      }
+      const ok = inputs.every((input) => judgeText(input.value.trim(), input.dataset.answer) === true);
+      markLastFeedback(
+        'co-gates-2', ok,
+        '与门只有 A、B 都为 1 的那一行输出 1，其余三行都是 0。',
+        'An AND gate outputs 1 only on the row where both A and B are 1.'
+      );
+      if (ok) {
+        try {
+          setDone(COURSE_ID, 'co-gates-2', true);
+        } catch (error) {
+          /* keep feedback */
+        }
+        setChip('gate2-chip', true);
+      }
+    }
+
+    document.querySelectorAll('[data-check]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (button.dataset.check === 'co-gates-1') checkGateChoice();
+        else if (button.dataset.check === 'co-gates-2') checkTruthTable();
+      });
+    });
+
+    document.querySelectorAll('[data-question] input[type="text"]').forEach((input) => {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          const article = input.closest('[data-question]');
+          const button = article ? article.querySelector('[data-check]') : null;
+          if (button) button.click();
+        }
+      });
+    });
+
+    const gateSelect = document.getElementById('gate-select');
+    const aButton = document.getElementById('input-a');
+    const bButton = document.getElementById('input-b');
+
+    if (gateSelect) {
+      gateSelect.addEventListener('change', () => {
+        state.gate = gateSelect.value in GATES ? gateSelect.value : 'AND';
+        renderSimulator();
+      });
+    }
+    if (aButton) {
+      aButton.addEventListener('click', () => {
+        state.a = state.a === 1 ? 0 : 1;
+        renderSimulator();
+      });
+    }
+    if (bButton) {
+      bButton.addEventListener('click', () => {
+        if (state.gate === 'NOT') return;
+        state.b = state.b === 1 ? 0 : 1;
+        renderSimulator();
+      });
+    }
+
+    document.addEventListener('kh-learn-lab:langchange', renderAll);
+    renderAll();
+    onProgressChange(() => {
+      syncChips();
+      renderUnitStatus();
+    });
+    function applyAriaLabels() {
+      const siteNav = document.querySelector('.site-nav');
+      const breadcrumb = document.querySelector('.breadcrumb');
+      const courseNav = document.querySelector('nav.panel');
+      if (siteNav) siteNav.setAttribute('aria-label', t('站点导航', 'Site navigation'));
+      if (breadcrumb) breadcrumb.setAttribute('aria-label', t('面包屑', 'Breadcrumb'));
+      if (courseNav) courseNav.setAttribute('aria-label', t('课程导航', 'Course navigation'));
+      document.querySelectorAll('[data-aria-zh]').forEach((el) => {
+        el.setAttribute('aria-label', t(el.dataset.ariaZh, el.dataset.ariaEn));
+      });
+    }
+    document.addEventListener('kh-learn-lab:langchange', applyAriaLabels);
+    applyAriaLabels();
+  </script>
+</body>
+</html>

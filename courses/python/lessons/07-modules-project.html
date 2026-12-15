@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 7 课：模块与项目结构（综合） · Python 编程入门 · KH Learn-Lab" data-title-en="Lesson 7: Modules and a small project · Python · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 7 课：模块与项目结构（综合） · Python 编程入门 · KH Learn-Lab</title>
+  <meta name="description" content="把函数拆清楚，用测试守住行为，完成一个带测试的文本统计小工具。Build a small tested word-count tool from clear functions.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b09'/%3E%3Crect x='11' y='11' width='10' height='10' rx='3' fill='%23d8f265'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+      </nav>
+      <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 7 课</span><span class="i18n-en">Lesson 7</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">工程 · 第 7 课 · 综合</span><span class="i18n-en">Engineer · Lesson 7 · Project</span></span>
+      <h1><span class="i18n-zh">模块与项目结构</span><span class="i18n-en">Modules and a small project</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">拆函数、写测试，完成一个文本统计小工具。把前面几课的输出、变量、循环、函数、字典和测试串成一件完整的东西。</span>
+        <span class="i18n-en">Split functions, write tests, and finish a small text-statistics tool. This project connects output, variables, loops, functions, dictionaries, and tests into one complete piece.</span>
+      </p>
+      <p class="status" id="engine-status"></p>
+    </section>
+
+    <section class="panel">
+      <h2><span class="i18n-zh">最小示例</span><span class="i18n-en">Minimal example</span></h2>
+      <p>
+        <span class="i18n-zh">一个模块就是一组相关的函数。真实项目会把它们拆到多个文件；本页用分区模拟这种边界，重点仍是函数边界和测试。</span>
+        <span class="i18n-en">A module is a set of related functions. Real projects split them across files; this page uses sections to mimic that boundary, while the focus stays on function boundaries and tests.</span>
+      </p>
+      <pre class="output">def clean(text):
+    return text.strip().lower()
+
+print(clean("  Hello  "))</pre>
+      <p class="muted">
+        <span class="i18n-zh">小函数容易读懂、容易测试，也容易在下一个项目里复用。</span>
+        <span class="i18n-en">Small functions are easy to read, easy to test, and easy to reuse in the next project.</span>
+      </p>
+    </section>
+
+    <article class="panel unit" data-exercise="py-07-ex1"
+      data-expected="测试通过&#10;code: 3&#10;test: 2&#10;demo: 1"
+      data-pass-hint-zh="统计器通过测试并输出正确报告，这一题已记入本地进度"
+      data-pass-hint-en="The counter passes its tests and prints the right report. This exercise is saved"
+      data-fail-hint-zh="先看哪条 assert 没过，再检查词频累加与排序键"
+      data-fail-hint-en="See which assert failed, then check the counting loop and the sort key">
+      <h2><span class="i18n-zh">综合练习 1：带测试的词频统计器</span><span class="i18n-en">Project 1: A tested word counter</span></h2>
+      <p>
+        <span class="i18n-zh">补全两个函数：<code>count_words(text)</code> 返回“词 → 次数”的字典；<code>format_report(counts)</code> 返回多行报告，按次数从多到少，次数相同按字母顺序。底部 3 条测试通过后，程序会打印报告。</span>
+        <span class="i18n-en">Finish two functions: <code>count_words(text)</code> returns a word-to-count dictionary, and <code>format_report(counts)</code> returns a multi-line report sorted by count descending, then alphabetically. After the three tests at the bottom pass, the program prints the report.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">提示：排序键可以写成 <code>key=lambda item: (-item[1], item[0])</code>，先按次数降序，再按词升序。</span>
+        <span class="i18n-en">Hint: the sort key can be <code>key=lambda item: (-item[1], item[0])</code>: highest count first, then alphabetical.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-07-ex1"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-07-ex1" rows="22" cols="60" spellcheck="false" data-role="code">def count_words(text):
+    counts = {}
+    # 统计每个词 / count each word
+    return counts
+
+
+def format_report(counts):
+    # 按次数降序、同次数按词排序 / count desc, then word
+    return ""
+
+
+def run_tests():
+    sample = "code test code demo test code"
+    counts = count_words(sample)
+    assert counts == {"code": 3, "test": 2, "demo": 1}, "词频不对"
+    assert format_report({"b": 1, "a": 1}) == "a: 1\nb: 1", "排序不对"
+    assert format_report({"x": 2}) == "x: 2", "单行格式不对"
+    print("测试通过")
+
+
+run_tests()
+print(format_report(count_words("code test code demo test code")))</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <article class="panel unit" data-exercise="py-07-ex2"
+      data-expected="code&#10;None"
+      data-pass-hint-zh="复用函数与空输入边界都处理正确，这一题已记入本地进度"
+      data-pass-hint-en="The reused function and the empty-input edge case both work. This exercise is saved"
+      data-fail-hint-zh="先处理空文本返回 None，再按次数降序、词升序排序后取第一个"
+      data-fail-hint-en="Return None for empty text, then sort by count descending and word ascending and take the first">
+      <h2><span class="i18n-zh">综合练习 2：复用与边界</span><span class="i18n-en">Project 2: Reuse and boundaries</span></h2>
+      <p>
+        <span class="i18n-zh">复用上面的 <code>count_words</code> 写 <code>top_word(text)</code>：空文本返回 <code>None</code>；否则返回出现最多的词，次数相同取字典序小的。程序应输出 <code>code</code> 和 <code>None</code>。</span>
+        <span class="i18n-en">Reuse <code>count_words</code> to write <code>top_word(text)</code>: empty text returns <code>None</code>; otherwise return the most frequent word, choosing the alphabetically smallest on a tie. The program should print <code>code</code> and <code>None</code>.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">提示：空输入要先单独处理，不要直接去排序空字典。</span>
+        <span class="i18n-en">Hint: handle empty input before sorting, so you never sort an empty dictionary.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-07-ex2"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-07-ex2" rows="14" cols="60" spellcheck="false" data-role="code">def count_words(text):
+    counts = {}
+    for word in text.split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+
+def top_word(text):
+    counts = count_words(text)
+    # 空文本返回 None；否则返回出现最多的词，并列取字典序小的
+    # Empty text returns None; otherwise the most frequent word, ties alphabetical
+    return None
+
+
+print(top_word("code test code"))
+print(top_word(""))</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <aside class="panel">
+      <h2><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering note</span></h2>
+      <p>
+        <span class="i18n-zh">项目就是一组小而清楚的函数加可重复运行的测试；先处理空输入这类边界，再考虑扩展。</span>
+        <span class="i18n-en">A project is a set of small clear functions plus repeatable tests. Handle boundaries such as empty input before adding features.</span>
+      </p>
+    </aside>
+
+    <section class="panel" aria-labelledby="lesson-progress-title">
+      <h2 id="lesson-progress-title"><span class="i18n-zh">本课完成情况</span><span class="i18n-en">Lesson progress</span></h2>
+      <p class="status" id="lesson-progress"></p>
+      <div class="progress" aria-hidden="true">
+        <div class="progress-bar" id="lesson-progress-bar" style="width: 0%"></div>
+      </div>
+      <div class="control-row">
+        <a class="btn btn-secondary" href="06-errors-tests.html"><span class="i18n-zh">上一课</span><span class="i18n-en">Previous</span></a>
+        <a class="btn btn-secondary" href="../index.html"><span class="i18n-zh">课程地图</span><span class="i18n-en">Course map</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p class="muted">
+      <span class="i18n-zh">KH Learn-Lab 是个人公益学习工具，免费、无需账号；进度默认只保存在本机，不收集个人信息。不提供培训服务。</span>
+      <span class="i18n-en">KH Learn-Lab is a free public learning tool with no account system. Progress stays in your browser and no personal data is collected. No tutoring services are offered.</span>
+    </p>
+  </footer>
+
+  <script type="module" src="../../../engine/i18n.js"></script>
+  <script type="module" src="../lesson-runtime.js"></script>
+</body>
+</html>

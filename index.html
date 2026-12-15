@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html
+  lang="zh"
+  data-title-zh="KH Learn-Lab · 计算机组成原理与 Python 编程入门"
+  data-title-en="KH Learn-Lab · Computer Organization & Python Basics"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KH Learn-Lab · 计算机组成原理与 Python 编程入门</title>
+    <meta
+      name="description"
+      content="KH Learn-Lab：免费、无账号的计算机基础练习工具。Free, account-free hands-on practice for computer organization and Python basics."
+    />
+    <script>
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          const storedLang = localStorage.getItem('kh-learn-lab.lang')
+            || localStorage.getItem('learn-lab.lang');
+          if (storedLang === 'en') {
+            document.documentElement.lang = 'en';
+          }
+        } catch (error) {
+          /* 隐私模式下忽略 */
+        }
+        // 兜底：若视觉模块未能加载，3 秒后恢复内容可见性
+        window.setTimeout(function () {
+          if (!document.documentElement.hasAttribute('data-visuals-ready')) {
+            document.documentElement.classList.remove('js');
+          }
+        }, 3000);
+      })();
+    </script>
+    <!--
+      进度码服务地址（Cloudflare Workers）。
+      留空表示未配置，页面会自动退化为纯本地模式。
+      部署 Worker 后填写，例如：https://kh-learn-lab-progress.<your-subdomain>.workers.dev
+    -->
+    <meta name="kh-learn-lab-api" content="" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b09'/%3E%3Crect x='11' y='11' width='10' height='10' rx='3' fill='%23d8f265'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-veil" aria-hidden="true"></div>
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="./index.html">KH Learn-Lab</a>
+        <nav class="site-nav" aria-label="站点导航">
+          <a href="./index.html" aria-current="page">
+            <span class="i18n-zh">首页</span><span class="i18n-en">Home</span>
+          </a>
+          <a href="./courses/co/index.html">
+            <span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Organization</span>
+          </a>
+          <a href="./courses/python/index.html">
+            <span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python Basics</span>
+          </a>
+          <a href="./about.html">
+            <span class="i18n-zh">关于项目</span><span class="i18n-en">About</span>
+          </a>
+        </nav>
+        <button class="btn lang-toggle" type="button" data-lang-toggle aria-label="Switch to English">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">
+            <span class="num">00</span>
+            <span class="i18n-zh">公益 · 免费 · 无账号 · 无追踪</span>
+            <span class="i18n-en">Nonprofit · Free · No account · No tracking</span>
+          </p>
+          <h1>
+            <span class="i18n-zh">把计算机基础拆成可以动手的小练习</span>
+            <span class="i18n-en">Turn computing basics into hands-on practice</span>
+          </h1>
+          <p class="lede">
+            <span class="i18n-zh">
+              两个方向：计算机组成原理用可视化交互理解二进制、逻辑门与指令步骤；Python
+              入门在浏览器里直接写代码、运行、看判定。不需要注册，不需要安装，打开网页就能开始。
+            </span>
+            <span class="i18n-en">
+              Two tracks: explore binary numbers, logic gates and instruction steps through
+              visual interaction, or write and run Python right in the browser. No sign-up,
+              no install — just open the page.
+            </span>
+          </p>
+          <p class="lede muted">
+            <span class="i18n-zh">
+              所有题目与素材均为本项目原创。进度默认保存在你自己的浏览器里，项目不收集任何身份信息。
+            </span>
+            <span class="i18n-en">
+              Every exercise and asset is original. Progress stays in your own browser by
+              default, and the project collects no identity information.
+            </span>
+          </p>
+          <dl class="hero-meta">
+            <div>
+              <dt><span class="i18n-zh">课程方向</span><span class="i18n-en">Tracks</span></dt>
+              <dd>
+                <span class="i18n-zh">计算机组成原理 / Python</span>
+                <span class="i18n-en">Computer Organization / Python</span>
+              </dd>
+            </div>
+            <div>
+              <dt><span class="i18n-zh">账号</span><span class="i18n-en">Account</span></dt>
+              <dd><span class="i18n-zh">不需要注册</span><span class="i18n-en">Not required</span></dd>
+            </div>
+            <div>
+              <dt><span class="i18n-zh">进度</span><span class="i18n-en">Progress</span></dt>
+              <dd>
+                <span class="i18n-zh">本机保存，可选进度码</span>
+                <span class="i18n-en">Stored locally, optional code</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="container" aria-labelledby="courses-title">
+        <div class="section-head reveal">
+          <h2 id="courses-title">
+            <span class="i18n-zh">选择一门开始</span><span class="i18n-en">Pick a track</span>
+          </h2>
+          <span class="section-num">01 / Courses</span>
+        </div>
+        <div class="card-grid reveal-group">
+          <a class="card reveal" href="./courses/co/index.html">
+            <span class="card-index">01</span>
+            <span class="badge">
+              <span class="i18n-zh">交互模拟</span><span class="i18n-en">Interactive</span>
+            </span>
+            <h2><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Organization</span></h2>
+            <p>
+              <span class="i18n-zh">
+                从二进制与十六进制转换开始，动手拨动逻辑门、观察加法器与指令执行步骤，把抽象概念变成看得见的状态变化。
+              </span>
+              <span class="i18n-en">
+                Start with binary and hexadecimal conversion, flip logic gates by hand, and
+                watch adders and instruction steps turn abstract ideas into visible state.
+              </span>
+            </p>
+            <span class="muted">
+              <span class="i18n-zh">进入课程 →</span><span class="i18n-en">Open course →</span>
+            </span>
+          </a>
+
+          <a class="card reveal" href="./courses/python/index.html">
+            <span class="card-index">02</span>
+            <span class="badge">
+              <span class="i18n-zh">浏览器内运行</span><span class="i18n-en">Runs locally</span>
+            </span>
+            <h2><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python Basics</span></h2>
+            <p>
+              <span class="i18n-zh">
+                在页面里编辑代码并直接运行，先跑通“写代码 → 运行 → 判定 → 记录进度”的最小闭环，再逐步接触变量、流程与函数。
+              </span>
+              <span class="i18n-en">
+                Edit and run code on the page. Complete the loop of write → run → check →
+                save progress, then move on to variables, flow and functions.
+              </span>
+            </p>
+            <span class="muted">
+              <span class="i18n-zh">进入课程 →</span><span class="i18n-en">Open course →</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="container" aria-labelledby="progress-title">
+        <div class="panel progress-panel reveal">
+          <div class="panel-head">
+            <div>
+              <p class="section-num">02 / Progress</p>
+              <h2 id="progress-title">
+                <span class="i18n-zh">我的进度</span><span class="i18n-en">My progress</span>
+              </h2>
+              <p class="muted">
+                <span class="i18n-zh">进度默认只存在这台设备的浏览器里，清理浏览器数据会一起清除。</span>
+                <span class="i18n-en">
+                  Progress lives in this browser by default; clearing site data removes it.
+                </span>
+              </p>
+            </div>
+            <span class="badge" id="sync-badge">
+              <span class="i18n-zh">仅本机</span><span class="i18n-en">This device</span>
+            </span>
+          </div>
+
+          <p class="status" id="sync-status" role="status" aria-live="polite">
+            <span class="i18n-zh">正在读取本机进度…</span><span class="i18n-en">Reading local progress…</span>
+          </p>
+          <p id="local-summary">
+            <span class="i18n-zh">本机还没有完成记录。</span>
+            <span class="i18n-en">No completed exercises on this device yet.</span>
+          </p>
+
+          <div class="control-row">
+            <button class="btn btn-primary" id="sync-toggle" type="button">
+              <span class="i18n-zh">开启云备份</span><span class="i18n-en">Turn on cloud backup</span>
+            </button>
+            <button class="btn btn-secondary" id="copy-code" type="button" hidden>
+              <span class="i18n-zh">复制进度码</span><span class="i18n-en">Copy code</span>
+            </button>
+          </div>
+
+          <div class="field">
+            <label for="progress-code">
+              <span class="i18n-zh">我的进度码</span><span class="i18n-en">My progress code</span>
+            </label>
+            <input
+              class="input"
+              id="progress-code"
+              type="text"
+              readonly
+              placeholder="开启云备份后生成"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="sync-hint"
+            />
+          </div>
+
+          <form class="control-row" id="restore-form" novalidate>
+            <div class="field">
+              <label for="restore-code">
+                <span class="i18n-zh">已有进度码？换设备时在这里恢复</span>
+                <span class="i18n-en">Already have a code? Restore it here on a new device</span>
+              </label>
+              <input
+                class="input"
+                id="restore-code"
+                type="text"
+                inputmode="latin"
+                maxlength="12"
+                placeholder="12 位字母或数字"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+            </div>
+            <button class="btn" type="submit">
+              <span class="i18n-zh">恢复进度</span><span class="i18n-en">Restore progress</span>
+            </button>
+          </form>
+
+          <p class="hint" id="sync-hint">
+            <span class="i18n-zh">
+              进度码只对应一份练习完成记录，不包含姓名、学校、邮箱等任何身份信息。它相当于这份记录的钥匙，请不要公开发布。
+            </span>
+            <span class="i18n-en">
+              A code maps to one completion record and contains no name, school or email. Treat
+              it like a key: anyone holding it can read and write that record, so keep it private.
+            </span>
+          </p>
+        </div>
+      </section>
+
+      <section class="container" aria-labelledby="about-title">
+        <div class="panel reveal">
+          <p class="section-num">03 / About</p>
+          <h2 id="about-title">
+            <span class="i18n-zh">关于这个项目</span><span class="i18n-en">About this project</span>
+          </h2>
+          <p class="muted">
+            <span class="i18n-zh">
+              KH Learn-Lab 是个人维护的公益学习工具，完全免费，没有账号体系、没有数据库、没有支付，也不提供培训服务。
+              后续会在同样的目录结构下补充 C、C++ 与 Agent 方向的内容。
+            </span>
+            <span class="i18n-en">
+              KH Learn-Lab is a free, personally maintained learning tool with no accounts, no
+              database and no payments. It is not a training service. C, C++ and Agent tracks
+              can be added later in the same structure.
+            </span>
+          </p>
+          <p class="muted">
+            <span class="i18n-zh">进度如何保存、进度码包含哪些数据、免责声明与合规说明，都写在 </span>
+            <span class="i18n-en">Storage details, what a code contains, and the disclaimers are in the </span>
+            <a href="./about.html">
+              <span class="i18n-zh">关于项目</span><span class="i18n-en">about page</span>
+            </a>
+            <span class="i18n-zh"> 页面。</span><span class="i18n-en">.</span>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="i18n-zh">
+          <p>
+            公益声明：本项目为个人无偿维护的学习练习工具，不提供培训、辅导类服务，不售卖课程、资料或证书。
+          </p>
+          <p>
+            免责声明：内容以“现状”提供，可能存在错误或遗漏，请以权威资料与自己的实验结果为准；因使用本工具产生的任何后果由使用者自行承担。
+          </p>
+          <p class="muted">
+            <a href="./about.html">关于项目</a> ·
+            <a href="./index.html">返回首页</a> ·
+            代码以 MIT 许可发布
+          </p>
+        </div>
+        <div class="i18n-en">
+          <p>
+            Nonprofit notice: this is a personally maintained practice tool. No training or
+            tutoring service is offered, and no courses, materials or certificates are sold.
+          </p>
+          <p>
+            Disclaimer: content is provided “as is” and may contain errors. Rely on authoritative
+            sources and your own experiments; any consequences of use are your responsibility.
+          </p>
+          <p class="muted">
+            <a href="./about.html">About</a> · <a href="./index.html">Home</a> · Released under
+            the MIT License
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { loadProgress, onProgressChange } from './engine/storage.js';
+      import {
+        getSyncState,
+        enableSync,
+        restoreFromCode,
+        disableSync,
+        copyProgressCode,
+        onSyncStateChange,
+        isSyncConfigured,
+      } from './engine/progress-sync.js';
+      import { initVisuals } from './engine/visuals.js';
+      import { t, getLang } from './engine/i18n.js';
+
+      initVisuals();
+
+      const CODE_PATTERN = /^[0-9A-Za-z]{12}$/;
+
+      const els = {
+        summary: document.getElementById('local-summary'),
+        badge: document.getElementById('sync-badge'),
+        status: document.getElementById('sync-status'),
+        toggle: document.getElementById('sync-toggle'),
+        code: document.getElementById('progress-code'),
+        copy: document.getElementById('copy-code'),
+        restoreForm: document.getElementById('restore-form'),
+        restoreInput: document.getElementById('restore-code'),
+        restoreSubmit: document.querySelector('#restore-form button[type="submit"]'),
+        hint: document.getElementById('sync-hint'),
+      };
+
+      function setStatus(text, tone) {
+        els.status.textContent = text;
+        if (tone) els.status.dataset.tone = tone;
+        else delete els.status.dataset.tone;
+      }
+
+      function courseLabel(courseId) {
+        if (courseId === 'co') return t('计算机组成原理', 'Computer Organization');
+        if (courseId === 'python') return t('Python 编程入门', 'Python Basics');
+        return courseId;
+      }
+
+      function renderLocal() {
+        const progress = loadProgress();
+        const parts = [];
+        let total = 0;
+
+        Object.keys(progress.courses)
+          .sort()
+          .forEach((courseId) => {
+            const count = Object.keys(progress.courses[courseId]).length;
+            total += count;
+            parts.push(`${courseLabel(courseId)} ${count}`);
+          });
+
+        if (total === 0) {
+          els.summary.textContent = t(
+            '本机还没有完成记录，做完第一个练习后会自动保存在这里。',
+            'No completed exercises yet. Your first finished exercise will be saved here.'
+          );
+          return;
+        }
+
+        els.summary.textContent =
+          getLang() === 'en'
+            ? `Completed ${total} exercise${total === 1 ? '' : 's'} on this device (${parts.join(', ')}).`
+            : `本机已完成 ${total} 个练习（${parts.join('，')}）。`;
+      }
+
+      function renderSync() {
+        const state = getSyncState();
+        const enabled = state.enabled;
+
+        els.code.value = state.code || '';
+        els.copy.hidden = !state.code;
+        els.restoreInput.disabled = !state.configured;
+        els.restoreSubmit.disabled = !state.configured;
+
+        if (!state.configured) {
+          els.badge.textContent = t('仅本机', 'This device');
+          els.toggle.textContent = t('云备份未配置', 'Cloud not configured');
+          els.toggle.disabled = true;
+          els.hint.textContent = t(
+            '当前版本没有连接云端服务，进度只保存在这台设备的浏览器里，做题与记录不受影响。',
+            'This build is not connected to the cloud. Progress stays in this browser and exercises keep working.'
+          );
+          return;
+        }
+
+        els.toggle.disabled = false;
+        els.toggle.textContent = enabled
+          ? t('关闭云备份', 'Turn off cloud backup')
+          : t('开启云备份', 'Turn on cloud backup');
+        els.badge.textContent = enabled ? t('云备份已开启', 'Cloud backup on') : t('仅本机', 'This device');
+        els.hint.textContent = enabled
+          ? t(
+              '换设备时输入同一个进度码即可取回记录并与本机合并。进度码相当于这份记录的钥匙，请自行妥善保存。',
+              'Enter the same code on another device to merge that record with this one. Treat the code like a key and keep it private.'
+            )
+          : t(
+              '进度码只对应一份练习完成记录，不包含姓名、学校、邮箱等任何身份信息。',
+              'A code maps to one completion record and contains no name, school or email.'
+            );
+      }
+
+      function setPlaceholders() {
+        els.code.placeholder = t('开启云备份后生成', 'Generated after you enable cloud backup');
+        els.restoreInput.placeholder = t('12 位字母或数字', '12 letters or digits');
+      }
+
+      function syncErrorText(result) {
+        switch (result && result.reason) {
+          case 'not_configured':
+            return t(
+              '当前未配置云端地址，进度只保存在本机。',
+              'No cloud address is configured. Progress stays on this device.'
+            );
+          case 'invalid_code':
+            return t('进度码应为 12 位字母或数字。', 'A progress code must be 12 letters or digits.');
+          case 'not_found':
+            return t(
+              '没有找到这个进度码对应的记录，请检查是否输错。',
+              'No record matches this code. Please check the code.'
+            );
+          case 'push_failed':
+            return t(
+              '已连接，但这次上传暂未成功，进度仍保存在本机。',
+              'Connected, but this upload did not succeed. Progress is still saved locally.'
+            );
+          case 'network_error':
+            return t(
+              '暂时连不上云端，进度仍保存在本机，可稍后再试。',
+              'Cannot reach the cloud right now. Progress stays on this device; try again later.'
+            );
+          default:
+            return t(
+              '暂时无法完成操作，进度仍保存在本机。',
+              'The action could not be completed. Progress stays on this device.'
+            );
+        }
+      }
+
+      function defaultStatus() {
+        if (!isSyncConfigured()) {
+          setStatus(
+            t(
+              '进度只保存在本机浏览器（当前版本未连接云端）。',
+              'Progress is stored in this browser only (cloud service not configured).'
+            )
+          );
+          return;
+        }
+        if (getSyncState().enabled) {
+          setStatus(
+            t('云备份已开启，改动会自动保存。', 'Cloud backup is on. Changes save automatically.')
+          );
+        } else {
+          setStatus(
+            t('云备份默认关闭，进度只保存在本机。', 'Cloud backup is off by default. Progress stays on this device.')
+          );
+        }
+      }
+
+      els.toggle.addEventListener('click', async () => {
+        const state = getSyncState();
+        if (!state.configured) return;
+
+        els.toggle.disabled = true;
+        els.toggle.textContent = state.enabled
+          ? t('正在关闭…', 'Turning off…')
+          : t('正在连接…', 'Connecting…');
+
+        try {
+          if (state.enabled) {
+            disableSync();
+            setStatus(t('已关闭云备份，本机进度保留。', 'Cloud backup is off. Local progress is kept.'), 'ok');
+          } else {
+            const result = await enableSync(state.code || undefined);
+            if (result.ok) {
+              const message =
+                result.reason === 'push_failed'
+                  ? t(
+                      `云备份已开启，但这次上传暂未成功。进度码 ${result.code}。`,
+                      `Cloud backup is on, but this upload did not succeed. Your code is ${result.code}.`
+                    )
+                  : t(
+                      `云备份已开启，进度码 ${result.code}，请自行保存。`,
+                      `Cloud backup is on. Your code is ${result.code} — keep it safe.`
+                    );
+              setStatus(message, result.reason === 'push_failed' ? 'error' : 'ok');
+            } else {
+              setStatus(syncErrorText(result), 'error');
+            }
+          }
+        } catch (error) {
+          setStatus(
+            t('操作失败，进度仍保存在本机。', 'The action failed. Progress stays on this device.'),
+            'error'
+          );
+        } finally {
+          renderSync();
+        }
+      });
+
+      els.copy.addEventListener('click', async () => {
+        const ok = await copyProgressCode(els.code.value);
+        setStatus(
+          ok
+            ? t('进度码已复制。', 'Progress code copied.')
+            : t('复制失败，请手动选中进度码。', 'Copy failed. Please select the code manually.'),
+          ok ? 'ok' : 'error'
+        );
+      });
+
+      els.restoreForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const value = els.restoreInput.value.trim();
+
+        if (!CODE_PATTERN.test(value)) {
+          setStatus(t('进度码应为 12 位字母或数字。', 'A progress code must be 12 letters or digits.'), 'error');
+          els.restoreInput.focus();
+          return;
+        }
+
+        els.restoreSubmit.disabled = true;
+        setStatus(t('正在读取云端记录…', 'Loading the cloud record…'));
+
+        try {
+          const result = await restoreFromCode(value);
+          if (result.ok) {
+            setStatus(
+              result.uploaded === false
+                ? t(
+                    '进度已恢复到本机并合并；这次上传暂未成功，本机记录不受影响。',
+                    'Progress was restored and merged locally. This upload did not succeed; local data is unaffected.'
+                  )
+                : t(
+                    '进度已恢复到本机，并与本机已有记录合并。',
+                    'Progress was restored and merged with this device.'
+                  ),
+              result.uploaded === false ? 'error' : 'ok'
+            );
+            els.restoreInput.value = '';
+          } else {
+            setStatus(syncErrorText(result), 'error');
+          }
+        } catch (error) {
+          setStatus(
+            t('恢复失败，本机进度没有受影响。', 'Restore failed. Local progress is unaffected.'),
+            'error'
+          );
+        } finally {
+          els.restoreSubmit.disabled = !isSyncConfigured();
+          renderLocal();
+          renderSync();
+        }
+      });
+
+      onProgressChange(renderLocal);
+      onSyncStateChange(renderSync);
+
+      document.addEventListener('kh-learn-lab:langchange', () => {
+        renderLocal();
+        renderSync();
+        setPlaceholders();
+        defaultStatus();
+      });
+
+      setPlaceholders();
+      renderLocal();
+      renderSync();
+      defaultStatus();
+    </script>
+  </body>
+</html>

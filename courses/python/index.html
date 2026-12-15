@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="Python 编程入门 · KH Learn-Lab" data-title-en="Python: From Basics to Engineering · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python 编程入门 · KH Learn-Lab</title>
+  <meta name="description" content="7 lessons and 14 runnable exercises, from first output to a small tested tool, building engineering habits in the browser. 7 课、14 个可运行练习，从第一行输出到带测试的小工具。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b09'/%3E%3Crect x='11' y='11' width='10' height='10' rx='3' fill='%23d8f265'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="index.html" aria-current="page"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+        <a href="../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+      </nav>
+      <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">7 课 · 14 个练习</span><span class="i18n-en">7 lessons · 14 exercises</span></span>
+      <h1><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python: From Basics to Engineering</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">从第一行输出到带测试的小工具，按“入门 → 进阶 → 工程”走一遍。代码在浏览器里直接运行，不需要安装软件，也不需要注册账号。</span>
+        <span class="i18n-en">Start with your first output and finish with a small tested tool, following the path from basics to engineering. Code runs in your browser: no install, no account.</span>
+      </p>
+      <p class="lede muted">
+        <span class="i18n-zh">每课结构相同：一句目标、一个最小示例、一个动手任务、一次简短判定，再加一个工程视角。练习由 Pyodide 0.26.4 在本机执行，代码不会上传。</span>
+        <span class="i18n-en">Every lesson has the same shape: one goal, one minimal example, one hands-on task, a short check, and an engineering note. Exercises run locally with Pyodide 0.26.4; your code is never uploaded.</span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="progress-title">
+      <h2 id="progress-title"><span class="i18n-zh">本地进度</span><span class="i18n-en">Local progress</span></h2>
+      <p class="status" id="progress-text" role="status" aria-live="polite"></p>
+      <div class="progress" aria-hidden="true">
+        <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+      </div>
+      <p class="muted">
+        <span class="i18n-zh">进度默认只保存在这台设备的浏览器里。换设备继续时，可以在首页生成或输入进度码。</span>
+        <span class="i18n-en">Progress stays in this browser by default. To continue on another device, generate or enter a progress code on the home page.</span>
+      </p>
+    </section>
+
+    <section aria-labelledby="stage-start">
+      <div class="section-head">
+        <h2 id="stage-start"><span class="i18n-zh">入门：先把代码跑起来</span><span class="i18n-en">Start: get code running</span></h2>
+        <span class="section-num">01 / Start</span>
+      </div>
+      <p class="muted">
+        <span class="i18n-zh">先获得“改一行、跑一次、看结果”的手感，再认识保存数据的名字和让程序做判断的写法。</span>
+        <span class="i18n-en">First get the feel of changing a line, running it, and reading the result. Then learn names that store data and syntax that makes decisions.</span>
+      </p>
+      <div class="card-grid">
+        <a class="card" href="lessons/01-first-program.html">
+          <span class="card-index">01</span>
+          <span class="badge"><span class="i18n-zh">入门 · 第 1 课</span><span class="i18n-en">Start · Lesson 1</span></span>
+          <h2><span class="i18n-zh">第一段程序</span><span class="i18n-en">Your first program</span></h2>
+          <p><strong class="i18n-zh">目标：</strong><strong class="i18n-en">Goal: </strong><span class="i18n-zh">让代码按明确指令输出文字。</span><span class="i18n-en">Make code print exactly the text you ask for.</span></p>
+          <p><strong class="i18n-zh">核心问题：</strong><strong class="i18n-en">Key question: </strong><span class="i18n-zh">一条程序指令由哪些部分组成？</span><span class="i18n-en">What makes up one program instruction?</span></p>
+          <p><strong class="i18n-zh">前置：</strong><strong class="i18n-en">Prerequisite: </strong><span class="i18n-zh">无，零基础起点。</span><span class="i18n-en">None. This is the starting point.</span></p>
+          <p class="muted"><span class="i18n-zh">产出：两行指定输出 + 一次变量小计算</span><span class="i18n-en">Output: two exact lines + a small variable calculation</span> <span class="chip" data-lesson="lesson-01">未开始</span></p>
+        </a>
+
+        <a class="card" href="lessons/02-variables-types.html">
+          <span class="card-index">02</span>
+          <span class="badge"><span class="i18n-zh">入门 · 第 2 课</span><span class="i18n-en">Start · Lesson 2</span></span>
+          <h2><span class="i18n-zh">变量与类型</span><span class="i18n-en">Variables and types</span></h2>
+          <p><strong class="i18n-zh">目标：</strong><strong class="i18n-en">Goal: </strong><span class="i18n-zh">用名字保存数据，分清文本和数字。</span><span class="i18n-en">Store data under readable names and tell text from numbers.</span></p>
+          <p><strong class="i18n-zh">核心问题：</strong><strong class="i18n-en">Key question: </strong><span class="i18n-zh">同样是 12，为什么有时不能直接相加？</span><span class="i18n-en">Why can the same 12 sometimes not be added directly?</span></p>
+          <p><strong class="i18n-zh">前置：</strong><strong class="i18n-en">Prerequisite: </strong><span class="i18n-zh">第 1 课，会写 print。</span><span class="i18n-en">Lesson 1: you can write print.</span></p>
+          <p class="muted"><span class="i18n-zh">产出：格式化输出 + 一次类型转换计算</span><span class="i18n-en">Output: formatted text + one type-conversion calculation</span> <span class="chip" data-lesson="lesson-02">未开始</span></p>
+        </a>
+
+        <a class="card" href="lessons/03-conditions-loops.html">
+          <span class="card-index">03</span>
+          <span class="badge"><span class="i18n-zh">入门 · 第 3 课</span><span class="i18n-en">Start · Lesson 3</span></span>
+          <h2><span class="i18n-zh">条件与循环</span><span class="i18n-en">Conditions and loops</span></h2>
+          <p><strong class="i18n-zh">目标：</strong><strong class="i18n-en">Goal: </strong><span class="i18n-zh">让程序会做选择、会重复做事。</span><span class="i18n-en">Let a program choose between paths and repeat work.</span></p>
+          <p><strong class="i18n-zh">核心问题：</strong><strong class="i18n-en">Key question: </strong><span class="i18n-zh">怎样把一个判断或一轮重复说清楚？</span><span class="i18n-en">How do you describe one decision or one round of repetition?</span></p>
+          <p><strong class="i18n-zh">前置：</strong><strong class="i18n-en">Prerequisite: </strong><span class="i18n-zh">第 2 课，会用变量。</span><span class="i18n-en">Lesson 2: you can use variables.</span></p>
+          <p class="muted"><span class="i18n-zh">产出：一个分支判断 + 一段累加求和</span><span class="i18n-en">Output: one branch + one running total</span> <span class="chip" data-lesson="lesson-03">未开始</span></p>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="stage-build">
+      <div class="section-head">
+        <h2 id="stage-build"><span class="i18n-zh">进阶：把逻辑装起来</span><span class="i18n-en">Build: give logic a shape</span></h2>
+        <span class="section-num">02 / Build</span>
+      </div>
+      <p class="muted">
+        <span class="i18n-zh">当代码开始变长，就需要函数来分解、用列表和字典来组织数据。</span>
+        <span class="i18n-en">As code grows, functions break it into pieces, and lists and dictionaries organize the data.</span>
+      </p>
+      <div class="card-grid">
+        <a class="card" href="lessons/04-functions.html">
+          <span class="card-index">04</span>
+          <span class="badge"><span class="i18n-zh">进阶 · 第 4 课</span><span class="i18n-en">Build · Lesson 4</span></span>
+          <h2><span class="i18n-zh">函数与分解</span><span class="i18n-en">Functions and decomposition</span></h2>
+          <p><strong class="i18n-zh">目标：</strong><strong class="i18n-en">Goal: </strong><span class="i18n-zh">把一段逻辑装进可复用的函数。</span><span class="i18n-en">Wrap a piece of logic into a reusable function.</span></p>
+          <p><strong class="i18n-zh">核心问题：</strong><strong class="i18n-en">Key question: </strong><span class="i18n-zh">参数和返回值应该怎么设计？</span><span class="i18n-en">How should parameters and return values be designed?</span></p>
+          <p><strong class="i18n-zh">前置：</strong><strong class="i18n-en">Prerequisite: </strong><span class="i18n-zh">第 3 课，会写条件与循环。</span><span class="i18n-en">Lesson 3: conditions and loops.</span></p>
+          <p class="muted"><span class="i18n-zh">产出：两个带参数与返回值的小函数</span><span class="i18n-en">Output: two small functions with parameters and return values</span> <span class="chip" data-lesson="lesson-04">未开始</span></p>
+        </a>
+
+        <a class="card" href="lessons/05-lists-dicts.html">
+          <span class="card-index">05</span>
+          <span class="badge"><span class="i18n-zh">进阶 · 第 5 课</span><span class="i18n-en">Build · Lesson 5</span></span>
+          <h2><span class="i18n-zh">列表与字典</span><span class="i18n-en">Lists and dictionaries</span></h2>
+          <p><strong class="i18n-zh">目标：</strong><strong class="i18n-en">Goal: </strong><span class="i18n-zh">用列表存一串数据，用字典存对应关系。</span><span class="i18n-en">Keep a sequence in a list and key-value pairs in a dictionary.</span></p>
+          <p><strong class="i18n-zh">核心问题：</strong><strong class="i18n-en">Key question: </strong><span class="i18n-zh">数据该按顺序放，还是按键值放？</span><span class="i18n-en">Should this data be ordered, or looked up by a key?</span></p>
+          <p><strong class="i18n-zh">前置：</strong><strong class="i18n-en">Prerequisite: </strong><span class="i18n-zh">第 4 课，会写函数。</span><span class="i18n-en">Lesson 4: you can write functions.</span></p>
+          <p class="muted"><span class="i18n-zh">产出：一组汇总数字 + 一份词频统计</span><span class="i18n-en">Output: summary numbers + a word count</span> <span class="chip" data-lesson="lesson-05">未开始</span></p>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="stage-engineering">
+      <div class="section-head">
+        <h2 id="stage-engineering"><span class="i18n-zh">工程：让代码可维护</span><span class="i18n-en">Engineer: keep code maintainable</span></h2>
+        <span class="section-num">03 / Engineering</span>
+      </div>
+      <p class="muted">
+        <span class="i18n-zh">代码不只要跑一次，还要在改动后仍然可信。最后用一个带测试的小工具收尾。</span>
+        <span class="i18n-en">Code must keep working after changes, not just once. Finish with a small tool guarded by tests.</span>
+      </p>
+      <div class="card-grid">
+        <a class="card" href="lessons/06-errors-tests.html">
+          <span class="card-index">06</span>
+          <span class="badge"><span class="i18n-zh">工程 · 第 6 课</span><span class="i18n-en">Engineer · Lesson 6</span></span>
+          <h2><span class="i18n-zh">错误处理与测试</span><span class="i18n-en">Errors and tests</span></h2>
+          <p><strong class="i18n-zh">目标：</strong><strong class="i18n-en">Goal: </strong><span class="i18n-zh">预料失败，用测试确认行为没坏。</span><span class="i18n-en">Expect failure and use tests to confirm behavior still holds.</span></p>
+          <p><strong class="i18n-zh">核心问题：</strong><strong class="i18n-en">Key question: </strong><span class="i18n-zh">怎样让错误可预期、改动可验证？</span><span class="i18n-en">How do you make failures predictable and changes verifiable?</span></p>
+          <p><strong class="i18n-zh">前置：</strong><strong class="i18n-en">Prerequisite: </strong><span class="i18n-zh">第 5 课，会用列表与字典。</span><span class="i18n-en">Lesson 5: lists and dictionaries.</span></p>
+          <p class="muted"><span class="i18n-zh">产出：一个安全转换函数 + 修 bug 通过测试</span><span class="i18n-en">Output: a safe conversion function + a bug fixed by tests</span> <span class="chip" data-lesson="lesson-06">未开始</span></p>
+        </a>
+
+        <a class="card" href="lessons/07-modules-project.html">
+          <span class="card-index">07</span>
+          <span class="badge"><span class="i18n-zh">工程 · 第 7 课</span><span class="i18n-en">Engineer · Lesson 7</span></span>
+          <h2><span class="i18n-zh">模块与项目结构（综合）</span><span class="i18n-en">Modules and a small project</span></h2>
+          <p><strong class="i18n-zh">目标：</strong><strong class="i18n-en">Goal: </strong><span class="i18n-zh">拆函数、写测试，完成一个文本统计小工具。</span><span class="i18n-en">Split functions, write tests, and finish a small text-statistics tool.</span></p>
+          <p><strong class="i18n-zh">核心问题：</strong><strong class="i18n-en">Key question: </strong><span class="i18n-zh">多个函数怎样组织成一个可信赖的工具？</span><span class="i18n-en">How do several functions become one trustworthy tool?</span></p>
+          <p><strong class="i18n-zh">前置：</strong><strong class="i18n-en">Prerequisite: </strong><span class="i18n-zh">第 6 课，会写测试。</span><span class="i18n-en">Lesson 6: you can write tests.</span></p>
+          <p class="muted"><span class="i18n-zh">产出：带测试的词频统计器 + 一个复用函数</span><span class="i18n-en">Output: a tested word counter + one reused function</span> <span class="chip" data-lesson="lesson-07">未开始</span></p>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="how-title">
+      <h2 id="how-title"><span class="i18n-zh">每课怎么学</span><span class="i18n-en">How each lesson works</span></h2>
+      <ol>
+        <li><span class="i18n-zh">读一句目标和最小示例，先看懂输入与输出。</span><span class="i18n-en">Read the goal and the minimal example. Identify the input and the output first.</span></li>
+        <li><span class="i18n-zh">在编辑框里改代码，点“运行”看输出。</span><span class="i18n-en">Edit the code and press Run to see the output.</span></li>
+        <li><span class="i18n-zh">点“判定”对照任务要求，错了按提示改一处再试。</span><span class="i18n-en">Press Check to compare against the task. If it fails, change one thing and retry.</span></li>
+        <li><span class="i18n-zh">读完“工程视角”，想一想这段代码以后怎么被别人复用。</span><span class="i18n-en">Read the engineering note and think about how this code could be reused later.</span></li>
+      </ol>
+      <p class="muted">
+        <span class="i18n-zh">判定只给“对 / 错 + 一句方向性提示”。卡住时先看输出区的报错最后一行，再从最近改动的地方往回找。</span>
+        <span class="i18n-en">A check gives only correct / incorrect plus one direction hint. When stuck, read the last error line, then walk back through your latest changes.</span>
+      </p>
+      <p><a class="btn btn-primary" href="lessons/01-first-program.html"><span class="i18n-zh">从第 1 课开始</span><span class="i18n-en">Start Lesson 1</span></a></p>
+    </section>
+
+    <p><a href="../../index.html"><span class="i18n-zh">返回首页</span><span class="i18n-en">Back to home</span></a></p>
+  </main>
+
+  <footer class="site-footer container">
+    <p class="muted">
+      <span class="i18n-zh">KH Learn-Lab 是个人公益学习工具，免费、无需账号；进度默认只保存在本机，不收集个人信息。不提供培训服务。</span>
+      <span class="i18n-en">KH Learn-Lab is a free public learning tool with no account system. Progress stays in your browser and no personal data is collected. No tutoring services are offered.</span>
+    </p>
+  </footer>
+
+  <script type="module" src="../../engine/i18n.js"></script>
+  <script type="module">
+    import { isDone, onProgressChange } from '../../engine/storage.js';
+    import { t } from '../../engine/i18n.js';
+
+    const LESSONS = [
+      { key: 'lesson-01', ids: ['py-01-ex1', 'py-01-ex2'] },
+      { key: 'lesson-02', ids: ['py-02-ex1', 'py-02-ex2'] },
+      { key: 'lesson-03', ids: ['py-03-ex1', 'py-03-ex2'] },
+      { key: 'lesson-04', ids: ['py-04-ex1', 'py-04-ex2'] },
+      { key: 'lesson-05', ids: ['py-05-ex1', 'py-05-ex2'] },
+      { key: 'lesson-06', ids: ['py-06-ex1', 'py-06-ex2'] },
+      { key: 'lesson-07', ids: ['py-07-ex1', 'py-07-ex2'] },
+    ];
+
+    const TOTAL = LESSONS.reduce((sum, lesson) => sum + lesson.ids.length, 0);
+    const progressText = document.getElementById('progress-text');
+    const progressBar = document.getElementById('progress-bar');
+
+    function render() {
+      let finished = 0;
+
+      LESSONS.forEach((lesson) => {
+        const done = lesson.ids.filter((id) => isDone('python', id)).length;
+        finished += done;
+
+        const chip = document.querySelector(`[data-lesson="${lesson.key}"]`);
+        if (!chip) return;
+        if (done === 0) {
+          chip.textContent = t('未开始', 'Not started');
+        } else if (done === lesson.ids.length) {
+          chip.textContent = t('已完成', 'Done');
+        } else {
+          chip.textContent = t(`进行中 ${done}/${lesson.ids.length}`, `In progress ${done}/${lesson.ids.length}`);
+        }
+      });
+
+      progressText.textContent = finished === 0
+        ? t(`还没有完成的练习（共 ${TOTAL} 个）。`, `No exercises completed yet (${TOTAL} total).`)
+        : finished === TOTAL
+          ? t(`全部 ${TOTAL} 个练习已完成。`, `All ${TOTAL} exercises are complete.`)
+          : t(`已完成 ${finished} / ${TOTAL} 个练习。`, `${finished} / ${TOTAL} exercises complete.`);
+      progressBar.style.width = `${Math.round((finished / TOTAL) * 100)}%`;
+    }
+
+    render();
+    onProgressChange(render);
+    document.addEventListener('kh-learn-lab:langchange', render);
+  </script>
+</body>
+</html>

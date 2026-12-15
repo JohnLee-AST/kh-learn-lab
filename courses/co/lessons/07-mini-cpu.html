@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 7 课 · 综合练习：迷你 CPU · KH Learn-Lab" data-title-en="Lesson 7 · Capstone: A Mini CPU · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 7 课 · 综合练习：迷你 CPU · KH Learn-Lab</title>
+  <meta name="description" content="单步运行一段玩具指令程序，把位、加法器、指令周期和存储串起来。">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <style>
+    html[lang="zh"] .i18n-en { display: none !important; }
+    html[lang="en"] .i18n-zh { display: none !important; }
+    .truth-table tr[data-current="true"] td {
+      font-weight: 700;
+      background: var(--surface-soft);
+    }
+    #cpu-phases { white-space: pre-wrap; }
+    .q-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .q-choices .chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      min-height: 44px; padding: 0.4rem 0.9rem; cursor: pointer;
+    }
+    .q-choices .chip:has(input:checked) { outline: 2px solid currentColor; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+        <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 7 课</span><span class="i18n-en">Lesson 7</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">第 7 课 · 工程</span><span class="i18n-en">Lesson 7 · Engineer</span></span>
+      <h1><span class="i18n-zh">综合练习：迷你 CPU</span><span class="i18n-en">Capstone: A Mini CPU</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">本课目标：在一台玩具 CPU 上单步运行一段程序，把位、加法、指令周期和存储串成一条链。</span>
+        <span class="i18n-en">Goal: run a tiny program on a toy CPU step by step, connecting bits, addition, instruction cycles, and memory.</span>
+      </p>
+      <p class="status">
+        <span class="chip" id="unit-chip"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+        <span class="muted" id="unit-count"></span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="concept-title">
+      <h2 id="concept-title"><span class="i18n-zh">最小概念：一套玩具指令集</span><span class="i18n-en">Minimal concept: a toy instruction set</span></h2>
+      <table class="truth-table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="i18n-zh">指令</span><span class="i18n-en">Instruction</span></th>
+            <th scope="col"><span class="i18n-zh">作用</span><span class="i18n-en">Effect</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>LOADI n</td><td><span class="i18n-zh">立即数装入 ACC</span><span class="i18n-en">Load immediate n into ACC</span></td></tr>
+          <tr><td>ADD n</td><td><span class="i18n-zh">ACC 加上立即数 n</span><span class="i18n-en">Add immediate n to ACC</span></td></tr>
+          <tr><td>ADDM m</td><td><span class="i18n-zh">ACC 加上内存 m 的值</span><span class="i18n-en">Add the value in memory m to ACC</span></td></tr>
+          <tr><td>SUBI n</td><td><span class="i18n-zh">ACC 减去立即数 n</span><span class="i18n-en">Subtract immediate n from ACC</span></td></tr>
+          <tr><td>STORE m</td><td><span class="i18n-zh">把 ACC 写入内存 m</span><span class="i18n-en">Store ACC into memory m</span></td></tr>
+          <tr><td>LOAD m</td><td><span class="i18n-zh">把内存 m 读入 ACC</span><span class="i18n-en">Load memory m into ACC</span></td></tr>
+          <tr><td>JNZ a</td><td><span class="i18n-zh">ACC 不为 0 时跳到地址 a</span><span class="i18n-en">Jump to address a if ACC is not zero</span></td></tr>
+          <tr><td>HALT</td><td><span class="i18n-zh">停机</span><span class="i18n-en">Halt</span></td></tr>
+        </tbody>
+      </table>
+      <p class="hint">
+        <span class="i18n-zh">ACC 是 8 位累加器；内存只有 0、1 两个单元。下面这段程序用循环计算 1 + 2 + 3。</span>
+        <span class="i18n-en">ACC is an 8-bit accumulator; memory has just cells 0 and 1. The program below uses a loop to compute 1 + 2 + 3.</span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="cpu-title">
+      <h2 id="cpu-title"><span class="i18n-zh">操作区：单步执行程序</span><span class="i18n-en">Playground: step through the program</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">点“单步执行一条”走完一条指令的取指、译码、执行；点“运行到结束”直接看结果。</span>
+        <span class="i18n-en">Use Step to run fetch, decode, and execute for one instruction, or Run to finish the program.</span>
+      </p>
+
+      <table class="truth-table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="i18n-zh">地址</span><span class="i18n-en">Addr</span></th>
+            <th scope="col"><span class="i18n-zh">指令</span><span class="i18n-en">Instruction</span></th>
+          </tr>
+        </thead>
+        <tbody id="program-body"></tbody>
+      </table>
+
+      <div class="bit-row">
+        <span class="chip">PC <strong id="cpu-pc">0</strong></span>
+        <span class="chip">ACC <strong id="cpu-acc">0</strong></span>
+        <span class="chip"><span class="i18n-zh">内存[0]</span><span class="i18n-en">mem[0]</span> <strong id="cpu-mem0">0</strong></span>
+        <span class="chip"><span class="i18n-zh">内存[1]</span><span class="i18n-en">mem[1]</span> <strong id="cpu-mem1">0</strong></span>
+        <span class="chip"><span class="i18n-zh">已执行</span><span class="i18n-en">Executed</span> <strong id="cpu-steps">0</strong></span>
+      </div>
+
+      <div class="output" id="cpu-phases" role="status" aria-live="polite"></div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" id="cpu-step" type="button">
+          <span class="i18n-zh">单步执行一条</span><span class="i18n-en">Step one instruction</span>
+        </button>
+        <button class="btn" id="cpu-run" type="button">
+          <span class="i18n-zh">运行到结束</span><span class="i18n-en">Run to end</span>
+        </button>
+        <button class="btn" id="cpu-reset" type="button">
+          <span class="i18n-zh">重置</span><span class="i18n-en">Reset</span>
+        </button>
+      </div>
+    </section>
+
+    <section aria-labelledby="task-title">
+      <h2 id="task-title"><span class="i18n-zh">动手任务</span><span class="i18n-en">Hands-on tasks</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">答对后自动记录完成状态；反馈只说明对错和一句方向提示。</span>
+        <span class="i18n-en">Correct answers are recorded automatically. Feedback is right or wrong plus one short hint.</span>
+      </p>
+
+      <article class="panel" data-question="co-mini-1">
+        <h3><span class="i18n-zh">任务 1 · 程序结束后的 ACC</span><span class="i18n-en">Task 1 · ACC when the program ends</span></h3>
+        <p>
+          <span class="i18n-zh">运行到 HALT 之后，ACC 的值是多少？</span>
+          <span class="i18n-en">After the program reaches HALT, what is ACC?</span>
+        </p>
+        <div class="control-row">
+          <div class="field">
+            <label for="mini-q1"><span class="i18n-zh">你的答案</span><span class="i18n-en">Your answer</span></label>
+            <input class="input" id="mini-q1" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="8">
+          </div>
+          <button class="btn btn-primary" type="button" data-check="co-mini-1">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="mini-chip-1"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="mini-fb-1" role="status" aria-live="polite" hidden></p>
+      </article>
+
+      <article class="panel" data-question="co-mini-2">
+        <h3><span class="i18n-zh">任务 2 · 循环跑了几轮</span><span class="i18n-en">Task 2 · How many loop rounds</span></h3>
+        <p>
+          <span class="i18n-zh">循环体（地址 4 到 10）在整次运行中一共执行了几轮？</span>
+          <span class="i18n-en">How many rounds does the loop body (addresses 4 to 10) run in total?</span>
+        </p>
+        <div class="control-row">
+          <div class="field">
+            <label for="mini-q2"><span class="i18n-zh">你的答案</span><span class="i18n-en">Your answer</span></label>
+            <input class="input" id="mini-q2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="5">
+          </div>
+          <button class="btn btn-primary" type="button" data-check="co-mini-2">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="mini-chip-2"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="mini-fb-2" role="status" aria-live="polite" hidden></p>
+      </article>
+    </section>
+
+    <aside class="panel" aria-labelledby="eng-title">
+      <h2 id="eng-title"><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering view</span></h2>
+      <p>
+        <span class="i18n-zh">这台迷你 CPU 把前面的抽象接在一起：位宽、指令编码、周期、存储和控制流。任何一层出错，最终结果都会偏。</span>
+        <span class="i18n-en">This mini CPU joins the earlier abstractions: width, encoding, cycles, memory, and control flow. A bug in any layer shows up in the result.</span>
+      </p>
+      <p class="muted">
+        <span class="i18n-zh">会单步跟踪，才有调试真实系统的底气：先看 PC 和当前指令，再看数据怎么变。</span>
+        <span class="i18n-en">Stepping through a program is the core debugging habit: check PC and the current instruction, then watch the data change.</span>
+      </p>
+    </aside>
+
+    <nav class="panel" aria-label="课程导航">
+      <p>
+        <span class="i18n-zh">上一课：</span><span class="i18n-en">Previous: </span>
+        <a href="06-program-performance.html"><span class="i18n-zh">从指令到程序与性能</span><span class="i18n-en">From instructions to programs and performance</span></a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html"><span class="i18n-zh">返回课程首页</span><span class="i18n-en">Back to course home</span></a>
+      </p>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="muted">
+        <span class="i18n-zh">KH Learn-Lab · 个人公益学习工具 · 内容仅供自学参考，不构成任何培训服务。</span>
+        <span class="i18n-en">KH Learn-Lab · a free personal learning project · for self-study only, not a training service.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { t } from '../../../engine/i18n.js';
+    import { isDone, setDone, onProgressChange } from '../../../engine/storage.js';
+    import { judgeText, feedback } from '../../../engine/judge.js';
+
+    const COURSE_ID = 'co';
+    const UNIT_QUESTIONS = ['co-mini-1', 'co-mini-2'];
+    const lastFeedback = {};
+
+    const PROGRAM = [
+      { op: 'LOADI', arg: 0, text: 'LOADI 0' },
+      { op: 'STORE', arg: 0, text: 'STORE 0' },
+      { op: 'LOADI', arg: 3, text: 'LOADI 3' },
+      { op: 'STORE', arg: 1, text: 'STORE 1' },
+      { op: 'LOAD', arg: 0, text: 'LOAD 0' },
+      { op: 'ADDM', arg: 1, text: 'ADDM 1' },
+      { op: 'STORE', arg: 0, text: 'STORE 0' },
+      { op: 'LOAD', arg: 1, text: 'LOAD 1' },
+      { op: 'SUBI', arg: 1, text: 'SUBI 1' },
+      { op: 'STORE', arg: 1, text: 'STORE 1' },
+      { op: 'JNZ', arg: 4, text: 'JNZ 4' },
+      { op: 'LOAD', arg: 0, text: 'LOAD 0' },
+      { op: 'HALT', arg: null, text: 'HALT' }
+    ];
+
+    const QUESTIONS = {
+      'co-mini-1': {
+        input: 'mini-q1', feedback: 'mini-fb-1', chip: 'mini-chip-1', expected: '6',
+        emptyZh: '先写下数字，再点判定。', emptyEn: 'Write a number first, then check.',
+        hintZh: '循环每轮把当前的 i 加到 sum，i 从 3 减到 0。',
+        hintEn: 'Each round adds the current i to the sum while i counts down from 3 to 0.'
+      },
+      'co-mini-2': {
+        input: 'mini-q2', feedback: 'mini-fb-2', chip: 'mini-chip-2', expected: '3',
+        emptyZh: '先写下数字，再点判定。', emptyEn: 'Write a number first, then check.',
+        hintZh: 'SUBI 每次把内存 1 里的计数减 1，减到 0 才不再跳转。',
+        hintEn: 'SUBI decrements the counter in memory 1 each round; the jump stops when it reaches 0.'
+      }
+    };
+
+    const state = {
+      pc: 0,
+      acc: 0,
+      mem: [0, 0],
+      steps: 0,
+      halted: false,
+      phases: null
+    };
+
+    function wrap(value) {
+      return ((value % 256) + 256) % 256;
+    }
+
+    function renderProgram() {
+      const body = document.getElementById('program-body');
+      if (!body) return;
+      body.innerHTML = PROGRAM.map((item, index) => {
+        const current = !state.halted && index === state.pc;
+        return `<tr${current ? ' data-current="true"' : ''}><td>${index}</td><td>${item.text}</td></tr>`;
+      }).join('');
+    }
+
+    function executeOne() {
+      if (state.halted || state.pc < 0 || state.pc >= PROGRAM.length) return;
+
+      const addr = state.pc;
+      const item = PROGRAM[state.pc];
+      const accBefore = state.acc;
+      state.pc += 1;
+      const pcAfterFetch = state.pc;
+      let noteZh = '';
+      let noteEn = '';
+
+      switch (item.op) {
+        case 'LOADI':
+          state.acc = wrap(item.arg);
+          noteZh = `ACC ← ${state.acc}。`;
+          noteEn = `ACC ← ${state.acc}.`;
+          break;
+        case 'ADD':
+          state.acc = wrap(state.acc + item.arg);
+          noteZh = `ACC ← ${accBefore} + ${item.arg} = ${state.acc}。`;
+          noteEn = `ACC ← ${accBefore} + ${item.arg} = ${state.acc}.`;
+          break;
+        case 'ADDM':
+          state.acc = wrap(state.acc + state.mem[item.arg]);
+          noteZh = `ACC ← ${accBefore} + 内存[${item.arg}](${state.mem[item.arg]}) = ${state.acc}。`;
+          noteEn = `ACC ← ${accBefore} + mem[${item.arg}] (${state.mem[item.arg]}) = ${state.acc}.`;
+          break;
+        case 'SUBI':
+          state.acc = wrap(state.acc - item.arg);
+          noteZh = `ACC ← ${accBefore} − ${item.arg} = ${state.acc}。`;
+          noteEn = `ACC ← ${accBefore} − ${item.arg} = ${state.acc}.`;
+          break;
+        case 'STORE':
+          state.mem[item.arg] = state.acc;
+          noteZh = `内存[${item.arg}] ← ${state.acc}，ACC 不变。`;
+          noteEn = `mem[${item.arg}] ← ${state.acc}; ACC unchanged.`;
+          break;
+        case 'LOAD':
+          state.acc = state.mem[item.arg];
+          noteZh = `ACC ← 内存[${item.arg}](${state.acc})。`;
+          noteEn = `ACC ← mem[${item.arg}] (${state.acc}).`;
+          break;
+        case 'JNZ':
+          if (accBefore !== 0) {
+            state.pc = item.arg;
+            noteZh = `ACC 非 0，跳转到地址 ${item.arg}。`;
+            noteEn = `ACC is not zero, jump to address ${item.arg}.`;
+          } else {
+            noteZh = 'ACC 为 0，继续下一条。';
+            noteEn = 'ACC is zero, continue to the next instruction.';
+          }
+          break;
+        case 'HALT':
+          state.halted = true;
+          noteZh = '停机。';
+          noteEn = 'Halt.';
+          break;
+        default:
+          break;
+      }
+
+      state.steps += 1;
+      state.phases = {
+        zh: [
+          `取指：从地址 ${addr} 取出 ${item.text}，PC 变为 ${pcAfterFetch}。`,
+          `译码：操作码 ${item.op}，操作数 ${item.arg === null ? '无' : item.arg}。`,
+          `执行：${noteZh}`
+        ],
+        en: [
+          `Fetch: read ${item.text} at address ${addr}; PC becomes ${pcAfterFetch}.`,
+          `Decode: opcode ${item.op}, operand ${item.arg === null ? 'none' : item.arg}.`,
+          `Execute: ${noteEn}`
+        ]
+      };
+    }
+
+    function renderCpu() {
+      const pcEl = document.getElementById('cpu-pc');
+      const accEl = document.getElementById('cpu-acc');
+      const mem0El = document.getElementById('cpu-mem0');
+      const mem1El = document.getElementById('cpu-mem1');
+      const stepsEl = document.getElementById('cpu-steps');
+      const phasesEl = document.getElementById('cpu-phases');
+      const stepButton = document.getElementById('cpu-step');
+      const runButton = document.getElementById('cpu-run');
+
+      if (pcEl) pcEl.textContent = String(state.pc);
+      if (accEl) accEl.textContent = String(state.acc);
+      if (mem0El) mem0El.textContent = String(state.mem[0]);
+      if (mem1El) mem1El.textContent = String(state.mem[1]);
+      if (stepsEl) stepsEl.textContent = String(state.steps);
+
+      if (phasesEl) {
+        if (state.phases) {
+          phasesEl.textContent = t(state.phases.zh.join('\n'), state.phases.en.join('\n'));
+          if (state.halted) {
+            phasesEl.textContent += '\n' + t('程序已停机（HALT）。', 'The program has halted.');
+          }
+        } else {
+          phasesEl.textContent = t('点“单步执行一条”开始。', 'Use Step one instruction to begin.');
+        }
+      }
+
+      if (stepButton) stepButton.disabled = state.halted;
+      if (runButton) runButton.disabled = state.halted;
+      renderProgram();
+    }
+
+    function stepOnce() {
+      executeOne();
+      renderCpu();
+    }
+
+    function runToEnd() {
+      let guard = 0;
+      while (!state.halted && guard < 200) {
+        executeOne();
+        guard += 1;
+      }
+      renderCpu();
+    }
+
+    function resetCpu() {
+      state.pc = 0;
+      state.acc = 0;
+      state.mem = [0, 0];
+      state.steps = 0;
+      state.halted = false;
+      state.phases = null;
+      renderCpu();
+    }
+
+    function showFeedback(el, result, ok) {
+      if (!el) return;
+      el.textContent = result.message;
+      el.classList.remove('is-ok', 'is-error');
+      el.classList.add(ok ? 'is-ok' : 'is-error');
+      el.hidden = false;
+    }
+
+    function setChip(chipId, done) {
+      const chip = document.getElementById(chipId);
+      if (!chip) return;
+      chip.textContent = done ? t('已完成', 'Done') : t('未完成', 'Not started');
+    }
+
+    function isQuestionDone(questionId) {
+      try {
+        return isDone(COURSE_ID, questionId) === true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function syncChips() {
+      Object.entries(QUESTIONS).forEach(([questionId, config]) => {
+        setChip(config.chip, isQuestionDone(questionId));
+      });
+    }
+
+    function renderUnitStatus() {
+      const done = UNIT_QUESTIONS.filter(isQuestionDone).length;
+      const count = document.getElementById('unit-count');
+      const chip = document.getElementById('unit-chip');
+      if (count) {
+        count.textContent = t(`本课 ${done} / ${UNIT_QUESTIONS.length} 题已完成`, `${done} / ${UNIT_QUESTIONS.length} tasks done`);
+      }
+      if (chip) {
+        chip.textContent = done === 0 ? t('未开始', 'Not started')
+          : done === UNIT_QUESTIONS.length ? t('已完成', 'Done') : t('进行中', 'In progress');
+      }
+    }
+
+    function renderFeedback() {
+      Object.entries(lastFeedback).forEach(([questionId, item]) => {
+        const config = QUESTIONS[questionId];
+        if (!config) return;
+        showFeedback(document.getElementById(config.feedback), feedback(item.ok, item.zh, item.en), item.ok);
+      });
+    }
+
+    function renderAll() {
+      document.title = t('第 7 课 · 综合练习：迷你 CPU · KH Learn-Lab', 'Lesson 7 · Capstone: A Mini CPU · KH Learn-Lab');
+      renderCpu();
+      syncChips();
+      renderUnitStatus();
+      renderFeedback();
+    }
+
+    function checkQuestion(questionId) {
+      const config = QUESTIONS[questionId];
+      if (!config) return;
+      const inputEl = document.getElementById(config.input);
+      const raw = inputEl ? inputEl.value.trim() : '';
+      if (!raw) {
+        lastFeedback[questionId] = { ok: false, zh: config.emptyZh, en: config.emptyEn };
+        renderFeedback();
+        return;
+      }
+
+      const ok = judgeText(raw, config.expected) === true;
+      lastFeedback[questionId] = { ok, zh: config.hintZh, en: config.hintEn };
+      renderFeedback();
+
+      if (ok) {
+        try {
+          setDone(COURSE_ID, questionId, true);
+        } catch (error) {
+          /* keep feedback */
+        }
+        setChip(config.chip, true);
+      }
+    }
+
+    document.querySelectorAll('[data-check]').forEach((button) => {
+      button.addEventListener('click', () => checkQuestion(button.dataset.check));
+    });
+
+    document.querySelectorAll('[data-question] input').forEach((input) => {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          const article = input.closest('[data-question]');
+          const button = article ? article.querySelector('[data-check]') : null;
+          if (button) button.click();
+        }
+      });
+    });
+
+    const stepButton = document.getElementById('cpu-step');
+    const runButton = document.getElementById('cpu-run');
+    const resetButton = document.getElementById('cpu-reset');
+    if (stepButton) stepButton.addEventListener('click', stepOnce);
+    if (runButton) runButton.addEventListener('click', runToEnd);
+    if (resetButton) resetButton.addEventListener('click', resetCpu);
+
+    document.addEventListener('kh-learn-lab:langchange', renderAll);
+    renderAll();
+    onProgressChange(() => {
+      syncChips();
+      renderUnitStatus();
+    });
+    function applyAriaLabels() {
+      const siteNav = document.querySelector('.site-nav');
+      const breadcrumb = document.querySelector('.breadcrumb');
+      const courseNav = document.querySelector('nav.panel');
+      if (siteNav) siteNav.setAttribute('aria-label', t('站点导航', 'Site navigation'));
+      if (breadcrumb) breadcrumb.setAttribute('aria-label', t('面包屑', 'Breadcrumb'));
+      if (courseNav) courseNav.setAttribute('aria-label', t('课程导航', 'Course navigation'));
+      document.querySelectorAll('[data-aria-zh]').forEach((el) => {
+        el.setAttribute('aria-label', t(el.dataset.ariaZh, el.dataset.ariaEn));
+      });
+    }
+    document.addEventListener('kh-learn-lab:langchange', applyAriaLabels);
+    applyAriaLabels();
+  </script>
+</body>
+</html>

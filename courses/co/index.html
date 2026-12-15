@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="计算机组成原理 · KH Learn-Lab" data-title-en="Computer Systems · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>计算机组成原理 · KH Learn-Lab</title>
+  <meta name="description" content="从位与进制到迷你 CPU 的七课路径：入门、进阶、工程三个层级，边操作边建立系统思维。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <style>
+    html[lang="zh"] .i18n-en { display: none !important; }
+    html[lang="en"] .i18n-zh { display: none !important; }
+    .path-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; }
+    .path-arrow { color: var(--text-muted); font-family: var(--font-mono); }
+    .lesson-meta { margin: 0 0 6px; font-size: 0.92rem; }
+    .lesson-meta strong { font-weight: 650; }
+    .stage-block { margin: 0 0 26px; }
+    .stage-block > p { max-width: 68ch; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+        <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">计算机组成原理 · 7 课</span><span class="i18n-en">Computer Systems · 7 lessons</span></span>
+      <h1><span class="i18n-zh">从 0 和 1 开始，建立计算机系统思维</span><span class="i18n-en">Build a systems mindset, starting from 0 and 1</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">七个可动手的单元，从位与进制一路走到迷你 CPU：先看懂表示与门电路，再拼加法器和指令周期，最后用存储层次与性能权衡解释真实系统。</span>
+        <span class="i18n-en">Seven hands-on lessons go from bits and bases to a mini CPU: representation and gates first, then adders and instruction cycles, then memory hierarchy and performance trade-offs.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">零基础可做。建议按顺序学习，每课只依赖前面已学的内容；反馈只有对错和一句方向提示。</span>
+        <span class="i18n-en">No prerequisites. Follow the order: each lesson builds only on the ones before it. Feedback is just right or wrong plus one hint.</span>
+      </p>
+    </section>
+
+    <section aria-labelledby="progress-title">
+      <h2 id="progress-title"><span class="i18n-zh">本地进度概览</span><span class="i18n-en">Local progress</span></h2>
+      <div class="panel">
+        <p class="muted" id="overall-text"></p>
+        <div class="progress" id="overall-progress" role="progressbar" aria-labelledby="progress-title"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-bar" id="overall-bar" style="width: 0%"></div>
+        </div>
+        <div class="bit-row">
+          <span class="chip"><span class="i18n-zh">入门</span><span class="i18n-en">Starter</span> <strong data-stage-count="starter">0 / 5</strong></span>
+          <span class="chip"><span class="i18n-zh">进阶</span><span class="i18n-en">Builder</span> <strong data-stage-count="builder">0 / 6</strong></span>
+          <span class="chip"><span class="i18n-zh">工程</span><span class="i18n-en">Engineer</span> <strong data-stage-count="engineer">0 / 4</strong></span>
+        </div>
+        <p class="hint">
+          <span class="i18n-zh">完成状态只保存在本机浏览器，刷新后仍在；不收集任何身份信息。</span>
+          <span class="i18n-en">Progress stays in this browser and survives a refresh. No personal data is collected.</span>
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="map-title">
+      <h2 id="map-title"><span class="i18n-zh">课程地图</span><span class="i18n-en">Course map</span></h2>
+      <div class="path-row">
+        <span class="chip"><span class="i18n-zh">入门 · 第 1–2 课</span><span class="i18n-en">Starter · Lessons 1–2</span></span>
+        <span class="path-arrow" aria-hidden="true">→</span>
+        <span class="chip"><span class="i18n-zh">进阶 · 第 3–5 课</span><span class="i18n-en">Builder · Lessons 3–5</span></span>
+        <span class="path-arrow" aria-hidden="true">→</span>
+        <span class="chip"><span class="i18n-zh">工程 · 第 6–7 课</span><span class="i18n-en">Engineer · Lessons 6–7</span></span>
+      </div>
+      <p class="muted">
+        <span class="i18n-zh">每一课都按同一结构展开：一句目标 → 一个最小概念 → 一个可操作任务 → 简短判定 → 一个工程视角。</span>
+        <span class="i18n-en">Every lesson follows one pattern: goal, one minimal concept, one hands-on task, a short check, and an engineering note.</span>
+      </p>
+
+      <div class="stage-block">
+        <h3><span class="i18n-zh">入门：先建立“位”的直觉</span><span class="i18n-en">Starter: gain a feel for bits</span></h3>
+        <p class="muted">
+          <span class="i18n-zh">从表示方式入手，知道 0/1 如何组成数字，以及简单门如何产生可预测的输出。</span>
+          <span class="i18n-en">Start with representation: how 0s and 1s form numbers and how simple gates produce predictable outputs.</span>
+        </p>
+        <div class="unit-grid">
+          <article class="card unit">
+            <span class="badge"><span class="i18n-zh">第 1 课 · 入门</span><span class="i18n-en">Lesson 1 · Starter</span></span>
+            <h3><span class="i18n-zh">位、进制与位宽</span><span class="i18n-en">Bits, Bases, and Width</span></h3>
+            <p class="lesson-meta"><strong><span class="i18n-zh">目标：</span><span class="i18n-en">Goal: </span></strong><span class="i18n-zh">在三种进制之间换算，判断位宽是否够用。</span><span class="i18n-en">Convert across three bases and judge whether a width is enough.</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">核心问题：</span><span class="i18n-en">Core question: </span></strong><span class="i18n-zh">同一个数换一种写法为什么还是它？</span><span class="i18n-en">Why is the same number still itself in another base?</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">前置：</span><span class="i18n-en">Prerequisite: </span></strong><span class="i18n-zh">无</span><span class="i18n-en">None</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">产出：</span><span class="i18n-en">Outcome: </span></strong><span class="i18n-zh">独立完成换算，并解释截断。</span><span class="i18n-en">Convert on your own and explain truncation.</span></p>
+            <p class="status">
+              <span class="chip" data-lesson-chip="01"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+              <span class="muted" data-lesson-count="01">0 / 3</span>
+            </p>
+            <p><a class="btn btn-primary" href="lessons/01-binary-hex.html"><span class="i18n-zh">进入第 1 课</span><span class="i18n-en">Open Lesson 1</span></a></p>
+          </article>
+
+          <article class="card unit">
+            <span class="badge"><span class="i18n-zh">第 2 课 · 入门</span><span class="i18n-en">Lesson 2 · Starter</span></span>
+            <h3><span class="i18n-zh">逻辑门与组合电路</span><span class="i18n-en">Logic Gates and Combinational Circuits</span></h3>
+            <p class="lesson-meta"><strong><span class="i18n-zh">目标：</span><span class="i18n-en">Goal: </span></strong><span class="i18n-zh">用门组合出输出，并用真值表验证。</span><span class="i18n-en">Combine gates and verify the result with a truth table.</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">核心问题：</span><span class="i18n-en">Core question: </span></strong><span class="i18n-zh">简单门连起来后，行为怎么保证可预测？</span><span class="i18n-en">How do simple gates stay predictable when wired together?</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">前置：</span><span class="i18n-en">Prerequisite: </span></strong><span class="i18n-zh">第 1 课</span><span class="i18n-en">Lesson 1</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">产出：</span><span class="i18n-en">Outcome: </span></strong><span class="i18n-zh">读写真值表，解释四种门。</span><span class="i18n-en">Read and write truth tables and explain four gates.</span></p>
+            <p class="status">
+              <span class="chip" data-lesson-chip="02"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+              <span class="muted" data-lesson-count="02">0 / 2</span>
+            </p>
+            <p><a class="btn btn-primary" href="lessons/02-logic-gates.html"><span class="i18n-zh">进入第 2 课</span><span class="i18n-en">Open Lesson 2</span></a></p>
+          </article>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <h3><span class="i18n-zh">进阶：从门到指令</span><span class="i18n-en">Builder: from gates to instructions</span></h3>
+        <p class="muted">
+          <span class="i18n-zh">把门拼成加法器，再让指令在周期里流动，最后理解数据放在哪一层。</span>
+          <span class="i18n-en">Wire gates into an adder, move instructions through cycles, and see where data lives.</span>
+        </p>
+        <div class="unit-grid">
+          <article class="card unit">
+            <span class="badge"><span class="i18n-zh">第 3 课 · 进阶</span><span class="i18n-en">Lesson 3 · Builder</span></span>
+            <h3><span class="i18n-zh">加法器与 ALU</span><span class="i18n-en">Adders and the ALU</span></h3>
+            <p class="lesson-meta"><strong><span class="i18n-zh">目标：</span><span class="i18n-en">Goal: </span></strong><span class="i18n-zh">用门拼出加法器，理解 ALU 的选择信号。</span><span class="i18n-en">Build an adder from gates and understand the ALU select signal.</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">核心问题：</span><span class="i18n-en">Core question: </span></strong><span class="i18n-zh">进位如何跨位传递？多种运算如何共用硬件？</span><span class="i18n-en">How does carry cross bits, and how do operations share hardware?</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">前置：</span><span class="i18n-en">Prerequisite: </span></strong><span class="i18n-zh">第 2 课</span><span class="i18n-en">Lesson 2</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">产出：</span><span class="i18n-en">Outcome: </span></strong><span class="i18n-zh">完成 4 位加法并指出溢出边界。</span><span class="i18n-en">Do 4-bit addition and spot the overflow boundary.</span></p>
+            <p class="status">
+              <span class="chip" data-lesson-chip="03"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+              <span class="muted" data-lesson-count="03">0 / 2</span>
+            </p>
+            <p><a class="btn btn-primary" href="lessons/03-adder-alu.html"><span class="i18n-zh">进入第 3 课</span><span class="i18n-en">Open Lesson 3</span></a></p>
+          </article>
+
+          <article class="card unit">
+            <span class="badge"><span class="i18n-zh">第 4 课 · 进阶</span><span class="i18n-en">Lesson 4 · Builder</span></span>
+            <h3><span class="i18n-zh">CPU 指令周期</span><span class="i18n-en">The CPU Instruction Cycle</span></h3>
+            <p class="lesson-meta"><strong><span class="i18n-zh">目标：</span><span class="i18n-en">Goal: </span></strong><span class="i18n-zh">跟完一条指令的取指、译码、执行。</span><span class="i18n-en">Follow one instruction through fetch, decode, and execute.</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">核心问题：</span><span class="i18n-en">Core question: </span></strong><span class="i18n-zh">PC 与 IR 各保存什么？</span><span class="i18n-en">What do PC and IR each hold?</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">前置：</span><span class="i18n-en">Prerequisite: </span></strong><span class="i18n-zh">第 1–3 课</span><span class="i18n-en">Lessons 1–3</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">产出：</span><span class="i18n-en">Outcome: </span></strong><span class="i18n-zh">能单步说明一条指令改变了什么。</span><span class="i18n-en">Explain what one instruction changes, step by step.</span></p>
+            <p class="status">
+              <span class="chip" data-lesson-chip="04"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+              <span class="muted" data-lesson-count="04">0 / 2</span>
+            </p>
+            <p><a class="btn btn-primary" href="lessons/04-cpu-cycle.html"><span class="i18n-zh">进入第 4 课</span><span class="i18n-en">Open Lesson 4</span></a></p>
+          </article>
+
+          <article class="card unit">
+            <span class="badge"><span class="i18n-zh">第 5 课 · 进阶</span><span class="i18n-en">Lesson 5 · Builder</span></span>
+            <h3><span class="i18n-zh">存储器层次</span><span class="i18n-en">The Memory Hierarchy</span></h3>
+            <p class="lesson-meta"><strong><span class="i18n-zh">目标：</span><span class="i18n-en">Goal: </span></strong><span class="i18n-zh">用命中率估算平均访问代价。</span><span class="i18n-en">Estimate average access cost from a hit rate.</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">核心问题：</span><span class="i18n-en">Core question: </span></strong><span class="i18n-zh">为什么越小越快？局部性怎么起作用？</span><span class="i18n-en">Why is smaller faster, and how does locality help?</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">前置：</span><span class="i18n-en">Prerequisite: </span></strong><span class="i18n-zh">第 4 课</span><span class="i18n-en">Lesson 4</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">产出：</span><span class="i18n-en">Outcome: </span></strong><span class="i18n-zh">能算平均访问时间并解释分层取舍。</span><span class="i18n-en">Compute average access time and explain the trade-off.</span></p>
+            <p class="status">
+              <span class="chip" data-lesson-chip="05"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+              <span class="muted" data-lesson-count="05">0 / 2</span>
+            </p>
+            <p><a class="btn btn-primary" href="lessons/05-memory-hierarchy.html"><span class="i18n-zh">进入第 5 课</span><span class="i18n-en">Open Lesson 5</span></a></p>
+          </article>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <h3><span class="i18n-zh">工程：性能、权衡与整机</span><span class="i18n-en">Engineer: performance, trade-offs, and the whole machine</span></h3>
+        <p class="muted">
+          <span class="i18n-zh">把前面所有部分接起来：用模型估算性能，再在一台迷你 CPU 上跟踪一段真实运行的程序。</span>
+          <span class="i18n-en">Bring the pieces together: estimate performance with a model, then trace a running program on a mini CPU.</span>
+        </p>
+        <div class="unit-grid">
+          <article class="card unit">
+            <span class="badge"><span class="i18n-zh">第 6 课 · 工程</span><span class="i18n-en">Lesson 6 · Engineer</span></span>
+            <h3><span class="i18n-zh">从指令到程序与性能</span><span class="i18n-en">From Instructions to Programs and Performance</span></h3>
+            <p class="lesson-meta"><strong><span class="i18n-zh">目标：</span><span class="i18n-en">Goal: </span></strong><span class="i18n-zh">用指令数、CPI、主频估算执行时间。</span><span class="i18n-en">Estimate run time from instruction count, CPI, and clock rate.</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">核心问题：</span><span class="i18n-en">Core question: </span></strong><span class="i18n-zh">优化哪一项更有效？</span><span class="i18n-en">Which optimization actually wins?</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">前置：</span><span class="i18n-en">Prerequisite: </span></strong><span class="i18n-zh">第 3–5 课</span><span class="i18n-en">Lessons 3–5</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">产出：</span><span class="i18n-en">Outcome: </span></strong><span class="i18n-zh">能比较两种优化的执行时间。</span><span class="i18n-en">Compare the run time of two optimizations.</span></p>
+            <p class="status">
+              <span class="chip" data-lesson-chip="06"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+              <span class="muted" data-lesson-count="06">0 / 2</span>
+            </p>
+            <p><a class="btn btn-primary" href="lessons/06-program-performance.html"><span class="i18n-zh">进入第 6 课</span><span class="i18n-en">Open Lesson 6</span></a></p>
+          </article>
+
+          <article class="card unit">
+            <span class="badge"><span class="i18n-zh">第 7 课 · 工程 · 综合</span><span class="i18n-en">Lesson 7 · Engineer · Capstone</span></span>
+            <h3><span class="i18n-zh">综合练习：迷你 CPU</span><span class="i18n-en">Capstone: A Mini CPU</span></h3>
+            <p class="lesson-meta"><strong><span class="i18n-zh">目标：</span><span class="i18n-en">Goal: </span></strong><span class="i18n-zh">在玩具 CPU 上单步运行一段程序。</span><span class="i18n-en">Step through a program on a toy CPU.</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">核心问题：</span><span class="i18n-en">Core question: </span></strong><span class="i18n-zh">多层抽象如何共同决定最终结果？</span><span class="i18n-en">How do the layers together produce the final result?</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">前置：</span><span class="i18n-en">Prerequisite: </span></strong><span class="i18n-zh">前面全部课程</span><span class="i18n-en">All previous lessons</span></p>
+            <p class="lesson-meta"><strong><span class="i18n-zh">产出：</span><span class="i18n-en">Outcome: </span></strong><span class="i18n-zh">能跟踪程序并读出 ACC 与内存结果。</span><span class="i18n-en">Trace a program and read ACC and memory results.</span></p>
+            <p class="status">
+              <span class="chip" data-lesson-chip="07"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+              <span class="muted" data-lesson-count="07">0 / 2</span>
+            </p>
+            <p><a class="btn btn-primary" href="lessons/07-mini-cpu.html"><span class="i18n-zh">进入第 7 课</span><span class="i18n-en">Open Lesson 7</span></a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="notes-title">
+      <h2 id="notes-title"><span class="i18n-zh">说明</span><span class="i18n-en">Notes</span></h2>
+      <div class="panel">
+        <p class="muted">
+          <span class="i18n-zh">本课程是个人公益学习材料，完全免费，不需要注册账号，也不收集姓名、年龄、学校等身份信息。页面里的示意图、题目与代码均为原创。</span>
+          <span class="i18n-en">This course is free personal learning material. No account, no collection of names, ages, or schools. All diagrams, tasks, and code are original.</span>
+        </p>
+        <p>
+          <a href="../../index.html"><span class="i18n-zh">返回首页</span><span class="i18n-en">Back to home</span></a>
+          <span aria-hidden="true"> · </span>
+          <a href="../../about.html"><span class="i18n-zh">了解项目与隐私说明</span><span class="i18n-en">About the project and privacy</span></a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="muted">
+        <span class="i18n-zh">KH Learn-Lab · 个人公益学习工具 · 内容仅供自学参考，不构成任何培训服务。</span>
+        <span class="i18n-en">KH Learn-Lab · a free personal learning project · for self-study only, not a training service.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { t } from '../../engine/i18n.js';
+    import { isDone, onProgressChange } from '../../engine/storage.js';
+
+    const COURSE_ID = 'co';
+    const LESSONS = [
+      { key: '01', questions: ['co-binary-1', 'co-binary-2', 'co-binary-3'] },
+      { key: '02', questions: ['co-gates-1', 'co-gates-2'] },
+      { key: '03', questions: ['co-alu-1', 'co-alu-2'] },
+      { key: '04', questions: ['co-cycle-1', 'co-cycle-2'] },
+      { key: '05', questions: ['co-mem-1', 'co-mem-2'] },
+      { key: '06', questions: ['co-perf-1', 'co-perf-2'] },
+      { key: '07', questions: ['co-mini-1', 'co-mini-2'] }
+    ];
+    const STAGES = [
+      { key: 'starter', lessons: ['01', '02'] },
+      { key: 'builder', lessons: ['03', '04', '05'] },
+      { key: 'engineer', lessons: ['06', '07'] }
+    ];
+    const TOTAL = LESSONS.reduce((sum, lesson) => sum + lesson.questions.length, 0);
+
+    function isComplete(questionId) {
+      try {
+        return isDone(COURSE_ID, questionId) === true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function statusText(done, total) {
+      if (done === 0) return t('未开始', 'Not started');
+      if (done === total) return t('已完成', 'Done');
+      return t('进行中', 'In progress');
+    }
+
+    function renderOverview() {
+      const donePerLesson = {};
+      let doneTotal = 0;
+
+      LESSONS.forEach((lesson) => {
+        const done = lesson.questions.filter(isComplete).length;
+        donePerLesson[lesson.key] = done;
+        doneTotal += done;
+
+        const chip = document.querySelector(`[data-lesson-chip="${lesson.key}"]`);
+        const count = document.querySelector(`[data-lesson-count="${lesson.key}"]`);
+        if (chip) chip.textContent = statusText(done, lesson.questions.length);
+        if (count) {
+          count.textContent = t(
+            `${done} / ${lesson.questions.length} 题`,
+            `${done} / ${lesson.questions.length} tasks`
+          );
+        }
+      });
+
+      STAGES.forEach((stage) => {
+        const total = stage.lessons.reduce((sum, key) => {
+          const lesson = LESSONS.find((item) => item.key === key);
+          return sum + lesson.questions.length;
+        }, 0);
+        const done = stage.lessons.reduce((sum, key) => sum + donePerLesson[key], 0);
+        const target = document.querySelector(`[data-stage-count="${stage.key}"]`);
+        if (target) {
+          target.textContent = `${done} / ${total}`;
+        }
+      });
+
+      const percent = TOTAL === 0 ? 0 : Math.round((doneTotal / TOTAL) * 100);
+      const bar = document.getElementById('overall-bar');
+      const progress = document.getElementById('overall-progress');
+      const text = document.getElementById('overall-text');
+
+      if (bar) bar.style.width = `${percent}%`;
+      if (progress) progress.setAttribute('aria-valuenow', String(percent));
+      if (text) {
+        text.textContent = t(
+          `本课程共 ${TOTAL} 题，已完成 ${doneTotal} 题。进度只保存在本机浏览器里。`,
+          `${doneTotal} of ${TOTAL} tasks done. Progress stays in this browser.`
+        );
+      }
+    }
+
+    function renderAll() {
+      document.title = t('计算机组成原理 · KH Learn-Lab', 'Computer Systems · KH Learn-Lab');
+      renderOverview();
+    }
+
+    document.addEventListener('kh-learn-lab:langchange', renderAll);
+    renderAll();
+    onProgressChange(renderOverview);
+    function applyAriaLabels() {
+      const siteNav = document.querySelector('.site-nav');
+      const breadcrumb = document.querySelector('.breadcrumb');
+      if (siteNav) siteNav.setAttribute('aria-label', t('站点导航', 'Site navigation'));
+      if (breadcrumb) breadcrumb.setAttribute('aria-label', t('面包屑', 'Breadcrumb'));
+    }
+    document.addEventListener('kh-learn-lab:langchange', applyAriaLabels);
+    applyAriaLabels();
+  </script>
+</body>
+</html>

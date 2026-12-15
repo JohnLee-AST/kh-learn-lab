@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 4 课：函数与分解 · Python 编程入门 · KH Learn-Lab" data-title-en="Lesson 4: Functions and decomposition · Python · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 4 课：函数与分解 · Python 编程入门 · KH Learn-Lab</title>
+  <meta name="description" content="用 def 定义函数，通过参数传入数据，用 return 交回结果。Define functions with parameters and return values.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b09'/%3E%3Crect x='11' y='11' width='10' height='10' rx='3' fill='%23d8f265'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+      </nav>
+      <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 4 课</span><span class="i18n-en">Lesson 4</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">进阶 · 第 4 课</span><span class="i18n-en">Build · Lesson 4</span></span>
+      <h1><span class="i18n-zh">函数与分解</span><span class="i18n-en">Functions and decomposition</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">把一段逻辑装进函数，用 return 交回结果。代码开始变长时，函数是第一种让结构变清楚的工具。</span>
+        <span class="i18n-en">Wrap a piece of logic in a function and hand the result back with return. When code grows, functions are the first tool that makes structure visible.</span>
+      </p>
+      <p class="status" id="engine-status"></p>
+    </section>
+
+    <section class="panel">
+      <h2><span class="i18n-zh">最小示例</span><span class="i18n-en">Minimal example</span></h2>
+      <p>
+        <span class="i18n-zh"><code>def</code> 定义函数，括号里是参数，<code>return</code> 把结果交给调用处。函数名最好是一个动词或动词短语。</span>
+        <span class="i18n-en"><code>def</code> defines a function, the parentheses hold parameters, and <code>return</code> hands a result back to the caller. A function name should usually be a verb or verb phrase.</span>
+      </p>
+      <pre class="output">def greet(name):
+    return f"你好，{name}"
+
+print(greet("阿岚"))</pre>
+      <p class="muted">
+        <span class="i18n-zh">调用 <code>greet("阿岚")</code> 时，<code>name</code> 得到“阿岚”，返回的文字再交给 print。</span>
+        <span class="i18n-en">When <code>greet("阿岚")</code> runs, <code>name</code> becomes 阿岚, and the returned text is passed to print.</span>
+      </p>
+    </section>
+
+    <article class="panel unit" data-exercise="py-04-ex1"
+      data-expected="你好，阿岚"
+      data-pass-hint-zh="函数正确返回了拼好的文字，这一题已记入本地进度"
+      data-pass-hint-en="The function returns the assembled text. This exercise is saved"
+      data-fail-hint-zh="return 后面用 f&quot;你好，{name}&quot;，把参数拼进返回文字"
+      data-fail-hint-en="Return f&quot;你好，{name}&quot; so the parameter is part of the result">
+      <h2><span class="i18n-zh">练习 1：补全 greet</span><span class="i18n-en">Exercise 1: Finish greet</span></h2>
+      <p>
+        <span class="i18n-zh">补全 <code>greet(name)</code>，让 <code>print(greet("阿岚"))</code> 输出 <code>你好，阿岚</code>。</span>
+        <span class="i18n-en">Finish <code>greet(name)</code> so that <code>print(greet("阿岚"))</code> prints <code>你好，阿岚</code>.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">提示：参数在函数内部就是一个普通变量。</span>
+        <span class="i18n-en">Hint: inside the function, a parameter is just a normal variable.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-04-ex1"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-04-ex1" rows="8" cols="60" spellcheck="false" data-role="code">def greet(name):
+    # 返回「你好，」加上 name / return a greeting
+    return "你好"
+
+print(greet("阿岚"))</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <article class="panel unit" data-exercise="py-04-ex2"
+      data-expected="平均值：7.0"
+      data-pass-hint-zh="平均值计算正确，这一题已记入本地进度"
+      data-pass-hint-en="The average is correct. This exercise is saved"
+      data-fail-hint-zh="用 sum(numbers) 求总和，用 len(numbers) 求个数，再相除返回"
+      data-fail-hint-en="Use sum(numbers) for the total and len(numbers) for the count, then divide">
+      <h2><span class="i18n-zh">练习 2：让函数返回结果</span><span class="i18n-en">Exercise 2: Return a result</span></h2>
+      <p>
+        <span class="i18n-zh">补全 <code>average(numbers)</code>，返回这组数的平均值，使程序输出 <code>平均值：7.0</code>。</span>
+        <span class="i18n-en">Finish <code>average(numbers)</code> so it returns the mean of the values and the program prints <code>平均值：7.0</code>.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">提示：列表可以直接传给 <code>sum()</code> 和 <code>len()</code>。</span>
+        <span class="i18n-en">Hint: a list can be passed directly to <code>sum()</code> and <code>len()</code>.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-04-ex2"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-04-ex2" rows="8" cols="60" spellcheck="false" data-role="code">def average(numbers):
+    # 返回这些数的平均值 / return the average
+    return 0
+
+print(f"平均值：{average([4, 6, 8, 10])}")</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <aside class="panel">
+      <h2><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering note</span></h2>
+      <p>
+        <span class="i18n-zh">一个函数只做一件事；参数是入口，return 是出口，别在函数里打印完再返回。</span>
+        <span class="i18n-en">One function, one job. Parameters are the inputs and return is the output; don't print inside a function and return at the same time.</span>
+      </p>
+    </aside>
+
+    <section class="panel" aria-labelledby="lesson-progress-title">
+      <h2 id="lesson-progress-title"><span class="i18n-zh">本课完成情况</span><span class="i18n-en">Lesson progress</span></h2>
+      <p class="status" id="lesson-progress"></p>
+      <div class="progress" aria-hidden="true">
+        <div class="progress-bar" id="lesson-progress-bar" style="width: 0%"></div>
+      </div>
+      <div class="control-row">
+        <a class="btn btn-secondary" href="03-conditions-loops.html"><span class="i18n-zh">上一课</span><span class="i18n-en">Previous</span></a>
+        <a class="btn btn-secondary" href="../index.html"><span class="i18n-zh">课程地图</span><span class="i18n-en">Course map</span></a>
+        <a class="btn btn-primary" href="05-lists-dicts.html"><span class="i18n-zh">下一课：列表与字典</span><span class="i18n-en">Next: Lists and dictionaries</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p class="muted">
+      <span class="i18n-zh">KH Learn-Lab 是个人公益学习工具，免费、无需账号；进度默认只保存在本机，不收集个人信息。不提供培训服务。</span>
+      <span class="i18n-en">KH Learn-Lab is a free public learning tool with no account system. Progress stays in your browser and no personal data is collected. No tutoring services are offered.</span>
+    </p>
+  </footer>
+
+  <script type="module" src="../../../engine/i18n.js"></script>
+  <script type="module" src="../lesson-runtime.js"></script>
+</body>
+</html>

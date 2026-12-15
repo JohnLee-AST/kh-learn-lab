@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 3 课 · 加法器与 ALU · KH Learn-Lab" data-title-en="Lesson 3 · Adders and the ALU · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 3 课 · 加法器与 ALU · KH Learn-Lab</title>
+  <meta name="description" content="从半加器到 4 位加法器，再用选择信号理解 ALU。">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <style>
+    html[lang="zh"] .i18n-en { display: none !important; }
+    html[lang="en"] .i18n-zh { display: none !important; }
+    .adder-bits .bit-row { margin-bottom: 6px; }
+    .adder-bits .bit-row .bit { cursor: default; }
+    .adder-bits .row-label {
+      min-width: 64px; color: var(--text-muted);
+      font-family: var(--font-mono); font-size: 0.9rem;
+    }
+    .q-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .q-choices .chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      min-height: 44px; padding: 0.4rem 0.9rem; cursor: pointer;
+    }
+    .q-choices .chip:has(input:checked) { outline: 2px solid currentColor; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+        <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 3 课</span><span class="i18n-en">Lesson 3</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">第 3 课 · 进阶</span><span class="i18n-en">Lesson 3 · Builder</span></span>
+      <h1><span class="i18n-zh">加法器与 ALU</span><span class="i18n-en">Adders and the ALU</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">本课目标：用逻辑门拼出能算加法的部件，并理解 ALU 如何用一个选择信号切换多种运算。</span>
+        <span class="i18n-en">Goal: build an adder from gates, then see how an ALU uses one select signal to switch between operations.</span>
+      </p>
+      <p class="status">
+        <span class="chip" id="unit-chip"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+        <span class="muted" id="unit-count"></span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="concept-title">
+      <h2 id="concept-title"><span class="i18n-zh">最小概念：从半加器到多位加法</span><span class="i18n-en">Minimal concept: from half adder to multi-bit addition</span></h2>
+      <p>
+        <span class="i18n-zh">两个 1 位相加，有“和”和“进位”两个输出：和等于 A 与 B 的异或，进位等于 A 与 B 的与。</span>
+        <span class="i18n-en">Adding two 1-bit values gives a sum and a carry: sum is A XOR B, carry is A AND B.</span>
+      </p>
+      <table class="truth-table">
+        <caption class="sr-only">
+          <span class="i18n-zh">半加器真值表</span>
+          <span class="i18n-en">Half-adder truth table</span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">A</th><th scope="col">B</th>
+            <th scope="col"><span class="i18n-zh">和 S</span><span class="i18n-en">Sum S</span></th>
+            <th scope="col"><span class="i18n-zh">进位 C</span><span class="i18n-en">Carry C</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">
+        <span class="i18n-zh">把进位接到下一位，就得到多位加法器；ALU 则在这套算术电路旁边并联与、或、异或，用控制信号选出要输出的结果。</span>
+        <span class="i18n-en">Chain the carry into the next bit and you get a multi-bit adder. An ALU places AND, OR, and XOR beside that arithmetic path and selects one result.</span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="adder-title">
+      <h2 id="adder-title"><span class="i18n-zh">操作区：4 位加法器</span><span class="i18n-en">Playground: 4-bit adder</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">输入两个 0 到 15 的整数，观察它们的 4 位二进制写法、和以及进位。</span>
+        <span class="i18n-en">Enter two integers from 0 to 15 and watch their 4-bit forms, the sum, and the carry.</span>
+      </p>
+      <div class="control-row">
+        <div class="field">
+          <label for="adder-a"><span class="i18n-zh">被加数 A（0–15）</span><span class="i18n-en">A (0–15)</span></label>
+          <input class="input" id="adder-a" type="number" min="0" max="15" step="1" value="6">
+        </div>
+        <div class="field">
+          <label for="adder-b"><span class="i18n-zh">加数 B（0–15）</span><span class="i18n-en">B (0–15)</span></label>
+          <input class="input" id="adder-b" type="number" min="0" max="15" step="1" value="5">
+        </div>
+      </div>
+      <div class="adder-bits" aria-hidden="true">
+        <div class="bit-row" id="adder-bits-a"><span class="row-label">A</span></div>
+        <div class="bit-row" id="adder-bits-b"><span class="row-label">B</span></div>
+        <div class="bit-row" id="adder-bits-s"><span class="row-label">S</span></div>
+      </div>
+      <div class="output" id="adder-output" role="status" aria-live="polite"></div>
+      <p class="hint">
+        <span class="i18n-zh">和用 5 位显示，最左边一位就是进位输出；输入超出 0–15 会按边界值计算。</span>
+        <span class="i18n-en">The sum is shown in 5 bits; the leftmost bit is carry-out. Inputs outside 0–15 are clamped to the boundary.</span>
+      </p>
+    </section>
+
+    <section aria-labelledby="task-title">
+      <h2 id="task-title"><span class="i18n-zh">动手任务</span><span class="i18n-en">Hands-on tasks</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">答对后自动记录完成状态；反馈只说明对错和一句方向提示。</span>
+        <span class="i18n-en">Correct answers are recorded automatically. Feedback is right or wrong plus one short hint.</span>
+      </p>
+
+      <article class="panel" data-question="co-alu-1">
+        <h3><span class="i18n-zh">任务 1 · 算一次 4 位加法</span><span class="i18n-en">Task 1 · Do a 4-bit addition</span></h3>
+        <p>
+          <span class="i18n-zh">用二进制计算 <strong>0110 + 0101</strong>，写出 4 位结果（不写进位，不加 0b）。</span>
+          <span class="i18n-en">Add <strong>0110 + 0101</strong> in binary and give the 4-bit result (no carry bit, no 0b prefix).</span>
+        </p>
+        <div class="control-row">
+          <div class="field">
+            <label for="alu-q1"><span class="i18n-zh">你的答案</span><span class="i18n-en">Your answer</span></label>
+            <input class="input" id="alu-q1" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="1001">
+          </div>
+          <button class="btn btn-primary" type="button" data-check="co-alu-1">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="alu-chip-1"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="alu-fb-1" role="status" aria-live="polite" hidden></p>
+      </article>
+
+      <article class="panel" data-question="co-alu-2">
+        <h3><span class="i18n-zh">任务 2 · 选出正确的 ALU 运算</span><span class="i18n-en">Task 2 · Pick the ALU operation</span></h3>
+        <p>
+          <span class="i18n-zh">只保留 A、B 中同为 1 的位，其余位清零。应该选择哪种运算？</span>
+          <span class="i18n-en">Keep only the bits where both A and B are 1, and clear the rest. Which operation does that?</span>
+        </p>
+        <div class="q-choices" role="radiogroup" aria-label="Task 2 choices" data-aria-zh="任务 2 选项" data-aria-en="Task 2 choices">
+          <label class="chip"><input type="radio" name="alu-choice" value="AND"> AND</label>
+          <label class="chip"><input type="radio" name="alu-choice" value="OR"> OR</label>
+          <label class="chip"><input type="radio" name="alu-choice" value="XOR"> XOR</label>
+          <label class="chip"><input type="radio" name="alu-choice" value="ADD"> ADD</label>
+        </div>
+        <div class="control-row">
+          <button class="btn btn-primary" type="button" data-check="co-alu-2">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="alu-chip-2"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="alu-fb-2" role="status" aria-live="polite" hidden></p>
+      </article>
+    </section>
+
+    <aside class="panel" aria-labelledby="eng-title">
+      <h2 id="eng-title"><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering view</span></h2>
+      <p>
+        <span class="i18n-zh">加法器把“进位”抽成可级联的接口；位宽一变，可表示范围和电路延迟都会跟着变，溢出要提前设计。</span>
+        <span class="i18n-en">An adder turns carry into a chainable interface. Change the width and both the range and the delay change, so overflow is a design decision.</span>
+      </p>
+      <p class="muted">
+        <span class="i18n-zh">ALU 用一个选择信号把多种运算装进同一套硬件，换来灵活性，代价是控制逻辑更复杂——这是典型的面积与灵活性取舍。</span>
+        <span class="i18n-en">An ALU packs several operations into shared hardware. That buys flexibility at the cost of more control logic: a classic area-versus-flexibility trade-off.</span>
+      </p>
+    </aside>
+
+    <nav class="panel" aria-label="课程导航">
+      <p>
+        <span class="i18n-zh">上一课：</span><span class="i18n-en">Previous: </span>
+        <a href="02-logic-gates.html"><span class="i18n-zh">逻辑门与组合电路</span><span class="i18n-en">Logic gates and combinational circuits</span></a>
+        <span aria-hidden="true"> · </span>
+        <a href="../index.html"><span class="i18n-zh">返回课程首页</span><span class="i18n-en">Back to course home</span></a>
+        <span aria-hidden="true"> · </span>
+        <span class="i18n-zh">下一课：</span><span class="i18n-en">Next: </span>
+        <a href="04-cpu-cycle.html"><span class="i18n-zh">CPU 指令周期</span><span class="i18n-en">The CPU instruction cycle</span></a>
+      </p>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="muted">
+        <span class="i18n-zh">KH Learn-Lab · 个人公益学习工具 · 内容仅供自学参考，不构成任何培训服务。</span>
+        <span class="i18n-en">KH Learn-Lab · a free personal learning project · for self-study only, not a training service.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { t } from '../../../engine/i18n.js';
+    import { isDone, setDone, onProgressChange } from '../../../engine/storage.js';
+    import { judgeText, judgeChoice, feedback } from '../../../engine/judge.js';
+
+    const COURSE_ID = 'co';
+    const UNIT_QUESTIONS = ['co-alu-1', 'co-alu-2'];
+    const lastFeedback = {};
+
+    const QUESTIONS = {
+      'co-alu-1': {
+        kind: 'text', input: 'alu-q1', feedback: 'alu-fb-1', chip: 'alu-chip-1',
+        expected: '1011',
+        emptyZh: '先写下 4 位结果，再点判定。', emptyEn: 'Write the 4-bit result first, then check.',
+        hintZh: '从最低位开始逐位相加，把进位带到左边一位。',
+        hintEn: 'Add from the least significant bit and carry into the next position.'
+      },
+      'co-alu-2': {
+        kind: 'choice', choiceName: 'alu-choice', feedback: 'alu-fb-2', chip: 'alu-chip-2',
+        expected: 'AND',
+        emptyZh: '先选一种运算，再点判定。', emptyEn: 'Pick an operation first, then check.',
+        hintZh: '与运算的规则是两个输入都为 1 时结果才为 1。',
+        hintEn: 'AND keeps a bit only when both inputs have a 1 there.'
+      }
+    };
+
+    function normalizeBinary(raw) {
+      return String(raw || '')
+        .trim()
+        .replace(/[\s_]/g, '')
+        .replace(/^0b/i, '')
+        .replace(/^0+(?=[01])/, '');
+    }
+
+    function showFeedback(el, result, ok) {
+      if (!el) return;
+      el.textContent = result.message;
+      el.classList.remove('is-ok', 'is-error');
+      el.classList.add(ok ? 'is-ok' : 'is-error');
+      el.hidden = false;
+    }
+
+    function setChip(chipId, done) {
+      const chip = document.getElementById(chipId);
+      if (!chip) return;
+      chip.textContent = done ? t('已完成', 'Done') : t('未完成', 'Not started');
+    }
+
+    function isQuestionDone(questionId) {
+      try {
+        return isDone(COURSE_ID, questionId) === true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function syncChips() {
+      Object.entries(QUESTIONS).forEach(([questionId, config]) => {
+        setChip(config.chip, isQuestionDone(questionId));
+      });
+    }
+
+    function renderUnitStatus() {
+      const done = UNIT_QUESTIONS.filter(isQuestionDone).length;
+      const count = document.getElementById('unit-count');
+      const chip = document.getElementById('unit-chip');
+      if (count) {
+        count.textContent = t(`本课 ${done} / ${UNIT_QUESTIONS.length} 题已完成`, `${done} / ${UNIT_QUESTIONS.length} tasks done`);
+      }
+      if (chip) {
+        chip.textContent = done === 0 ? t('未开始', 'Not started')
+          : done === UNIT_QUESTIONS.length ? t('已完成', 'Done') : t('进行中', 'In progress');
+      }
+    }
+
+    function renderFeedback() {
+      Object.entries(lastFeedback).forEach(([questionId, state]) => {
+        const config = QUESTIONS[questionId];
+        if (!config) return;
+        showFeedback(document.getElementById(config.feedback), feedback(state.ok, state.zh, state.en), state.ok);
+      });
+    }
+
+    function renderBits(containerId, label, value, width) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const bits = value.toString(2).padStart(width, '0');
+      container.innerHTML = `<span class="row-label">${label}</span>` +
+        bits.split('').map((bit) => `<span class="bit">${bit}</span>`).join('');
+    }
+
+    function renderAdder() {
+      const aEl = document.getElementById('adder-a');
+      const bEl = document.getElementById('adder-b');
+      const outEl = document.getElementById('adder-output');
+      if (!aEl || !bEl || !outEl) return;
+
+      const clamp = (value) => {
+        const number = Number.parseInt(value, 10);
+        if (!Number.isFinite(number)) return 0;
+        return Math.min(15, Math.max(0, number));
+      };
+
+      const a = clamp(aEl.value);
+      const b = clamp(bEl.value);
+      const sum = a + b;
+      const sumWidth = 5;
+
+      renderBits('adder-bits-a', 'A', a, 4);
+      renderBits('adder-bits-b', 'B', b, 4);
+      renderBits('adder-bits-s', t('和', 'S'), sum, sumWidth);
+
+      outEl.innerHTML = [
+        `<p>A = ${a.toString(2).padStart(4, '0')} (${t('十进制', 'decimal')} ${a})</p>`,
+        `<p>B = ${b.toString(2).padStart(4, '0')} (${t('十进制', 'decimal')} ${b})</p>`,
+        `<p>${t('和', 'Sum')} = ${sum.toString(2).padStart(sumWidth, '0')} (${t('十进制', 'decimal')} ${sum}, ${t('进位', 'carry')} ${sum > 15 ? 1 : 0})</p>`
+      ].join('');
+    }
+
+    function renderAll() {
+      document.title = t('第 3 课 · 加法器与 ALU · KH Learn-Lab', 'Lesson 3 · Adders and the ALU · KH Learn-Lab');
+      renderAdder();
+      syncChips();
+      renderUnitStatus();
+      renderFeedback();
+    }
+
+    function checkQuestion(questionId) {
+      const config = QUESTIONS[questionId];
+      if (!config) return;
+      let ok = false;
+
+      if (config.kind === 'choice') {
+        const picked = document.querySelector(`input[name="${config.choiceName}"]:checked`);
+        if (!picked) {
+          lastFeedback[questionId] = { ok: false, zh: config.emptyZh, en: config.emptyEn };
+          renderFeedback();
+          return;
+        }
+        ok = judgeChoice(picked.value, config.expected) === true;
+      } else {
+        const inputEl = document.getElementById(config.input);
+        const raw = inputEl ? inputEl.value : '';
+        if (!String(raw).trim()) {
+          lastFeedback[questionId] = { ok: false, zh: config.emptyZh, en: config.emptyEn };
+          renderFeedback();
+          return;
+        }
+        ok = judgeText(normalizeBinary(raw), config.expected) === true;
+      }
+
+      lastFeedback[questionId] = { ok, zh: config.hintZh, en: config.hintEn };
+      renderFeedback();
+
+      if (ok) {
+        try {
+          setDone(COURSE_ID, questionId, true);
+        } catch (error) {
+          /* keep feedback */
+        }
+        setChip(config.chip, true);
+      }
+    }
+
+    document.querySelectorAll('[data-check]').forEach((button) => {
+      button.addEventListener('click', () => checkQuestion(button.dataset.check));
+    });
+
+    document.querySelectorAll('[data-question] input').forEach((input) => {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          const article = input.closest('[data-question]');
+          const button = article ? article.querySelector('[data-check]') : null;
+          if (button) button.click();
+        }
+      });
+    });
+
+    ['adder-a', 'adder-b'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', renderAdder);
+    });
+
+    document.addEventListener('kh-learn-lab:langchange', renderAll);
+    renderAll();
+    onProgressChange(() => {
+      syncChips();
+      renderUnitStatus();
+    });
+    function applyAriaLabels() {
+      const siteNav = document.querySelector('.site-nav');
+      const breadcrumb = document.querySelector('.breadcrumb');
+      const courseNav = document.querySelector('nav.panel');
+      if (siteNav) siteNav.setAttribute('aria-label', t('站点导航', 'Site navigation'));
+      if (breadcrumb) breadcrumb.setAttribute('aria-label', t('面包屑', 'Breadcrumb'));
+      if (courseNav) courseNav.setAttribute('aria-label', t('课程导航', 'Course navigation'));
+      document.querySelectorAll('[data-aria-zh]').forEach((el) => {
+        el.setAttribute('aria-label', t(el.dataset.ariaZh, el.dataset.ariaEn));
+      });
+    }
+    document.addEventListener('kh-learn-lab:langchange', applyAriaLabels);
+    applyAriaLabels();
+  </script>
+</body>
+</html>

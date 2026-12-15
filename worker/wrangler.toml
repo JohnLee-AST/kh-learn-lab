@@ -1,0 +1,26 @@
+# KH Learn-Lab 进度码服务（Cloudflare Workers + KV）
+#
+# 部署前要做两件事：
+#   1. 创建 KV 命名空间并把 id 填到下方 kv_namespaces（见 README「Workers / KV 部署」）
+#   2. 确认 worker 名称，避免与其他项目冲突
+#
+# 常用命令（在 worker/ 目录执行）：
+#   npx wrangler dev            # 本地开发（本地 KV，默认端口 8787）
+#   npx wrangler deploy         # 部署到 Cloudflare
+#   npx wrangler tail           # 查看线上日志（本项目不打印身份信息）
+
+name = "kh-learn-lab-progress"
+main = "src/index.js"
+compatibility_date = "2025-10-01"
+workers_dev = true
+
+# KV 绑定：代码里通过 env.PROGRESS_KV 访问，绑定名不要改。
+# id 为占位值，仅供本地 wrangler dev 使用；部署前必须替换成真实命名空间 id：
+#   npx wrangler kv namespace create PROGRESS_KV
+#   → 输出形如 id = "8f2c1a4d5b6e7f8091a2b3c4d5e6f708"，填到下面
+[[kv_namespaces]]
+binding = "PROGRESS_KV"
+id = "00000000000000000000000000000000"
+
+# 可选：如需通过自定义域名访问，部署后在 Cloudflare 控制台为 Worker 添加路由或自定义域。
+# 本项目只提供两个公开操作，不需要 secrets、不需要环境变量、不写入任何 token。

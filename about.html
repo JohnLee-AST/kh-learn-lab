@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html
+  lang="zh"
+  data-title-zh="关于项目 · KH Learn-Lab"
+  data-title-en="About · KH Learn-Lab"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>关于项目 · KH Learn-Lab</title>
+    <meta
+      name="description"
+      content="KH Learn-Lab 项目说明：进度默认本地、可选匿名进度码、不收集身份信息、不提供培训服务。About KH Learn-Lab: local-first progress, optional anonymous codes, no identity data, no training service."
+    />
+    <script>
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          const storedLang = localStorage.getItem('kh-learn-lab.lang')
+            || localStorage.getItem('learn-lab.lang');
+          if (storedLang === 'en') {
+            document.documentElement.lang = 'en';
+          }
+        } catch (error) {
+          /* 隐私模式下忽略 */
+        }
+        // 兜底：若视觉模块未能加载，3 秒后恢复内容可见性
+        window.setTimeout(function () {
+          if (!document.documentElement.hasAttribute('data-visuals-ready')) {
+            document.documentElement.classList.remove('js');
+          }
+        }, 3000);
+      })();
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b09'/%3E%3Crect x='11' y='11' width='10' height='10' rx='3' fill='%23d8f265'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-veil" aria-hidden="true"></div>
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="./index.html">KH Learn-Lab</a>
+        <nav class="site-nav" aria-label="站点导航">
+          <a href="./index.html">
+            <span class="i18n-zh">首页</span><span class="i18n-en">Home</span>
+          </a>
+          <a href="./courses/co/index.html">
+            <span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Organization</span>
+          </a>
+          <a href="./courses/python/index.html">
+            <span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python Basics</span>
+          </a>
+          <a href="./about.html" aria-current="page">
+            <span class="i18n-zh">关于项目</span><span class="i18n-en">About</span>
+          </a>
+        </nav>
+        <button class="btn lang-toggle" type="button" data-lang-toggle aria-label="Switch to English">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <ol class="breadcrumb" aria-label="面包屑">
+          <li>
+            <a href="./index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+          </li>
+          <li aria-current="page"><span class="i18n-zh">关于项目</span><span class="i18n-en">About</span></li>
+        </ol>
+
+        <section class="hero">
+          <p class="eyebrow">
+            <span class="num">01</span>
+            <span class="i18n-zh">公益 · 免费 · 无账号 · 可审计</span>
+            <span class="i18n-en">Nonprofit · Free · No account · Auditable</span>
+          </p>
+          <h1>
+            <span class="i18n-zh">关于 KH Learn-Lab</span><span class="i18n-en">About KH Learn-Lab</span>
+          </h1>
+          <p class="lede">
+            <span class="i18n-zh">
+              一个放在浏览器里的计算机基础练习工具：计算机组成原理与 Python
+              编程入门两个方向，全部内容原创，全部功能免费，不需要注册与登录。
+            </span>
+            <span class="i18n-en">
+              A hands-on computing practice tool that runs in the browser: computer
+              organization and Python basics, all content original, all features free, no
+              sign-up or login.
+            </span>
+          </p>
+        </section>
+
+        <div class="panel reveal">
+          <p class="section-num">02 / Positioning</p>
+          <div class="i18n-zh">
+            <h2>项目定位</h2>
+            <p>
+              KH Learn-Lab 由个人利用业余时间维护，目的是给想了解计算机如何工作、想动手写第一段程序的人一个轻量的练习场：
+              打开网页即可使用，练习题以“操作 → 判定 → 记录进度”为一轮，反馈只说明对错与一句方向性提示，不展开长篇讲解。
+            </p>
+            <p class="muted">
+              项目不含账号体系、不接入支付、不投放广告、不接入第三方统计脚本，也没有后端数据库；页面本身是静态文件。
+            </p>
+          </div>
+          <div class="i18n-en">
+            <h2>What this is</h2>
+            <p>
+              KH Learn-Lab is maintained by an individual in their spare time. It gives anyone
+              curious about how computers work — or about writing a first program — a light
+              practice space: open the page and start. Each exercise is one loop of operate →
+              check → save progress, and feedback is only right/wrong plus a single hint.
+            </p>
+            <p class="muted">
+              There is no account system, no payment, no advertising, no third-party analytics
+              and no backend database. The pages themselves are static files.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <p class="section-num">03 / Local first</p>
+          <div class="i18n-zh">
+            <h2>进度默认存在本地</h2>
+            <p>
+              完成记录默认写入你自己浏览器的 localStorage，键名为 <code>kh-learn-lab.progress.v1</code>，
+              内容只有课程标识、题目 ID 和是否完成。旧的 <code>learn-lab.progress.v1</code> 会在首次读取时自动迁移到新键，之后以新键为准。数据不会离开这台设备；清理浏览器数据、更换浏览器或使用无痕模式时，记录会随环境一起消失。
+            </p>
+            <p class="muted">这条路径不需要联网，也不涉及任何账号。</p>
+          </div>
+          <div class="i18n-en">
+            <h2>Progress is local by default</h2>
+            <p>
+              Completion records are written to your browser's localStorage under the key
+              <code>kh-learn-lab.progress.v1</code>, containing only course IDs, question IDs and
+              completion flags. The legacy <code>learn-lab.progress.v1</code> key is migrated once on
+              first read, after which the new key is authoritative. Nothing leaves the device.
+              Clearing site data, switching browsers or using private mode removes the record with
+              that environment.
+            </p>
+            <p class="muted">This path needs no network and involves no account.</p>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <p class="section-num">04 / Progress code</p>
+          <div class="i18n-zh">
+            <h2>可选的匿名进度码</h2>
+            <p>
+              如果需要在另一台设备上接着做，可以在首页主动开启“云备份”。开启时会生成一个
+              <strong>12 位字母与数字组成的随机进度码</strong>，你需要自己保存它；在新设备上输入同一个进度码，就能取回记录。
+            </p>
+            <ul>
+              <li>进度码是随机生成的，不含你的任何个人信息，也不由姓名、邮箱等推导而来。</li>
+              <li>云端的记录只有“题目 ID → 是否完成”，没有姓名、年龄、学校、邮箱、手机号。</li>
+              <li>本机与云端按完成状态取并集：已经完成的题目不会被回退，两边的记录都会保留。</li>
+              <li>云备份默认关闭；关闭后只是停止上传，本地进度不受影响。</li>
+            </ul>
+            <p class="hint">
+              进度码相当于这份记录的钥匙：任何拿到它的人都能读写对应记录，因此请不要公开张贴或分享给不信任的人。
+              如果怀疑进度码泄露，可以在首页关闭云备份后重新开启，生成新的进度码并只把新码保存在自己手里。
+            </p>
+          </div>
+          <div class="i18n-en">
+            <h2>Optional anonymous progress code</h2>
+            <p>
+              To continue on another device, turn on “cloud backup” from the home page. This
+              generates a <strong>random 12-character code of letters and digits</strong> that you
+              keep yourself. Enter the same code on a new device to bring the record back.
+            </p>
+            <ul>
+              <li>The code is random; it contains no personal information and is not derived from a name or email.</li>
+              <li>The cloud record only stores “question ID → completed”; no name, age, school, email or phone.</li>
+              <li>Device and cloud records are merged as a union: completed items are never rolled back.</li>
+              <li>Cloud backup is off by default. Turning it off only stops uploads; local progress is untouched.</li>
+            </ul>
+            <p class="hint">
+              The code works like a key: anyone holding it can read and write that record, so do
+              not post it publicly. If you suspect it leaked, turn cloud backup off and on again
+              to create a new code, then keep the new one to yourself.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <p class="section-num">05 / Privacy</p>
+          <div class="i18n-zh">
+            <h2>我们不收集什么</h2>
+            <ul>
+              <li>不要求注册，不收集姓名、年龄、学校、班级、邮箱、手机号等身份信息。</li>
+              <li>不使用第三方统计、广告或社交插件，不写入跨站追踪标识。</li>
+              <li>云端的匿名进度码服务不记录访问者身份，也不把请求内容用于分析或画像。</li>
+              <li>练习内容不涉及任何 K12 学科培训，不面向学科提分等用途。</li>
+            </ul>
+          </div>
+          <div class="i18n-en">
+            <h2>What we do not collect</h2>
+            <ul>
+              <li>No registration, and no name, age, school, class, email or phone number.</li>
+              <li>No third-party analytics, ads or social widgets, and no cross-site tracking identifiers.</li>
+              <li>The anonymous progress service does not log visitor identity or use request content for profiling.</li>
+              <li>Content is not K-12 subject tutoring and is not intended for test-score improvement.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <p class="section-num">06 / Scope</p>
+          <div class="i18n-zh">
+            <h2>不提供什么</h2>
+            <p>
+              本项目是自学练习工具，<strong>不提供培训服务</strong>，不提供课程辅导、答疑服务、学习规划或任何形式的付费内容；
+              不颁发证书，不与任何学校、机构或考试挂钩，也不能替代课堂学习与系统教材。
+            </p>
+            <p class="muted">练习题与反馈由个人维护，覆盖面有限，只用于帮助建立直观理解。</p>
+          </div>
+          <div class="i18n-en">
+            <h2>What we do not offer</h2>
+            <p>
+              This is a self-study practice tool. It <strong>does not provide training
+              services</strong>, tutoring, Q&amp;A support, study plans or paid content. It issues
+              no certificates, is not affiliated with any school, institution or exam, and does not
+              replace classroom teaching or textbooks.
+            </p>
+            <p class="muted">
+              Exercises and feedback are maintained by one person, are limited in scope, and exist
+              only to build intuition.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <p class="section-num">07 / Nonprofit</p>
+          <div class="i18n-zh">
+            <h2>公益声明</h2>
+            <p>
+              本项目为公益性质，完全免费，不通过课程、资料、广告或会员获取收入。代码以 MIT 许可开源，
+              欢迎自行取用、修改与再分发。若你发现内容错误，欢迎通过仓库的 issue 反馈。
+            </p>
+          </div>
+          <div class="i18n-en">
+            <h2>Nonprofit notice</h2>
+            <p>
+              The project is nonprofit and entirely free. It earns nothing from courses,
+              materials, ads or memberships. Code is released under the MIT License and you are
+              welcome to use, modify and redistribute it. If you find a content error, please open
+              an issue in the repository.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <p class="section-num">08 / Disclaimer</p>
+          <div class="i18n-zh">
+            <h2>免责声明</h2>
+            <p>
+              本工具及其内容按“现状”提供，不对正确性、完整性、可用性作任何明示或默示担保。
+              题目、示例代码与说明可能存在错误或过时之处，请以权威资料和你在本机的实际运行结果为准。
+            </p>
+            <p class="muted">
+              因使用或无法使用本工具而产生的任何直接或间接后果，由使用者自行承担；可选的云端进度码依赖第三方基础设施，
+              可能出现中断、延迟或数据丢失，请对重要记录自行留底。
+            </p>
+          </div>
+          <div class="i18n-en">
+            <h2>Disclaimer</h2>
+            <p>
+              The tool and its content are provided “as is”, without warranties of correctness,
+              completeness or availability. Exercises, sample code and explanations may contain
+              errors or become outdated; rely on authoritative sources and your own local results.
+            </p>
+            <p class="muted">
+              Any direct or indirect consequence of using, or being unable to use, this tool is
+              your responsibility. The optional progress service depends on third-party
+              infrastructure and may be interrupted, delayed or lose data — keep your own copy of
+              anything important.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <p class="section-num">09 / Implementation</p>
+          <div class="i18n-zh">
+            <h2>技术实现</h2>
+            <ul>
+              <li>页面：静态 HTML + CSS + 原生 JavaScript（ES Module），无框架、无构建步骤。</li>
+              <li>Python 练习：在浏览器内加载固定版本的 Pyodide 运行代码，不上传你的代码。</li>
+              <li>可选的进度码服务：一个轻量 Cloudflare Worker，数据存放在 Workers KV，只暴露 GET/POST <code>/progress/:code</code>。</li>
+              <li>请求体限制 8KB 以内，只接受符合固定结构的进度 JSON，其他请求一律拒绝。</li>
+              <li>中英切换只改变界面文案，不影响题目 ID、进度数据与 URL。</li>
+            </ul>
+            <p class="muted">
+              本地直接双击 HTML 文件时，ES Module 会被浏览器拦截；请用任意静态文件服务器打开本项目。
+            </p>
+          </div>
+          <div class="i18n-en">
+            <h2>How it is built</h2>
+            <ul>
+              <li>Pages: static HTML + CSS + vanilla JavaScript (ES Modules), no framework and no build step.</li>
+              <li>Python exercises: a pinned Pyodide build runs code inside the browser; your code is never uploaded.</li>
+              <li>Optional progress service: a small Cloudflare Worker with Workers KV, exposing only GET/POST <code>/progress/:code</code>.</li>
+              <li>Request bodies are capped at 8 KB and must match the fixed progress schema; everything else is rejected.</li>
+              <li>Switching language only changes UI copy — question IDs, progress data and URLs stay the same.</li>
+            </ul>
+            <p class="muted">
+              ES Modules are blocked when you double-click an HTML file; serve the project with any
+              static file server instead.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <p class="section-num">10 / License</p>
+          <div class="i18n-zh">
+            <h2>许可与反馈</h2>
+            <p>
+              代码以 MIT License 发布，题库与文字内容由本项目原创；如引用外部开源素材，会在对应页面标注来源与许可。
+            </p>
+            <p class="muted">反馈渠道：仓库 issue。请勿在反馈中附带任何个人信息。</p>
+          </div>
+          <div class="i18n-en">
+            <h2>License and feedback</h2>
+            <p>
+              Code is released under the MIT License. Exercises and copy are original; any
+              third-party open-source assets will be credited with source and license on the
+              relevant page.
+            </p>
+            <p class="muted">Feedback: repository issues. Please do not include personal information.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="i18n-zh">
+          <p>
+            公益声明：本项目为个人无偿维护的学习练习工具，不提供培训、辅导类服务，不售卖课程、资料或证书。
+          </p>
+          <p>
+            免责声明：内容以“现状”提供，可能存在错误或遗漏，请以权威资料与自己的实验结果为准；因使用本工具产生的任何后果由使用者自行承担。
+          </p>
+          <p class="muted"><a href="./index.html">返回首页</a> · 代码以 MIT 许可发布</p>
+        </div>
+        <div class="i18n-en">
+          <p>
+            Nonprofit notice: this is a personally maintained practice tool. No training or
+            tutoring service is offered, and no courses, materials or certificates are sold.
+          </p>
+          <p>
+            Disclaimer: content is provided “as is” and may contain errors. Rely on authoritative
+            sources and your own experiments; any consequences of use are your responsibility.
+          </p>
+          <p class="muted"><a href="./index.html">Back to home</a> · Released under the MIT License</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { initVisuals } from './engine/visuals.js';
+      import './engine/i18n.js';
+
+      initVisuals();
+    </script>
+  </body>
+</html>

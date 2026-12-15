@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 3 课：条件与循环 · Python 编程入门 · KH Learn-Lab" data-title-en="Lesson 3: Conditions and loops · Python · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 3 课：条件与循环 · Python 编程入门 · KH Learn-Lab</title>
+  <meta name="description" content="用 if 做选择、用 for 重复累加，让程序开始有流程。Make decisions with if and repeat work with for.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b09'/%3E%3Crect x='11' y='11' width='10' height='10' rx='3' fill='%23d8f265'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+      </nav>
+      <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 3 课</span><span class="i18n-en">Lesson 3</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">入门 · 第 3 课</span><span class="i18n-en">Start · Lesson 3</span></span>
+      <h1><span class="i18n-zh">条件与循环</span><span class="i18n-en">Conditions and loops</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">让程序会根据情况选择，也会重复做事。条件决定走哪条路，循环决定同一段路走几次。</span>
+        <span class="i18n-en">Let a program choose between paths and repeat work. A condition picks the path; a loop decides how many times to walk it.</span>
+      </p>
+      <p class="status" id="engine-status"></p>
+    </section>
+
+    <section class="panel">
+      <h2><span class="i18n-zh">最小示例</span><span class="i18n-en">Minimal example</span></h2>
+      <p>
+        <span class="i18n-zh">条件行以冒号结尾，下面的分支缩进四个空格。for 循环会把同一段代码执行多次。</span>
+        <span class="i18n-en">A condition ends with a colon and each branch is indented four spaces. A for loop runs the same block more than once.</span>
+      </p>
+      <pre class="output">temperature = 6
+
+if temperature &lt; 10:
+    print("需要外套")
+else:
+    print("不用外套")</pre>
+      <p class="muted">
+        <span class="i18n-zh">缩进不是装饰，它决定哪几行属于同一个分支或循环。</span>
+        <span class="i18n-en">Indentation is not decoration: it decides which lines belong to a branch or loop.</span>
+      </p>
+    </section>
+
+    <article class="panel unit" data-exercise="py-03-ex1"
+      data-expected="需要外套"
+      data-pass-hint-zh="分支判断正确，这一题已记入本地进度"
+      data-pass-hint-en="The branch works. This exercise is saved"
+      data-fail-hint-zh="if 条件后要写冒号，两个分支各自缩进四格"
+      data-fail-hint-en="End the if line with a colon and indent both branches by four spaces">
+      <h2><span class="i18n-zh">练习 1：一个温度判断</span><span class="i18n-en">Exercise 1: A temperature check</span></h2>
+      <p>
+        <span class="i18n-zh">当 <code>temperature = 6</code> 时，低于 10 输出 <code>需要外套</code>，否则输出 <code>不用外套</code>。当前输出必须正好是 <code>需要外套</code>。</span>
+        <span class="i18n-en">With <code>temperature = 6</code>, print <code>需要外套</code> when it is below 10, otherwise print <code>不用外套</code>. The output must be exactly <code>需要外套</code>.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">提示：比较用 <code>&lt;</code>，判断写在 if 后面，打印放在缩进的分支里。</span>
+        <span class="i18n-en">Hint: compare with <code>&lt;</code>, put the condition after if, and put print inside the indented branch.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-03-ex1"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-03-ex1" rows="9" cols="60" spellcheck="false" data-role="code">temperature = 6
+
+# 低于 10 输出「需要外套」，否则「不用外套」/ coat or no coat
+print("先判断一下")</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <article class="panel unit" data-exercise="py-03-ex2"
+      data-expected="合计：5050"
+      data-pass-hint-zh="累加结果正确，这一题已记入本地进度"
+      data-pass-hint-en="The running total is correct. This exercise is saved"
+      data-fail-hint-zh="用 for n in range(1, 101) 依次取出 1 到 100，再累加到 total"
+      data-fail-hint-en="Use for n in range(1, 101) to visit 1 through 100, then add each n to total">
+      <h2><span class="i18n-zh">练习 2：循环累加</span><span class="i18n-en">Exercise 2: A running total</span></h2>
+      <p>
+        <span class="i18n-zh">用 for 循环把 1 到 100 加起来，输出 <code>合计：5050</code>。</span>
+        <span class="i18n-en">Use a for loop to add 1 through 100, then print <code>合计：5050</code>.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">提示：循环体里写 <code>total = total + n</code>，注意缩进。</span>
+        <span class="i18n-en">Hint: inside the loop write <code>total = total + n</code>, and mind the indentation.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-03-ex2"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-03-ex2" rows="8" cols="60" spellcheck="false" data-role="code">total = 0
+
+# 用 for 把 1 到 100 累加到 total / sum 1..100
+print(f"合计：{total}")</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <aside class="panel">
+      <h2><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering note</span></h2>
+      <p>
+        <span class="i18n-zh">循环要写清楚起点、终点和每轮做什么；条件先覆盖最常见的情况，再补边界。</span>
+        <span class="i18n-en">State a loop's start, end, and per-round work. Cover the common case first, then add the edges.</span>
+      </p>
+    </aside>
+
+    <section class="panel" aria-labelledby="lesson-progress-title">
+      <h2 id="lesson-progress-title"><span class="i18n-zh">本课完成情况</span><span class="i18n-en">Lesson progress</span></h2>
+      <p class="status" id="lesson-progress"></p>
+      <div class="progress" aria-hidden="true">
+        <div class="progress-bar" id="lesson-progress-bar" style="width: 0%"></div>
+      </div>
+      <div class="control-row">
+        <a class="btn btn-secondary" href="02-variables-types.html"><span class="i18n-zh">上一课</span><span class="i18n-en">Previous</span></a>
+        <a class="btn btn-secondary" href="../index.html"><span class="i18n-zh">课程地图</span><span class="i18n-en">Course map</span></a>
+        <a class="btn btn-primary" href="04-functions.html"><span class="i18n-zh">下一课：函数与分解</span><span class="i18n-en">Next: Functions and decomposition</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p class="muted">
+      <span class="i18n-zh">KH Learn-Lab 是个人公益学习工具，免费、无需账号；进度默认只保存在本机，不收集个人信息。不提供培训服务。</span>
+      <span class="i18n-en">KH Learn-Lab is a free public learning tool with no account system. Progress stays in your browser and no personal data is collected. No tutoring services are offered.</span>
+    </p>
+  </footer>
+
+  <script type="module" src="../../../engine/i18n.js"></script>
+  <script type="module" src="../lesson-runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 1 课 · 位、进制与位宽 · KH Learn-Lab" data-title-en="Lesson 1 · Bits, Bases, and Width · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 1 课 · 位、进制与位宽 · KH Learn-Lab</title>
+  <meta name="description" content="在十进制、二进制、十六进制之间换算，并理解位宽。">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <style>
+    html[lang="zh"] .i18n-en { display: none !important; }
+    html[lang="en"] .i18n-zh { display: none !important; }
+    .q-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .q-choices .chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      min-height: 44px; padding: 0.4rem 0.9rem; cursor: pointer;
+    }
+    .q-choices .chip:has(input:checked) { outline: 2px solid currentColor; outline-offset: 2px; }
+    .conv-result p { margin: 0.25rem 0; }
+    .conv-result .bit-row { margin-top: 0.5rem; }
+    #conv-bits .bit { cursor: default; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+        <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">计算机组成原理</span><span class="i18n-en">Computer Systems</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 1 课</span><span class="i18n-en">Lesson 1</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">第 1 课 · 入门</span><span class="i18n-en">Lesson 1 · Starter</span></span>
+      <h1><span class="i18n-zh">位、进制与位宽</span><span class="i18n-en">Bits, Bases, and Width</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">本课目标：看懂同一个数在十进制、二进制、十六进制之间的对应关系，并判断一个位宽够不够用。</span>
+        <span class="i18n-en">Goal: see how one number maps across decimal, binary, and hex, and judge whether a given bit width is enough.</span>
+      </p>
+      <p class="status">
+        <span class="chip" id="unit-chip"><span class="i18n-zh">未开始</span><span class="i18n-en">Not started</span></span>
+        <span class="muted" id="unit-count"></span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="concept-title">
+      <h2 id="concept-title"><span class="i18n-zh">最小概念：位权</span><span class="i18n-en">Minimal concept: place value</span></h2>
+      <p>
+        <span class="i18n-zh">每一位都有自己的“份量”，从右往左依次是 1、2、4、8、16……把值为 1 的位加起来，就是它表示的十进制数。</span>
+        <span class="i18n-en">Each bit has a weight: 1, 2, 4, 8, 16… from right to left. Add the weights of the bits that are 1 and you get the decimal value.</span>
+      </p>
+      <table class="truth-table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="i18n-zh">十进制</span><span class="i18n-en">Decimal</span></th>
+            <th scope="col"><span class="i18n-zh">二进制</span><span class="i18n-en">Binary</span></th>
+            <th scope="col"><span class="i18n-zh">十六进制</span><span class="i18n-en">Hex</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>7</td><td>0111</td><td>7</td></tr>
+          <tr><td>26</td><td>1 1010</td><td>1A</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">
+        <span class="i18n-zh">一位十六进制正好对应四位二进制；4 位最大表示 15，8 位最大表示 255，超出范围的位会被硬件截断。</span>
+        <span class="i18n-en">One hex digit maps to four bits. 4 bits hold up to 15, 8 bits up to 255; hardware truncates anything wider instead of warning you.</span>
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="converter-title">
+      <h2 id="converter-title"><span class="i18n-zh">操作区：换一换</span><span class="i18n-en">Playground: convert</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">输入一个数，选择按哪种进制读它，下面会同时给出三种写法。</span>
+        <span class="i18n-en">Type a number, choose how to read it, and see all three representations at once.</span>
+      </p>
+      <div class="control-row">
+        <div class="field">
+          <label for="conv-value"><span class="i18n-zh">数值</span><span class="i18n-en">Value</span></label>
+          <input class="input" id="conv-value" type="text" value="26" autocomplete="off" spellcheck="false" inputmode="text">
+        </div>
+        <div class="field">
+          <label for="conv-base"><span class="i18n-zh">按哪种进制读</span><span class="i18n-en">Read as</span></label>
+          <select class="select" id="conv-base">
+            <option value="10" data-zh="十进制" data-en="Decimal" selected></option>
+            <option value="2" data-zh="二进制" data-en="Binary"></option>
+            <option value="16" data-zh="十六进制" data-en="Hex"></option>
+          </select>
+        </div>
+      </div>
+      <div class="output conv-result" id="conv-output" role="status" aria-live="polite"></div>
+      <div class="bit-row" id="conv-bits" aria-hidden="true"></div>
+      <p class="hint">
+        <span class="i18n-zh">二进制可带 0b 前缀，十六进制可带 0x 前缀，字母大小写都行；支持 0 到 16777215。切换进制后，原来的数字会按新进制重新读取。</span>
+        <span class="i18n-en">A 0b prefix works for binary and 0x for hex; case does not matter. Range: 0 to 16777215. Switching the base re-reads the current digits.</span>
+      </p>
+    </section>
+
+    <section aria-labelledby="task-title">
+      <h2 id="task-title"><span class="i18n-zh">动手任务</span><span class="i18n-en">Hands-on tasks</span></h2>
+      <p class="muted">
+        <span class="i18n-zh">每题单独判定，答对后自动记录完成状态。反馈只说明对错和一句方向提示。</span>
+        <span class="i18n-en">Each task is checked on its own. Correct answers are recorded. Feedback is just right or wrong plus one short hint.</span>
+      </p>
+
+      <article class="panel" data-question="co-binary-1">
+        <h3><span class="i18n-zh">任务 1 · 十进制转二进制</span><span class="i18n-en">Task 1 · Decimal to binary</span></h3>
+        <p>
+          <span class="i18n-zh">把十进制 <strong>45</strong> 写成二进制，只写 0 和 1，不用加 0b 前缀。</span>
+          <span class="i18n-en">Write decimal <strong>45</strong> in binary. Use only 0s and 1s, no 0b prefix.</span>
+        </p>
+        <div class="control-row">
+          <div class="field">
+            <label for="q1-input"><span class="i18n-zh">你的答案</span><span class="i18n-en">Your answer</span></label>
+            <input class="input" id="q1-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="1010">
+          </div>
+          <button class="btn btn-primary" type="button" data-check="co-binary-1">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="q1-chip"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="q1-feedback" role="status" aria-live="polite" hidden></p>
+      </article>
+
+      <article class="panel" data-question="co-binary-2">
+        <h3><span class="i18n-zh">任务 2 · 十六进制转十进制</span><span class="i18n-en">Task 2 · Hex to decimal</span></h3>
+        <p>
+          <span class="i18n-zh">把十六进制 <strong>2F</strong> 写成十进制，只写数字。</span>
+          <span class="i18n-en">Convert hex <strong>2F</strong> to decimal. Digits only.</span>
+        </p>
+        <div class="control-row">
+          <div class="field">
+            <label for="q2-input"><span class="i18n-zh">你的答案</span><span class="i18n-en">Your answer</span></label>
+            <input class="input" id="q2-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="30">
+          </div>
+          <button class="btn btn-primary" type="button" data-check="co-binary-2">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="q2-chip"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="q2-feedback" role="status" aria-live="polite" hidden></p>
+      </article>
+
+      <article class="panel" data-question="co-binary-3">
+        <h3><span class="i18n-zh">任务 3 · 二进制读成十进制</span><span class="i18n-en">Task 3 · Binary to decimal</span></h3>
+        <p>
+          <span class="i18n-zh">二进制 <strong>1010</strong> 对应的十进制是多少？选出正确的一项。</span>
+          <span class="i18n-en">What is binary <strong>1010</strong> in decimal? Pick one.</span>
+        </p>
+        <div class="q-choices" role="radiogroup" aria-label="Task 3 choices" data-aria-zh="任务 3 选项" data-aria-en="Task 3 choices">
+          <label class="chip"><input type="radio" name="q3-choice" value="8"> 8</label>
+          <label class="chip"><input type="radio" name="q3-choice" value="10"> 10</label>
+          <label class="chip"><input type="radio" name="q3-choice" value="12"> 12</label>
+          <label class="chip"><input type="radio" name="q3-choice" value="16"> 16</label>
+        </div>
+        <div class="control-row">
+          <button class="btn btn-primary" type="button" data-check="co-binary-3">
+            <span class="i18n-zh">判定</span><span class="i18n-en">Check</span>
+          </button>
+          <span class="chip" id="q3-chip"><span class="i18n-zh">未完成</span><span class="i18n-en">Not started</span></span>
+        </div>
+        <p class="feedback" id="q3-feedback" role="status" aria-live="polite" hidden></p>
+      </article>
+    </section>
+
+    <aside class="panel" aria-labelledby="eng-title">
+      <h2 id="eng-title"><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering view</span></h2>
+      <p>
+        <span class="i18n-zh">位宽是接口约定：8 位和 16 位能表示的范围不同，硬件不会替你检查“够不够用”，边界要在设计时就想清楚。</span>
+        <span class="i18n-en">Bit width is an interface contract. 8-bit and 16-bit values cover different ranges, and hardware will not check whether that is enough for you.</span>
+      </p>
+      <p class="muted">
+        <span class="i18n-zh">调试时先看原始位模式，再谈十进制含义；很多“数值不对”其实是位宽或符号位的问题。</span>
+        <span class="i18n-en">When debugging, inspect the raw bits first and the decimal meaning second; many wrong values are really width or sign-bit problems.</span>
+      </p>
+    </aside>
+
+    <nav class="panel" aria-label="课程导航">
+      <p>
+        <a href="../index.html"><span class="i18n-zh">返回课程首页</span><span class="i18n-en">Back to course home</span></a>
+        <span aria-hidden="true"> · </span>
+        <span class="i18n-zh">下一课：</span><span class="i18n-en">Next: </span>
+        <a href="02-logic-gates.html"><span class="i18n-zh">逻辑门与组合电路</span><span class="i18n-en">Logic gates and combinational circuits</span></a>
+      </p>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="muted">
+        <span class="i18n-zh">KH Learn-Lab · 个人公益学习工具 · 内容仅供自学参考，不构成任何培训服务。</span>
+        <span class="i18n-en">KH Learn-Lab · a free personal learning project · for self-study only, not a training service.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { t } from '../../../engine/i18n.js';
+    import { isDone, setDone, onProgressChange } from '../../../engine/storage.js';
+    import { judgeText, judgeChoice, feedback } from '../../../engine/judge.js';
+
+    const COURSE_ID = 'co';
+    const UNIT_QUESTIONS = ['co-binary-1', 'co-binary-2', 'co-binary-3'];
+    const lastFeedback = {};
+
+    const QUESTIONS = {
+      'co-binary-1': {
+        kind: 'text', input: 'q1-input', feedback: 'q1-feedback', chip: 'q1-chip',
+        base: 2, expected: '101101',
+        emptyZh: '先写下你的答案，再点判定。', emptyEn: 'Write an answer first, then check.',
+        hintZh: '从最高位开始，按 32、16、8、4、2、1 的位权逐位相加，看能否凑出 45。',
+        hintEn: 'Start from the highest weight and add 32, 16, 8, 4, 2, 1 until you reach 45.'
+      },
+      'co-binary-2': {
+        kind: 'text', input: 'q2-input', feedback: 'q2-feedback', chip: 'q2-chip',
+        base: 16, expected: '47',
+        emptyZh: '先写下你的答案，再点判定。', emptyEn: 'Write an answer first, then check.',
+        hintZh: '十六进制的一位相当于十进制 16 的一份，F 表示 15，先乘再加。',
+        hintEn: 'Each hex digit is worth 16, and F means 15: multiply, then add.'
+      },
+      'co-binary-3': {
+        kind: 'choice', choiceName: 'q3-choice', feedback: 'q3-feedback', chip: 'q3-chip',
+        expected: '10',
+        emptyZh: '先选一个选项，再点判定。', emptyEn: 'Pick an option first, then check.',
+        hintZh: '把是 1 的位权（8、4、2、1）加起来，是 0 的位不计入。',
+        hintEn: 'Add the weights where the bit is 1 (8, 4, 2, 1); skip the zeros.'
+      }
+    };
+
+    const BASE_INFO = {
+      10: { pattern: /^[0-9]+$/, prefix: null },
+      2: { pattern: /^[01]+$/, prefix: /^0b/i },
+      16: { pattern: /^[0-9a-f]+$/i, prefix: /^0x/i }
+    };
+
+    function readNumber(raw, base) {
+      let text = String(raw || '').trim().replace(/[\s_]/g, '');
+      const info = BASE_INFO[base];
+      if (!info) return null;
+      if (info.prefix) text = text.replace(info.prefix, '');
+      if (!text || !info.pattern.test(text)) return null;
+      const value = parseInt(text, base);
+      if (!Number.isSafeInteger(value) || value < 0 || value > 0xffffff) return null;
+      return value;
+    }
+
+    function groupBits(bits) {
+      return bits.replace(/\B(?=(\d{4})+(?!\d))/g, ' ');
+    }
+
+    function updateBaseOptions() {
+      document.querySelectorAll('#conv-base option').forEach((option) => {
+        option.textContent = t(option.dataset.zh, option.dataset.en);
+      });
+    }
+
+    function updateConverter() {
+      const valueEl = document.getElementById('conv-value');
+      const baseEl = document.getElementById('conv-base');
+      const outEl = document.getElementById('conv-output');
+      const bitsEl = document.getElementById('conv-bits');
+      if (!valueEl || !baseEl || !outEl) return;
+
+      const value = readNumber(valueEl.value, Number(baseEl.value));
+      if (value === null) {
+        outEl.innerHTML = `<p class="muted">${t(
+          '按当前进制读不出来：检查有没有多余字符，或者数值超出 0 到 16777215 的范围。',
+          'Cannot read this in the selected base: check for stray characters, or keep it within 0 to 16777215.'
+        )}</p>`;
+        if (bitsEl) bitsEl.innerHTML = '';
+        return;
+      }
+
+      const binary = value.toString(2);
+      outEl.innerHTML = [
+        `<p>${t('十进制', 'Decimal')}：<strong>${value}</strong></p>`,
+        `<p>${t('二进制', 'Binary')}：<strong>${groupBits(binary)}</strong></p>`,
+        `<p>${t('十六进制', 'Hex')}：<strong>${value.toString(16).toUpperCase()}</strong></p>`
+      ].join('');
+      if (bitsEl) {
+        bitsEl.innerHTML = binary.split('').map((bit) => `<span class="bit">${bit}</span>`).join('');
+      }
+    }
+
+    function normalizeAnswer(raw, base) {
+      let text = String(raw || '').trim().replace(/[\s_]/g, '').toLowerCase();
+      if (base === 2) text = text.replace(/^0b/, '');
+      if (base === 16) text = text.replace(/^0x/, '');
+      return text.replace(/^0+(?=[0-9a-f])/, '');
+    }
+
+    function showFeedback(el, result, ok) {
+      if (!el) return;
+      el.textContent = result.message;
+      el.classList.remove('is-ok', 'is-error');
+      el.classList.add(ok ? 'is-ok' : 'is-error');
+      el.hidden = false;
+    }
+
+    function setChip(chipId, done) {
+      const chip = document.getElementById(chipId);
+      if (!chip) return;
+      chip.textContent = done ? t('已完成', 'Done') : t('未完成', 'Not started');
+    }
+
+    function isQuestionDone(questionId) {
+      try {
+        return isDone(COURSE_ID, questionId) === true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function syncChips() {
+      Object.entries(QUESTIONS).forEach(([questionId, config]) => {
+        setChip(config.chip, isQuestionDone(questionId));
+      });
+    }
+
+    function renderUnitStatus() {
+      const done = UNIT_QUESTIONS.filter(isQuestionDone).length;
+      const count = document.getElementById('unit-count');
+      const chip = document.getElementById('unit-chip');
+      if (count) {
+        count.textContent = t(
+          `本课 ${done} / ${UNIT_QUESTIONS.length} 题已完成`,
+          `${done} / ${UNIT_QUESTIONS.length} tasks done`
+        );
+      }
+      if (chip) {
+        chip.textContent = done === 0 ? t('未开始', 'Not started')
+          : done === UNIT_QUESTIONS.length ? t('已完成', 'Done') : t('进行中', 'In progress');
+      }
+    }
+
+    function renderFeedback() {
+      Object.entries(lastFeedback).forEach(([questionId, state]) => {
+        const config = QUESTIONS[questionId];
+        if (!config) return;
+        showFeedback(document.getElementById(config.feedback), feedback(state.ok, state.zh, state.en), state.ok);
+      });
+    }
+
+    function renderAll() {
+      document.title = t('第 1 课 · 位、进制与位宽 · KH Learn-Lab', 'Lesson 1 · Bits, Bases, and Width · KH Learn-Lab');
+      updateBaseOptions();
+      updateConverter();
+      syncChips();
+      renderUnitStatus();
+      renderFeedback();
+    }
+
+    function checkQuestion(questionId) {
+      const config = QUESTIONS[questionId];
+      if (!config) return;
+      let ok = false;
+
+      if (config.kind === 'choice') {
+        const picked = document.querySelector(`input[name="${config.choiceName}"]:checked`);
+        if (!picked) {
+          lastFeedback[questionId] = { ok: false, zh: config.emptyZh, en: config.emptyEn };
+          renderFeedback();
+          return;
+        }
+        ok = judgeChoice(picked.value, config.expected) === true;
+      } else {
+        const inputEl = document.getElementById(config.input);
+        const raw = inputEl ? inputEl.value : '';
+        if (!String(raw).trim()) {
+          lastFeedback[questionId] = { ok: false, zh: config.emptyZh, en: config.emptyEn };
+          renderFeedback();
+          return;
+        }
+        ok = judgeText(normalizeAnswer(raw, config.base), config.expected) === true;
+      }
+
+      lastFeedback[questionId] = { ok, zh: config.hintZh, en: config.hintEn };
+      renderFeedback();
+
+      if (ok) {
+        try {
+          setDone(COURSE_ID, questionId, true);
+        } catch (error) {
+          /* keep the correct feedback even if storage fails */
+        }
+        setChip(config.chip, true);
+      }
+    }
+
+    document.querySelectorAll('[data-check]').forEach((button) => {
+      button.addEventListener('click', () => checkQuestion(button.dataset.check));
+    });
+
+    document.querySelectorAll('[data-question] input').forEach((input) => {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          const article = input.closest('[data-question]');
+          const button = article ? article.querySelector('[data-check]') : null;
+          if (button) button.click();
+        }
+      });
+    });
+
+    const convValue = document.getElementById('conv-value');
+    const convBase = document.getElementById('conv-base');
+    if (convValue) convValue.addEventListener('input', updateConverter);
+    if (convBase) convBase.addEventListener('change', updateConverter);
+
+    document.addEventListener('kh-learn-lab:langchange', renderAll);
+    renderAll();
+    onProgressChange(() => {
+      syncChips();
+      renderUnitStatus();
+    });
+    function applyAriaLabels() {
+      const siteNav = document.querySelector('.site-nav');
+      const breadcrumb = document.querySelector('.breadcrumb');
+      const courseNav = document.querySelector('nav.panel');
+      if (siteNav) siteNav.setAttribute('aria-label', t('站点导航', 'Site navigation'));
+      if (breadcrumb) breadcrumb.setAttribute('aria-label', t('面包屑', 'Breadcrumb'));
+      if (courseNav) courseNav.setAttribute('aria-label', t('课程导航', 'Course navigation'));
+      document.querySelectorAll('[data-aria-zh]').forEach((el) => {
+        el.setAttribute('aria-label', t(el.dataset.ariaZh, el.dataset.ariaEn));
+      });
+    }
+    document.addEventListener('kh-learn-lab:langchange', applyAriaLabels);
+    applyAriaLabels();
+  </script>
+</body>
+</html>

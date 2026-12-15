@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 2 课：变量与类型 · Python 编程入门 · KH Learn-Lab" data-title-en="Lesson 2: Variables and types · Python · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 2 课：变量与类型 · Python 编程入门 · KH Learn-Lab</title>
+  <meta name="description" content="用变量保存数据，区分文本与数字，做一次类型转换。Store values in variables, tell text from numbers, and convert types.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b09'/%3E%3Crect x='11' y='11' width='10' height='10' rx='3' fill='%23d8f265'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+      </nav>
+      <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 2 课</span><span class="i18n-en">Lesson 2</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">入门 · 第 2 课</span><span class="i18n-en">Start · Lesson 2</span></span>
+      <h1><span class="i18n-zh">变量与类型</span><span class="i18n-en">Variables and types</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">用名字保存数据，并知道它是文本还是数字。名字起得清楚，后面的代码才有可读性。</span>
+        <span class="i18n-en">Store data under names and know whether it is text or a number. Clear names are what make later code readable.</span>
+      </p>
+      <p class="status" id="engine-status"></p>
+    </section>
+
+    <section class="panel">
+      <h2><span class="i18n-zh">最小示例</span><span class="i18n-en">Minimal example</span></h2>
+      <p>
+        <span class="i18n-zh">等号把右边的值保存到左边的名字里。引号里是文本（str），不加引号的整数是数字（int）。f 字符串把变量放进一句文字。</span>
+        <span class="i18n-en">The equals sign stores the value on the right under the name on the left. Quoted values are text (str); unquoted whole numbers are numbers (int). An f-string puts variables inside a sentence.</span>
+      </p>
+      <pre class="output">city = "杭州"
+days = 5
+print(f"{city}：{days} 天")</pre>
+      <p class="muted">
+        <span class="i18n-zh">输出是 <code>杭州：5 天</code>。冒号和“天”是文字，花括号里才会换成变量的值。</span>
+        <span class="i18n-en">The output is <code>杭州：5 天</code>. The colon and 天 are literal text; only the braces are replaced by variable values.</span>
+      </p>
+    </section>
+
+    <article class="panel unit" data-exercise="py-02-ex1"
+      data-expected="kh-learn-lab：7 天"
+      data-pass-hint-zh="两个变量放进了同一句输出，这一题已记入本地进度"
+      data-pass-hint-en="Both variables appear in one line of output. This exercise is saved"
+      data-fail-hint-zh="用 f&quot;{project}：{days} 天&quot; 把两个变量放进一句"
+      data-fail-hint-en="Use f&quot;{project}：{days} 天&quot; to put both variables in one line">
+      <h2><span class="i18n-zh">练习 1：把变量放进一句话</span><span class="i18n-en">Exercise 1: Put variables into a line</span></h2>
+      <p>
+        <span class="i18n-zh">已经定义好 <code>project = "kh-learn-lab"</code> 和 <code>days = 7</code>。输出 <code>kh-learn-lab：7 天</code>（中文和标点都要一致）。</span>
+        <span class="i18n-en">The program defines <code>project = "kh-learn-lab"</code> and <code>days = 7</code>. Print <code>kh-learn-lab：7 天</code>; the Chinese characters and punctuation are part of the expected output.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">提示：在引号前加 f，就能用花括号取出变量。</span>
+        <span class="i18n-en">Hint: put an f before the quotes, then use braces to insert variables.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-02-ex1"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-02-ex1" rows="7" cols="60" spellcheck="false" data-role="code">project = "kh-learn-lab"
+days = 7
+
+# 输出：kh-learn-lab：7 天 / print one line
+print(project)</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <article class="panel unit" data-exercise="py-02-ex2"
+      data-expected="50.0"
+      data-pass-hint-zh="类型转换正确，这一题已记入本地进度"
+      data-pass-hint-en="The conversion works. This exercise is saved"
+      data-fail-hint-zh="先用 float() 把两个文本转成数字，再相乘，最后只输出数字"
+      data-fail-hint-en="Convert both strings with float(), multiply, and print only the number">
+      <h2><span class="i18n-zh">练习 2：文本要转成数字</span><span class="i18n-en">Exercise 2: Text is not a number</span></h2>
+      <p>
+        <span class="i18n-zh"><code>price = "12.5"</code> 和 <code>count = "4"</code> 现在都是文本。请转换类型后计算总价，只输出数字 <code>50.0</code>。</span>
+        <span class="i18n-en"><code>price = "12.5"</code> and <code>count = "4"</code> are both text right now. Convert them, compute the total, and print only the number <code>50.0</code>.</span>
+      </p>
+      <p class="hint">
+        <span class="i18n-zh">提示：文本相乘会重复文字，先转换再计算。</span>
+        <span class="i18n-en">Hint: multiplying text repeats it; convert first, then compute.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-02-ex2"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-02-ex2" rows="7" cols="60" spellcheck="false" data-role="code">price = "12.5"
+count = "4"
+
+# 转换类型后输出总价 / convert, then print the total
+print(price)</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <aside class="panel">
+      <h2><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering note</span></h2>
+      <p>
+        <span class="i18n-zh">给变量起能读懂的名字；先确认数据类型，再决定怎么运算。</span>
+        <span class="i18n-en">Name variables so the next reader understands them; confirm the data type before choosing an operation.</span>
+      </p>
+    </aside>
+
+    <section class="panel" aria-labelledby="lesson-progress-title">
+      <h2 id="lesson-progress-title"><span class="i18n-zh">本课完成情况</span><span class="i18n-en">Lesson progress</span></h2>
+      <p class="status" id="lesson-progress"></p>
+      <div class="progress" aria-hidden="true">
+        <div class="progress-bar" id="lesson-progress-bar" style="width: 0%"></div>
+      </div>
+      <div class="control-row">
+        <a class="btn btn-secondary" href="01-first-program.html"><span class="i18n-zh">上一课</span><span class="i18n-en">Previous</span></a>
+        <a class="btn btn-secondary" href="../index.html"><span class="i18n-zh">课程地图</span><span class="i18n-en">Course map</span></a>
+        <a class="btn btn-primary" href="03-conditions-loops.html"><span class="i18n-zh">下一课：条件与循环</span><span class="i18n-en">Next: Conditions and loops</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p class="muted">
+      <span class="i18n-zh">KH Learn-Lab 是个人公益学习工具，免费、无需账号；进度默认只保存在本机，不收集个人信息。不提供培训服务。</span>
+      <span class="i18n-en">KH Learn-Lab is a free public learning tool with no account system. Progress stays in your browser and no personal data is collected. No tutoring services are offered.</span>
+    </p>
+  </footer>
+
+  <script type="module" src="../../../engine/i18n.js"></script>
+  <script type="module" src="../lesson-runtime.js"></script>
+</body>
+</html>

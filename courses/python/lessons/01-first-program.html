@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh" data-title-zh="第 1 课：第一段程序 · Python 编程入门 · KH Learn-Lab" data-title-en="Lesson 1: Your first program · Python · KH Learn-Lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 1 课：第一段程序 · Python 编程入门 · KH Learn-Lab</title>
+  <meta name="description" content="用 print 输出两行文字，再用变量做一次小计算。Write your first print statements and one small variable calculation.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b09'/%3E%3Crect x='11' y='11' width='10' height='10' rx='3' fill='%23d8f265'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../../index.html">KH Learn-Lab</a>
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+        <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+        <a href="../../../about.html"><span class="i18n-zh">关于</span><span class="i18n-en">About</span></a>
+      </nav>
+      <button type="button" class="btn lang-toggle" data-lang-toggle>EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../../index.html"><span class="i18n-zh">首页</span><span class="i18n-en">Home</span></a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html"><span class="i18n-zh">Python 编程入门</span><span class="i18n-en">Python</span></a>
+      <span aria-hidden="true">/</span>
+      <span><span class="i18n-zh">第 1 课</span><span class="i18n-en">Lesson 1</span></span>
+    </nav>
+
+    <section class="hero course-header">
+      <span class="badge"><span class="i18n-zh">入门 · 第 1 课</span><span class="i18n-en">Start · Lesson 1</span></span>
+      <h1><span class="i18n-zh">第一段程序</span><span class="i18n-en">Your first program</span></h1>
+      <p class="lede">
+        <span class="i18n-zh">让代码按你的明确指令输出文字。先跑通一次“改代码 → 运行 → 判定”，再去碰更复杂的结构。</span>
+        <span class="i18n-en">Make code print exactly the text you ask for. Complete one loop of edit, run, and check before moving to more complex structures.</span>
+      </p>
+      <p class="status" id="engine-status"></p>
+    </section>
+
+    <section class="panel">
+      <h2><span class="i18n-zh">最小示例</span><span class="i18n-en">Minimal example</span></h2>
+      <p>
+        <span class="i18n-zh"><code>print()</code> 会把括号里的内容送到输出区。文字要放在一对引号里，一次 print 负责一行。</span>
+        <span class="i18n-en"><code>print()</code> sends the text inside its parentheses to the output area. Put text in a pair of quotes, and use one print per line.</span>
+      </p>
+      <pre class="output">print("你好，Python")
+print("我在这里运行代码")</pre>
+      <p class="muted">
+        <span class="i18n-zh">两个练习都在本页完成。判定只看输出结果，错了会给一句方向性提示，改完可以再判定。</span>
+        <span class="i18n-en">Both exercises happen on this page. A check only looks at the output; if it fails you get one direction hint, then you can revise and check again.</span>
+      </p>
+    </section>
+
+    <article class="panel unit" data-exercise="py-01-ex1"
+      data-expected="你好，Python&#10;我在这里运行代码"
+      data-pass-hint-zh="两行文字都对上了，这一题已记入本地进度"
+      data-pass-hint-en="Both lines match. This exercise is saved to your local progress"
+      data-fail-hint-zh="对照任务说明的两行文字，检查 print 里的引号和拼写"
+      data-fail-hint-en="Compare with the two required lines and check the quotes and spelling inside print">
+      <h2><span class="i18n-zh">练习 1：让程序开口</span><span class="i18n-en">Exercise 1: Let the program speak</span></h2>
+      <p>
+        <span class="i18n-zh">让程序输出下面两行，标点与文字要和这里完全一致：</span>
+        <span class="i18n-en">Print the two lines below. The Chinese characters and punctuation must match exactly:</span>
+      </p>
+      <pre class="output">你好，Python
+我在这里运行代码</pre>
+      <p class="hint">
+        <span class="i18n-zh">提示：每个 print 后面有一对括号，文字放进引号里。</span>
+        <span class="i18n-en">Hint: each print needs a pair of parentheses, with the text inside quotes.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-01-ex1"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-01-ex1" rows="8" cols="60" spellcheck="false" data-role="code"># 输出两行 / print two lines
+print("你好")</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <article class="panel unit" data-exercise="py-01-ex2"
+      data-expected="和：20&#10;积：96"
+      data-pass-hint-zh="和与积都算对了，这一题已记入本地进度"
+      data-pass-hint-en="The sum and product are both correct. This exercise is saved"
+      data-fail-hint-zh="检查冒号后是否多出空格，以及两个计算结果是否正确"
+      data-fail-hint-en="Check for extra spaces after the colons and verify both results">
+      <h2><span class="i18n-zh">练习 2：用变量算一算</span><span class="i18n-en">Exercise 2: A small calculation</span></h2>
+      <p>
+        <span class="i18n-zh">程序里已经有 <code>a = 12</code> 和 <code>b = 8</code>。请输出两行，格式如下：</span>
+        <span class="i18n-en">The program already has <code>a = 12</code> and <code>b = 8</code>. Print two lines in this format:</span>
+      </p>
+      <pre class="output">和：20
+积：96</pre>
+      <p class="hint">
+        <span class="i18n-zh">提示：冒号后面不要加空格；<code>f"和：{a + b}"</code> 可以把计算结果放进文字里。</span>
+        <span class="i18n-en">Hint: no space after the colon. <code>f"和：{a + b}"</code> puts a computed value inside text.</span>
+      </p>
+
+      <div class="field">
+        <label class="sr-only" for="code-py-01-ex2"><span class="i18n-zh">代码编辑器</span><span class="i18n-en">Code editor</span></label>
+        <textarea class="textarea code-editor" id="code-py-01-ex2" rows="8" cols="60" spellcheck="false" data-role="code">a = 12
+b = 8
+
+# 输出和与积 / print sum and product
+print("先改这一行")</textarea>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-primary" type="button" data-role="run">运行</button>
+        <button class="btn" type="button" data-role="judge">判定</button>
+        <button class="btn btn-secondary" type="button" data-role="reset">重置示例</button>
+        <span class="chip" data-role="done-chip"></span>
+      </div>
+
+      <div class="field">
+        <span class="muted"><span class="i18n-zh">运行输出</span><span class="i18n-en">Output</span></span>
+        <pre class="output" data-role="output" aria-live="polite"></pre>
+      </div>
+
+      <p class="feedback" data-role="feedback" role="status" aria-live="polite" hidden></p>
+    </article>
+
+    <aside class="panel">
+      <h2><span class="i18n-zh">工程视角</span><span class="i18n-en">Engineering note</span></h2>
+      <p>
+        <span class="i18n-zh">程序是一串明确的指令。先让最小的一段跑通，再往上加内容；报错时从最后一行往前看。</span>
+        <span class="i18n-en">A program is a sequence of precise instructions. Get the smallest piece running first, then add more. When an error appears, read its last line first.</span>
+      </p>
+    </aside>
+
+    <section class="panel" aria-labelledby="lesson-progress-title">
+      <h2 id="lesson-progress-title"><span class="i18n-zh">本课完成情况</span><span class="i18n-en">Lesson progress</span></h2>
+      <p class="status" id="lesson-progress"></p>
+      <div class="progress" aria-hidden="true">
+        <div class="progress-bar" id="lesson-progress-bar" style="width: 0%"></div>
+      </div>
+      <div class="control-row">
+        <a class="btn btn-secondary" href="../index.html"><span class="i18n-zh">课程地图</span><span class="i18n-en">Course map</span></a>
+        <a class="btn btn-primary" href="02-variables-types.html"><span class="i18n-zh">下一课：变量与类型</span><span class="i18n-en">Next: Variables and types</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p class="muted">
+      <span class="i18n-zh">KH Learn-Lab 是个人公益学习工具，免费、无需账号；进度默认只保存在本机，不收集个人信息。不提供培训服务。</span>
+      <span class="i18n-en">KH Learn-Lab is a free public learning tool with no account system. Progress stays in your browser and no personal data is collected. No tutoring services are offered.</span>
+    </p>
+  </footer>
+
+  <script type="module" src="../../../engine/i18n.js"></script>
+  <script type="module" src="../lesson-runtime.js"></script>
+</body>
+</html>
